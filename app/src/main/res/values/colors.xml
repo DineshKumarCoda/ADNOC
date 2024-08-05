@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#483992</color>
+    <color name="purple_500">#483992</color>
+    <color name="purple_700">#483992</color>
+    <color name="teal_200">#3F3F3F</color>
+    <color name="teal_700">#3F3F3F</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="count_bg">#433491</color>
+    <color name="side_menu_bg_color">#FBFAFF</color>
+    <color name="side_menu_text_color">#3F3F3F</color>
+    <color name="side_menu_text_color_gray">#B33F3F3F</color>
+    <color name="body_color">#F8F8F9</color>
+    <color name="purple_700_70">#E6483992</color>
+    <color name="drwableprimarycolor">#6D6984</color>
+    <color name="report_text_color">#595A5B</color>
+    <color name="report_text_color_top">#8B8E8E</color>
+    <color name="line_color">#E1E1E1</color>
+    <color name="orange">#FB7722</color>
+    <color name="text_gray">#4D000000</color>
+    <color name="text_blue">#1D173C</color>
+    <color name="text_photo_color">#3C3C3C</color>
+    <color name="text_gray_color">#6B7280</color>
+    <color name="text__dark_gray_color">#2D4047</color>
+    <color name="text_red">#F82F2F</color>
+    <color name="text_light_red">#3BF82F2F</color>
+    <color name="box_gray_box">#3BA6A6A6</color>
+    <color name="box_gray_box_light">#1EA6A6A6</color>
+    <color name="blue">#2196F3</color>
+    <color name="light_blue">#477DA8</color>
+    <color name="black_color">#000000</color>
+    <color name="internet_alert_color">#F8CECC</color>
+    <color name="light_sky_blue">#C7DDDC</color>
+
+</resources>
