@@ -5,11 +5,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.fertail.istock.DashboardActivity
+import com.fertail.istock.activity.DashboardActivity
 import com.fertail.istock.R
-import com.fertail.istock.databinding.FragmentHelpBinding
 import com.fertail.istock.databinding.FragmentStockHelpBinding
 import com.fertail.istock.ui.BaseFragment
 import com.fertail.istock.util.CommonUtils

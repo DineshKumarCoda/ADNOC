@@ -7,8 +7,8 @@ import android.util.Log
 import android.webkit.MimeTypeMap
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.fertail.istock.Constant
-import com.fertail.istock.iStockApplication
+import com.fertail.istock.commonApplication.Constant
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.ui.dataclass.ImageClass
 import com.fertail.istock.util.NetworkUtils
 import kotlinx.coroutines.*
@@ -99,7 +99,6 @@ class FileUploadViewModel : ViewModel(), Constant {
     private fun getURL(): String {
 
         Log.e("TAG", "getURL: ==>>>"+ if (iStockApplication.isWCBURL) {newurl_wcb}else{newurl})
-
         return  if (iStockApplication.isWCBURL) {newurl_wcb}else{newurl}
     }
 

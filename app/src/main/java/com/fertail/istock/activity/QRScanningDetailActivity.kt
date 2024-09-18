@@ -1,4 +1,4 @@
-package com.fertail.istock
+package com.fertail.istock.activity
 
 import android.Manifest
 import android.content.Context
@@ -12,11 +12,12 @@ import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.fertail.istock.R
 import com.fertail.istock.databinding.ActivityQrscanningDetailBinding
 import com.fertail.istock.googleMap.GoogleMapActivity
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.model.AssetCondition
 import com.fertail.istock.model.AssetImages
 import com.fertail.istock.model.GetAllMasterDataResponse
@@ -27,9 +28,6 @@ import com.fertail.istock.view_model.FileUploadViewModel
 import com.fertail.istock.view_model.GetAllMasterViewModel
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
-import com.google.android.gms.maps.CameraUpdateFactory
-import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.MarkerOptions
 import com.google.android.gms.tasks.OnSuccessListener
 import com.google.android.gms.tasks.Task
 import dagger.hilt.android.AndroidEntryPoint
@@ -42,11 +40,11 @@ import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
 
 @AndroidEntryPoint
-class QRScanningDetailActivity :BaseActivity(){
+class QRScanningDetailActivity : BaseActivity(){
     lateinit var binding:ActivityQrscanningDetailBinding
     var data: GetAllMasterDataResponse? = null
     lateinit var context: Context
-    lateinit var locationManager: LocationManager
+    private lateinit var locationManager: LocationManager
     lateinit var viewModel: GetAllMasterViewModel
     lateinit var fileUploadViewModel: FileUploadViewModel
     private lateinit var fusedLocationProviderClient: FusedLocationProviderClient
@@ -117,16 +115,16 @@ class QRScanningDetailActivity :BaseActivity(){
         binding.descriptionedt.text = mPVData.equipmentDesc ?: ""
         binding.idStorageLocationValue.text= mPVData.siteId ?: ""
         binding.idStorageBinValue.text= mPVData.assetNo ?: ""
-        binding.idSYSValue.text =mPVData.assCondition ?: ""
-        binding.idUOMValue.text =mPVData.equipmentDesc ?: ""
-        binding.idUOMValue1.text =mPVData.parent ?: ""
-        binding.idUOMValue2.text =mPVData.location ?: ""
-        binding.idUOMValue3.text =mPVData.status ?: ""
-        binding.idUOMValue4.text =mPVData.assetType ?: ""
-        binding.idUOMValue5.text =mPVData.reportGroup ?: ""
-        binding.idUOMValue6.text =mPVData.serialNo ?: ""
-        binding.idUOMValue7.text =mPVData.modelNo ?: ""
-        binding.idUOMValue8.text =mPVData.modelYear ?: ""
+        binding.idSYSValue.text = mPVData.assCondition ?: ""
+        binding.idUOMValue.text = mPVData.equipmentDesc ?: ""
+        binding.idUOMValue1.text = mPVData.parent ?: ""
+        binding.idUOMValue2.text = mPVData.location ?: ""
+        binding.idUOMValue3.text = mPVData.status ?: ""
+        binding.idUOMValue4.text = mPVData.assetType ?: ""
+        binding.idUOMValue5.text = mPVData.reportGroup ?: ""
+        binding.idUOMValue6.text = mPVData.serialNo ?: ""
+        binding.idUOMValue7.text = mPVData.modelNo ?: ""
+        binding.idUOMValue8.text = mPVData.modelYear ?: ""
         binding.uniqueid.text = "Asset ID: " + mPVData.assetNo?: ""
         binding.presentLocTxt.text= mPVData.presentLocation?: ""
         binding.existBarcodeTxt.text= mPVData.existingBarCode?: ""
@@ -142,7 +140,7 @@ class QRScanningDetailActivity :BaseActivity(){
         binding.oldTagId.text= mPVData.oldTagNo?: ""
         binding.newTagId.text= mPVData.newTagNo?: ""
 
-        val rankData=mPVData.assetCondition.rank ?: ""
+        val rankData= mPVData.assetCondition.rank ?: ""
         binding.txtAssetCondiHeading.text= "ASSET CONDITION -> Ranking ( $rankData ) "
 
         if(mPVData.assetImages.namePlateText!=null){
@@ -173,8 +171,8 @@ class QRScanningDetailActivity :BaseActivity(){
         binding.locationIcon.setOnClickListener {
             val startLat = currentLatitude // San Francisco latitude
             val startLong = currentLongitude// San Francisco longitude
-            val destLat =mPVData.gIS.lattitudeStart?: ""// Los Angeles latitude
-            val destLong =mPVData.gIS.longitudeStart?: "" // Los Angeles longitude
+            val destLat = mPVData.gIS.lattitudeStart?: ""// Los Angeles latitude
+            val destLong = mPVData.gIS.longitudeStart?: "" // Los Angeles longitude
 
             val uri = Uri.parse("https://www.google.com/maps/dir/?api=1&origin=$startLat,$startLong&destination=$destLat,$destLong&travelmode=transit")
 
@@ -196,7 +194,7 @@ class QRScanningDetailActivity :BaseActivity(){
         // Launch a coroutine to save data asynchronously
         CoroutineScope(Dispatchers.IO).launch {
             // Save the non-completed item
-            iStockApplication.saveNonCompletedItem(QRScanningDetailActivity.mPVData)
+            iStockApplication.saveNonCompletedItem(mPVData)
             withContext(Dispatchers.Main) {
                 // Finish the activity on the main thread after saving
                 finish()

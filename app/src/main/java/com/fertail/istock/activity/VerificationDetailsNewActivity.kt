@@ -1,4 +1,4 @@
-package com.fertail.istock
+package com.fertail.istock.activity
 
 import android.Manifest
 import android.app.Activity
@@ -15,8 +15,6 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
-import android.os.Handler
-import android.os.Looper
 import android.provider.MediaStore
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
@@ -40,11 +38,17 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.fertail.istock.BuildConfig
+import com.fertail.istock.commonApplication.CommonInterface
+import com.fertail.istock.R
 import com.fertail.istock.databinding.ActivityVerificationDetailsNewBinding
 import com.fertail.istock.databinding.ItemPhysicslObsBinding
+import com.fertail.istock.commonApplication.iStockApplication
+import com.fertail.istock.databinding.VendorLayoutBinding
 import com.fertail.istock.model.*
 import com.fertail.istock.ui.bottomsheet.ChooseModifierBottomsheet
 import com.fertail.istock.ui.bottomsheet.ChooseNounBottomsheet
+import com.fertail.istock.ui.bottomsheet.ChooseSiteBottomSheetNew
 import com.fertail.istock.ui.bottomsheet.FunctionalLocationChooseBottomsheet
 import com.fertail.istock.ui.dataclass.CustomAdapter
 import com.fertail.istock.ui.dataclass.CustomBottomSheetDialogFragment
@@ -98,31 +102,21 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
     lateinit var binding: ActivityVerificationDetailsNewBinding
     var isneedtoSave = true
     var cal = Calendar.getInstance()
-    var selectedCalenderType = ""
     var mAction: String = ""
     private var uri: Uri? = null
     var cameraorgallery: String = ""
     lateinit var fileUploadViewModel: FileUploadViewModel
-
     private lateinit var session: SessionManager
-
     var masterData: GetAllMasterDataResponse? = null
-
     lateinit var viewModel: GetAllMasterViewModel
-
     private val getNounViewModel: GetNounViewModel by viewModels()
-
-    val nounList: ArrayList<NounTable> = ArrayList()
-
+    private val nounList: ArrayList<NounTable> = ArrayList()
     private val uriArrayList = ArrayList<Uri>()
-
-    private var isRecording = false
     private lateinit var speechRecognizer: SpeechRecognizer
-    private lateinit var recognizerIntent: Intent
     private val REQUEST_RECORD_AUDIO_PERMISSION = 200
-    private val handler = Handler(Looper.getMainLooper())
     private lateinit var speechResultLauncher: ActivityResultLauncher<Intent>
     private var targetTextView: EditText? = null
+    var lastSelectedItem: String? = null
 
 
     private val dateSetListener = object : DatePickerDialog.OnDateSetListener {
@@ -132,7 +126,7 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             cal.set(Calendar.YEAR, year)
             cal.set(Calendar.MONTH, monthOfYear)
             cal.set(Calendar.DAY_OF_MONTH, dayOfMonth)
-            updateDateInView()
+//            updateDateInView()
         }
     }
 
@@ -277,10 +271,6 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             } catch (e: JsonSyntaxException) {
                 e.printStackTrace()
             }
-
-//            val gson = Gson()
-//            val myType = object : TypeToken<GetAllMasterDataResponse>() {}.type
-//            masterData = gson.fromJson<GetAllMasterDataResponse>(iStockApplication.appPreference.KEY_All_Master, myType)
             updateData()
         }
     }
@@ -304,8 +294,8 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             requestPermissions()
         }
 
-        binding.imageViewAudio.setOnClickListener {startSpeechRecognition(binding.idRemark) }
-        binding.imageViewAudioAdd.setOnClickListener {startSpeechRecognition(binding.idAdditionalInfo) }
+//        binding.imageViewAudio.setOnClickListener {startSpeechRecognition(binding.idRemark) }
+//        binding.imageViewAudioAdd.setOnClickListener {startSpeechRecognition(binding.idAdditionalInfo) }
 
 
         binding.btnSave.setOnClickListener {
@@ -316,142 +306,72 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             onBackPressed()
         }
 
-        binding.addMaterialImage.setOnClickListener {
-            val bottomSheetFilterDialogFragment = CustomBottomSheetDialogFragment(addMaterialImage, this)
-            bottomSheetFilterDialogFragment.show(supportFragmentManager, "bottomSheetFrag")
+//        binding.addMaterialImage.setOnClickListener {
+//            val bottomSheetFilterDialogFragment = CustomBottomSheetDialogFragment(addMaterialImage, this)
+//            bottomSheetFilterDialogFragment.show(supportFragmentManager, "bottomSheetFrag")
+//        }
+
+
+        binding.remarkTxt.setOnClickListener {
+            val conditions = arrayListOf(
+                "MATCH",
+                "ZERO",
+                "LESS",
+                "MORE",
+                "MIXED")
+
+            var modalBottomSheet: ChooseSiteBottomSheetNew? = null
+            modalBottomSheet = ChooseSiteBottomSheetNew(conditions,"remark",object : ItemSelectedForNoune {
+                override fun selectedItem(name: String) {
+                 if (name.isNotEmpty()){
+                     binding.remarkTxt.text=name
+                 }
+                    modalBottomSheet?.dismiss()
+
+                }
+            })
+
+            modalBottomSheet.show(
+                supportFragmentManager,
+                FunctionalLocationChooseBottomsheet.TAG)
         }
 
         binding.idAddNamePlate.setOnClickListener {
-            val bottomSheetFilterDialogFragment =
-                CustomBottomSheetDialogFragment(idAddNamePlate, this)
-            bottomSheetFilterDialogFragment.show(
-                supportFragmentManager,
-                "bottomSheetFrag"
-            )
+            val bottomSheetFilterDialogFragment = CustomBottomSheetDialogFragment(idAddNamePlate, this)
+            bottomSheetFilterDialogFragment.show(supportFragmentManager, "bottomSheetFrag")
 
         }
 
-        binding.idGRDate.setOnClickListener {
-
-            selectedCalenderType = "idGRDate"
-
-            DatePickerDialog(
-                this,
-                dateSetListener,
-                cal.get(Calendar.YEAR),
-                cal.get(Calendar.MONTH),
-                cal.get(Calendar.DAY_OF_MONTH)
-            ).show()
-        }
-
-        binding.idQtyAsOn.setOnClickListener {
-
-            selectedCalenderType = "idQtyAsOn"
-
-            DatePickerDialog(
-                this,
-                dateSetListener,
-                cal.get(Calendar.YEAR),
-                cal.get(Calendar.MONTH),
-                cal.get(Calendar.DAY_OF_MONTH)
-            ).show()
-        }
-        binding.idExpiredDate.setOnClickListener {
-
-            selectedCalenderType = "idExpiredDate"
-
-            DatePickerDialog(
-                this,
-                dateSetListener,
-                cal.get(Calendar.YEAR),
-                cal.get(Calendar.MONTH),
-                cal.get(Calendar.DAY_OF_MONTH)
-            ).show()
-        }
 
         binding.firstDropDown.setOnClickListener {
-
             if (binding.physicalContainer.visibility == View.VISIBLE) {
                 binding.physicalContainer.visibility = View.GONE
-                binding.idFirstArrrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_down_24)
+                binding.firstArrowIv.setBackgroundResource(R.drawable.ic_baseline_keyboard_arrow_down_24)
 
             } else {
                 binding.physicalContainer.visibility = View.VISIBLE
-                binding.idFirstArrrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_up_24)
+                binding.firstArrowIv.setBackgroundResource(R.drawable.ic_baseline_keyboard_arrow_up_24)
             }
-
-            binding.secondConatiner.visibility = View.GONE
-            binding.thirdConatiner.visibility = View.GONE
+            binding.secondConatinerParent.visibility = View.GONE
             binding.idSecondArrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_down_24)
-            binding.idThirdArrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_down_24)
 
         }
 
         binding.secondDropDown.setOnClickListener {
-
-            if (binding.secondConatiner.visibility == View.VISIBLE) {
-                binding.secondConatiner.visibility = View.GONE
-                binding.idSecondArrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_down_24)
+            if (binding.secondConatinerParent.visibility == View.VISIBLE) {
+                binding.secondConatinerParent.visibility = View.GONE
+                binding.idSecondArrow.setBackgroundResource(R.drawable.ic_baseline_keyboard_arrow_down_24)
 
             } else {
-                binding.secondConatiner.visibility = View.VISIBLE
-                binding.idSecondArrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_up_24)
+                binding.secondConatinerParent.visibility = View.VISIBLE
+                binding.idSecondArrow.setBackgroundResource(R.drawable.ic_baseline_keyboard_arrow_up_24)
 
             }
-
             binding.physicalContainer.visibility = View.GONE
-            binding.thirdConatiner.visibility = View.GONE
-            binding.vendorContainer.visibility = View.GONE
+            binding.firstArrowIv.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_down_24)
 
-            binding.idFirstArrrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_down_24)
-            binding.idThirdArrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_down_24)
-            binding.idVendorArrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_down_24)
-//            roatateView(binding.idSecondArrow);
         }
 
-        binding.thirdDropDown.setOnClickListener {
-
-            if (binding.thirdConatiner.visibility == View.VISIBLE) {
-                binding.thirdConatiner.visibility = View.GONE
-                binding.idThirdArrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_down_24)
-            } else {
-                binding.thirdConatiner.visibility = View.VISIBLE
-                binding.idThirdArrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_up_24)
-            }
-
-            binding.physicalContainer.visibility = View.GONE
-            binding.secondConatiner.visibility = View.GONE
-            binding.vendorContainer.visibility = View.GONE
-
-            binding.idSecondArrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_down_24)
-            binding.idFirstArrrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_down_24)
-            binding.idVendorArrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_down_24)
-
-//            roatateView(binding.idThirdArrow);
-        }
-
-
-        binding.vendorDropDown.setOnClickListener {
-
-
-            if (binding.vendorContainer.visibility == View.VISIBLE) {
-                binding.vendorContainer.visibility = View.GONE
-                binding.idVendorArrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_down_24)
-            } else {
-                binding.vendorContainer.visibility = View.VISIBLE
-                binding.idVendorArrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_up_24)
-            }
-
-            binding.physicalContainer.visibility = View.GONE
-            binding.secondConatiner.visibility = View.GONE
-            binding.thirdConatiner.visibility = View.GONE
-
-            binding.idSecondArrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_down_24)
-            binding.idFirstArrrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_down_24)
-            binding.idThirdArrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_down_24)
-
-
-        }
 
         binding.idNoune.setOnClickListener {
             val tempList: List<AttributesItem> = mPVData.characteristics.filter { s -> s.definition != null }
@@ -463,9 +383,7 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
                         override fun btnPositiveSelected(dialog: DialogInterface) {
                             dialog.dismiss()
                             showBottomSheet()
-
                         }
-
                         override fun btnNegativeSelected(dialog: DialogInterface) {
                             dialog.dismiss()
                         }
@@ -483,24 +401,15 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             }
 
             getNounViewModel.getModifier(mPVData.noun ?: "").let {
-
-
                 val tempList: ArrayList<AttributesItem> = ArrayList()
-
                 it.let {
-
-
                     it.forEach {
-
                         val test = tempList.filter { s -> (s.modifier.equals(it.modifier)) }
-
                         if (test.isEmpty()) {
                             tempList.add(it)
                         }
                     }
-
                 }
-
 
                 var modalBottomSheet: ChooseModifierBottomsheet? = null
 
@@ -510,8 +419,6 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
                             mPVData.modifier = noun
                             binding.idModifier.setText(noun)
                             modalBottomSheet?.dismiss()
-
-
 
                             getNounViewModel.getAttributes(
                                 mPVData.noun ?: "",
@@ -536,12 +443,9 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             modalBottomSheet = ChooseNounBottomsheet("Noun", it, object : ItemSelectedForNoune {
                 override fun selectedItem(noun: String) {
                     mPVData.noun = noun
-//                        binding.idNoune.setText(noun)
                     mPVData.modifier = ""
                     mPVData.characteristics.clear()
-
                     updateData()
-
                     modalBottomSheet?.dismiss()
                 }
             })
@@ -577,64 +481,50 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
 
     private fun updateData() {
         binding.uniqueid.text = "Item Code: " + mPVData.itemcode
-        binding.sapCode.setText(mPVData.sapcode)
-        binding.idStorageBin.setText(mPVData.storagebin)
-        binding.idSysBal.setText(mPVData.sysbal)
-//        binding.idQtyAsOn.setText(mPVData.quantity)
-        binding.idUOM.setText(mPVData.uOM)
         binding.idPhyBal.setText(mPVData.pysbal)
-        binding.idPhysicalObservation.text = mPVData.pysicalObservation
-        binding.idNoOfItemPV.setText(mPVData.pysicalObservationQty)
-        binding.idNoOfItemExpired.setText(mPVData.expiredQty)
-        binding.idSelfLife.setText(mPVData.selfLife)
-        binding.idBINUpdation.setText(mPVData.binUpdation)
-        binding.idAdditionalInfo.setText(mPVData.additioninfo)
-        binding.idRemark.setText(mPVData.cRemarks)
-        binding.idDescription.setText(mPVData.materialDesc)
-        binding.idDisc.setText(mPVData.equipmentDesc)
-        binding.idMake.setText(mPVData.make)
-        binding.idModelPartNo.setText(mPVData.model)
-
-
-        binding.idStorageLocation.setText(mPVData.stockRemark)
-        binding.idGRDate.text = mPVData.gRDate
-        binding.idExpiredDate.text = mPVData.expiredDate
-        binding.idQtyAsOn.text = mPVData.qtyasonDate
-
         binding.idNoune.text = mPVData.noun
         binding.idModifier.text = mPVData.modifier
-        binding.idSAPCOde.text = mPVData.sapcode
-        binding.idStorageLocationValue.text = mPVData.stroageLocation
-        binding.idStorageBinValue.text = mPVData.stroageBin
-        binding.idSYSValue.text = mPVData.sysbal
-        binding.idUOMValue.text = mPVData.uOM
-//        binding.idManufacturerName.setText(mPVData.vendorsuppliers.manufacture)
-//        binding.idParthNo.setText(mPVData.vendorsuppliers.partNo)
-//        binding.idModelNo.setText(mPVData.vendorsuppliers.modelNo)
 
 
-//            binding.idEquipModelNo.setText(mPVData.equipment.modelno)
-//            binding.idEquipManufacture.setText(mPVData.equipment.manufacturer)
-//            binding.idEquipTagNo.setText(mPVData.equipment.tagno)
-//            binding.idSerialNo.setText(mPVData.equipment.serialno)
-//            binding.idEquipAdditionalInfo.setText(mPVData.equipment.additionalinfo)
-//            binding.idEquipName.setText(mPVData.equipment.name)
 
-
-        mPVData.vendorsuppliers?.let { vendorsuppliers ->
-            binding.idManufacturerName.setText(vendorsuppliers.manufacture)
-            binding.idParthNo.setText(vendorsuppliers.partNo)
-            binding.idModelNo.setText(vendorsuppliers.modelNo)
-        }
-
-        mPVData.equipment?.let { equipment ->
-            binding.idEquipModelNo.setText(equipment.modelno)
-            binding.idEquipManufacture.setText(equipment.manufacturer)
-            binding.idEquipTagNo.setText(equipment.tagno)
-            binding.idSerialNo.setText(equipment.serialno)
-            binding.idEquipAdditionalInfo.setText(equipment.additionalinfo)
-            binding.idEquipName.setText(equipment.name)
-        }
+//        binding.sapCode.setText(mPVData.sapcode)
+//        binding.idStorageBin.setText(mPVData.storagebin)
+//        binding.idSysBal.setText(mPVData.sysbal)
+//        binding.idUOM.setText(mPVData.uOM)
+//        binding.idPhysicalObservation.text = mPVData.pysicalObservation
+//        binding.idNoOfItemPV.setText(mPVData.pysicalObservationQty)
+//        binding.idNoOfItemExpired.setText(mPVData.expiredQty)
+//        binding.idSelfLife.setText(mPVData.selfLife)
+//        binding.idBINUpdation.setText(mPVData.binUpdation)
+//        binding.idAdditionalInfo.setText(mPVData.additioninfo)
+//        binding.idRemark.setText(mPVData.cRemarks)
+//        binding.idDescription.setText(mPVData.materialDesc)
+//        binding.idDisc.setText(mPVData.equipmentDesc)
+//        binding.idMake.setText(mPVData.make)
+//        binding.idModelPartNo.setText(mPVData.model)
+//        binding.idStorageLocation.setText(mPVData.stockRemark)
+//        binding.idGRDate.text = mPVData.gRDate
+//        binding.idExpiredDate.text = mPVData.expiredDate
+//        binding.idQtyAsOn.text = mPVData.qtyasonDate
+//        binding.idSAPCOde.text = mPVData.sapcode
+//        binding.idStorageLocationValue.text = mPVData.stroageLocation
+//        binding.idStorageBinValue.text = mPVData.stroageBin
+//        binding.idSYSValue.text = mPVData.sysbal
+//        binding.idUOMValue.text = mPVData.uOM
+//        mPVData.vendorsuppliers?.let { vendorsuppliers ->
+//            binding.idManufacturerName.setText(vendorsuppliers.manufacture)
+//            binding.idParthNo.setText(vendorsuppliers.partNo)
+//            binding.idModelNo.setText(vendorsuppliers.modelNo)
+//        }
+//
+//        mPVData.equipment?.let { equipment ->
+//            binding.idEquipModelNo.setText(equipment.modelno)
+//            binding.idEquipManufacture.setText(equipment.manufacturer)
+//            binding.idEquipTagNo.setText(equipment.tagno)
+//            binding.idSerialNo.setText(equipment.serialno)
+//            binding.idEquipAdditionalInfo.setText(equipment.additionalinfo)
+//            binding.idEquipName.setText(equipment.name)
+//        }
 
 
         loadMaterialImage()
@@ -649,37 +539,33 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             }
         }
 
-        binding.sapCode.addTextChangedListener(MyTextWatcher("sapCode"))
-        binding.idStorageBin.addTextChangedListener(MyTextWatcher("idStorageBin"))
-        binding.idStorageLocation.addTextChangedListener(MyTextWatcher("idStorageLocation"))
-        binding.idSysBal.addTextChangedListener(MyTextWatcher("idSysBal"))
-        binding.idUOM.addTextChangedListener(MyTextWatcher("idUOM"))
-        binding.idPhyBal.addTextChangedListener(MyTextWatcher("idPhyBal"))
-        binding.idPhysicalObservation.addTextChangedListener(MyTextWatcher("idPhysicalObservation"))
-        binding.idNoOfItemPV.addTextChangedListener(MyTextWatcher("idNoOfItemPV"))
-        binding.idNoOfItemExpired.addTextChangedListener(MyTextWatcher("idNoOfItemExpired"))
-        binding.idSelfLife.addTextChangedListener(MyTextWatcher("idSelfLife"))
-        binding.idBINUpdation.addTextChangedListener(MyTextWatcher("idBINUpdation"))
-        binding.idAdditionalInfo.addTextChangedListener(MyTextWatcher("idAdditionalInfo"))
-        binding.idRemark.addTextChangedListener(MyTextWatcher("idRemark"))
-        binding.idDescription.addTextChangedListener(MyTextWatcher("idDescription"))
-        binding.idDisc.addTextChangedListener(MyTextWatcher("idDisc"))
-        binding.idMake.addTextChangedListener(MyTextWatcher("idMake"))
-        binding.idModelPartNo.addTextChangedListener(MyTextWatcher("idModelPartNo"))
+//        binding.sapCode.addTextChangedListener(MyTextWatcher("sapCode"))
+//        binding.idStorageBin.addTextChangedListener(MyTextWatcher("idStorageBin"))
+//        binding.idStorageLocation.addTextChangedListener(MyTextWatcher("idStorageLocation"))
+//        binding.idSysBal.addTextChangedListener(MyTextWatcher("idSysBal"))
+//        binding.idUOM.addTextChangedListener(MyTextWatcher("idUOM"))
+//        binding.idPhyBal.addTextChangedListener(MyTextWatcher("idPhyBal"))
+//        binding.idPhysicalObservation.addTextChangedListener(MyTextWatcher("idPhysicalObservation"))
+//        binding.idNoOfItemPV.addTextChangedListener(MyTextWatcher("idNoOfItemPV"))
+//        binding.idNoOfItemExpired.addTextChangedListener(MyTextWatcher("idNoOfItemExpired"))
+//        binding.idSelfLife.addTextChangedListener(MyTextWatcher("idSelfLife"))
+//        binding.idBINUpdation.addTextChangedListener(MyTextWatcher("idBINUpdation"))
+//        binding.idAdditionalInfo.addTextChangedListener(MyTextWatcher("idAdditionalInfo"))
+//        binding.idRemark.addTextChangedListener(MyTextWatcher("idRemark"))
+//        binding.idDescription.addTextChangedListener(MyTextWatcher("idDescription"))
+//        binding.idDisc.addTextChangedListener(MyTextWatcher("idDisc"))
+//        binding.idMake.addTextChangedListener(MyTextWatcher("idMake"))
+//        binding.idModelPartNo.addTextChangedListener(MyTextWatcher("idModelPartNo"))
+//        binding.idEquipModelNo.addTextChangedListener(MyTextWatcher("idEquipModelNo"))
+//        binding.idEquipManufacture.addTextChangedListener(MyTextWatcher("idEquipManufacture"))
+//        binding.idEquipTagNo.addTextChangedListener(MyTextWatcher("idEquipTagNo"))
+//        binding.idSerialNo.addTextChangedListener(MyTextWatcher("idSerialNo"))
+//        binding.idEquipAdditionalInfo.addTextChangedListener(MyTextWatcher("idEquipAdditionalInfo"))
+//        binding.idEquipName.addTextChangedListener(MyTextWatcher("idEquipName"))
+//        binding.idManufacturerName.addTextChangedListener(MyTextWatcher("idManufacturerName"))
+//        binding.idParthNo.addTextChangedListener(MyTextWatcher("idParthNo"))
+//        binding.idModelNo.addTextChangedListener(MyTextWatcher("idModelNo"))
 
-        binding.idEquipModelNo.addTextChangedListener(MyTextWatcher("idEquipModelNo"))
-        binding.idEquipManufacture.addTextChangedListener(MyTextWatcher("idEquipManufacture"))
-        binding.idEquipTagNo.addTextChangedListener(MyTextWatcher("idEquipTagNo"))
-        binding.idSerialNo.addTextChangedListener(MyTextWatcher("idSerialNo"))
-        binding.idEquipAdditionalInfo.addTextChangedListener(MyTextWatcher("idEquipAdditionalInfo"))
-        binding.idEquipName.addTextChangedListener(MyTextWatcher("idEquipName"))
-
-        binding.idManufacturerName.addTextChangedListener(MyTextWatcher("idManufacturerName"))
-        binding.idParthNo.addTextChangedListener(MyTextWatcher("idParthNo"))
-        binding.idModelNo.addTextChangedListener(MyTextWatcher("idModelNo"))
-
-//        binding.idExpiredDate.addTextChangedListener(MyTextWatcher("idExpiredDate"))
-//        binding.idGRDate.addTextChangedListener(MyTextWatcher("idGRDate"))
     }
 
 
@@ -848,29 +734,6 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
         super.onBackPressed()
     }
 
-    private fun updateDateInView() {
-        val myFormat = "MM/dd/yyyy" // mention the format you need
-        val sdf = SimpleDateFormat(myFormat, Locale.US)
-        if (selectedCalenderType.equals("idGRDate")) {
-            binding.idGRDate.text = sdf.format(cal.time)
-            mPVData.gRDate = sdf.format(cal.time)
-            selectedCalenderType = ""
-        }
-
-
-        if (selectedCalenderType.equals("idQtyAsOn")) {
-            binding.idQtyAsOn.text = sdf.format(cal.getTime())
-            mPVData.qtyasonDate = sdf.format(cal.getTime())
-            selectedCalenderType = ""
-        }
-
-        if (selectedCalenderType.equals("idExpiredDate")) {
-            binding.idExpiredDate.text = sdf.format(cal.getTime())
-            mPVData.expiredDate = sdf.format(cal.getTime())
-            selectedCalenderType = ""
-        }
-    }
-
     override fun optionChosen(action: String, from: String) {
         if (action.equals(CAMERATEXT)) {
             TedPermission.create()
@@ -1030,69 +893,25 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
 
         getNounViewModel.showSuccess.observe(this, Observer { countries ->
             countries?.let {
-                if (it.isNotEmpty()) {
-
-//                    var modalBottomSheet: ChooseNounBottomsheet? = null
-//
-//                    modalBottomSheet =  ChooseNounBottomsheet("Noun", it, object : ItemSelectedForNoune{
-//                        override fun selectedItem(noun: String) {
-//                            mPVData.noun = noun
-//                            binding.idNoune.setText(noun)
-//                            modalBottomSheet?.dismiss()
-//                        }
-//                    })
-//
-//                    modalBottomSheet?.show(supportFragmentManager, FunctionalLocationChooseBottomsheet.TAG)
-//
-//                    getNounViewModel.showSuccess.postValue(ArrayList<NounItem>())
-
-
-                }
+                if (it.isNotEmpty()) { }
 
             }
         })
 
         getNounViewModel.showSuccessModifier.observe(this, Observer { idModifier ->
             idModifier?.let {
-
-//                if (it.isNotEmpty()){
-//                    var modalBottomSheet: ChooseModifierBottomsheet? = null
-//
-//                    modalBottomSheet =  ChooseModifierBottomsheet("Noun", it, object : ItemSelectedForNoune{
-//                        override fun selectedItem(noun: String) {
-//                            mPVData.modifier = noun
-//                            binding.idModifier.setText(noun)
-//                            modalBottomSheet?.dismiss()
-//
-//
-//
-//                            getNounViewModel.getAttributes(mPVData.noun?:"", mPVData.modifier?:"")
-//
-//                        }
-//                    })
-//
-//                    modalBottomSheet?.show(supportFragmentManager, FunctionalLocationChooseBottomsheet.TAG)
-//
-//                    getNounViewModel.showSuccessModifier.postValue(ArrayList())
-//                }
             }
         })
 
 
         getNounViewModel.showSuccessAttributes.observe(this, Observer { idModifier ->
             idModifier?.let {
-
                 if (it.isNotEmpty()) {
-
                     mPVData.characteristics.clear()
                     mPVData.characteristics.addAll(it)
-
                     updateRecyclerView()
-
                     getNounViewModel.showSuccessAttributes.postValue(ArrayList())
                 }
-
-
             }
         })
 
@@ -1114,6 +933,7 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
     }
 
     var mAdapter = GenericRecyclerAdapter<Observations>()
+    var mAdapterNew = GenericRecyclerAdapter<Observations>()
 
     private fun updateRecyclerView() {
 
@@ -1126,13 +946,110 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
         
         binding.idCharctersticContainer.isVisible = mPVData.observations.isNotEmpty()
 
-        mAdapter.listOfItems = mPVData.observations
 
+
+
+
+
+        mAdapterNew.listOfItems = mPVData.observations
+        mAdapterNew.expressionViewHolderBinding={eachItem, viewBinding ->
+            val view = viewBinding as VendorLayoutBinding
+            if (eachItem.isLast == true) {
+                view.remove.setBackgroundResource(R.drawable.add_button_icon)
+
+            } else {
+                view.remove.setBackgroundResource(R.drawable.ic_baseline_remove_circle_24)
+            }
+
+            view.idManufacturerName.setOnClickListener {
+                val conditions = arrayListOf(
+                    "MANUFACTURER",
+                    "SUPPLIER")
+
+                var modalBottomSheet: ChooseSiteBottomSheetNew? = null
+                modalBottomSheet = ChooseSiteBottomSheetNew(conditions,"vendorType",object : ItemSelectedForNoune {
+                    override fun selectedItem(name: String) {
+                       if (name.isNotEmpty()){
+                           view.idManufacturerName.text=name
+                       }
+                        modalBottomSheet?.dismiss()
+                    }
+                })
+
+                modalBottomSheet.show(
+                    supportFragmentManager,
+                    FunctionalLocationChooseBottomsheet.TAG)
+
+
+            }
+
+
+            view.idParthNo.setOnClickListener {
+                val conditions = arrayListOf(
+                    "PART NUMBER",
+                    "DRAWING NUMBER",
+                    "SUPPLIER PART NUMBER",
+                    "POSITION NUMBER",
+                    "MODEL NUMBER",
+                    "ALTERNATE PART NUMBER",
+                    "DRAWING & POSITION NUMBER",
+                    "REFERENCE NUMBER",
+                    "SERIAL NUMBER",
+                    "TAG NUMBER")
+
+                var modalBottomSheet: ChooseSiteBottomSheetNew? = null
+                modalBottomSheet = ChooseSiteBottomSheetNew(conditions,"vendorFlag",object : ItemSelectedForNoune {
+                    override fun selectedItem(name: String) {
+                        if (name.isNotEmpty()){
+                            view.idParthNo.text=name
+                        }
+                        modalBottomSheet?.dismiss()
+                    }
+                })
+
+                modalBottomSheet!!.show(
+                    supportFragmentManager,
+                    FunctionalLocationChooseBottomsheet.TAG)
+
+            }
+
+
+
+            view.remove.setOnClickListener {
+                if (eachItem.isLast) {
+                    mPVData.observations.add(Observations())
+                    view.horizontalView1.visibility=View.VISIBLE
+                } else {
+                    mPVData.observations.remove(eachItem)
+                    view.horizontalView1.visibility=View.GONE
+                }
+
+                updateObseData()
+                mAdapterNew.listOfItems = mPVData.observations
+            }
+
+
+
+
+        }
+
+        mAdapterNew.expressionOnCreateViewHolder = { viewGroup ->
+            VendorLayoutBinding.inflate(LayoutInflater.from(viewGroup.context),
+                viewGroup, false)
+        }
+
+        binding.recyclerViewVendor.apply {
+            layoutManager = LinearLayoutManager(context)
+            adapter = mAdapterNew
+        }
+
+
+        mAdapter.listOfItems = mPVData.observations
         mAdapter.expressionViewHolderBinding = { eachItem, viewBinding ->
             val view = viewBinding as ItemPhysicslObsBinding
 
             if (eachItem.isLast == true) {
-                view.remove.setBackgroundResource(R.drawable.add_image_new)
+                view.remove.setBackgroundResource(R.drawable.add_button_icon)
             } else {
                 view.remove.setBackgroundResource(R.drawable.ic_baseline_remove_circle_24)
             }
@@ -1143,31 +1060,42 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             view.idPhysicalObservation.text = eachItem.observation
 
             view.idPhysicalObservation.setOnClickListener {
-                if (masterData!=null){
-                    var modalBottomSheet: FunctionalLocationChooseBottomsheet? = null
-                    modalBottomSheet = FunctionalLocationChooseBottomsheet(PhysicalObs, masterData!!,
-                        object : FuntionalLocationFragment.itemSelected {
-                            override fun selectedItem(id: String, code: String, name: String) {
-                                modalBottomSheet?.dismiss()
-                                VerificationDetailsActivity.mPVData.equipmentType = id
-                                eachItem.observation = name
-                                mPVData.observations[eachItem.id] = eachItem
+                val conditions = arrayListOf(
+                    "DAMAGED",
+                    "CORRODED",
+                    "NAME PLATE CLARITY",
+                    "TECHNICALLY OBSOLETE",
+                    "ALREADY USED",
+                    "BROKEN",
+                    "PASS THEIR SHELF LIFE",
+                    "NOT AVAILABLE IN SAP BUT PHY AVAILABLE",
+                    "SURPLUS",
+                    "NOT PHYSICALLY AVAILABLE")
 
-                                view.idPhysicalObservation.text = name
-                            }
-                        })
+                var modalBottomSheet: ChooseSiteBottomSheetNew? = null
+                modalBottomSheet = ChooseSiteBottomSheetNew(conditions,"physical",object : ItemSelectedForNoune {
+                    override fun selectedItem(name: String) {
+                        if (name == lastSelectedItem) {
+                            Toast.makeText(this@VerificationDetailsNewActivity, "You already selected this item", Toast.LENGTH_SHORT).show()
+                        } else {
+                            // Update the UI if a different item is selected
+                            lastSelectedItem = name // Update the last selected item
+                            mPVData.pysicalObservation = name
+                            view.idPhysicalObservation.text = name
+                            eachItem.observation = name
+                            mPVData.observations[eachItem.id] = eachItem
+                            modalBottomSheet?.dismiss()
+                        }
+                    }
+                })
 
-                    modalBottomSheet.show(
-                        supportFragmentManager,
-                        FunctionalLocationChooseBottomsheet.TAG)
-                }else{
-                    Toast.makeText(this,"No data Available here !!",Toast.LENGTH_SHORT).show()
-                }
+                modalBottomSheet!!.show(
+                    supportFragmentManager,
+                    FunctionalLocationChooseBottomsheet.TAG)
 
             }
 
-            view.idNoOfItemExpired.addTextChangedListener(
-                ItemTextWatcher(eachItem, "idNoOfItemExpired"))
+            view.idNoOfItemExpired.addTextChangedListener(ItemTextWatcher(eachItem, "idNoOfItemExpired"))
 //            view.idPhysicalObservation.addTextChangedListener(ItemTextWatcher(
 //                eachItem,
 //                "idPhysicalObse
@@ -1177,6 +1105,7 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             view.remove.setOnClickListener {
                 if (eachItem.isLast) {
                     mPVData.observations.add(Observations())
+
                 } else {
                     mPVData.observations.remove(eachItem)
                 }
@@ -1190,11 +1119,11 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             }
         }
 
+
         mAdapter.expressionOnCreateViewHolder = { viewGroup ->
             ItemPhysicslObsBinding.inflate(LayoutInflater.from(viewGroup.context),
                 viewGroup, false)
         }
-
         //finally put the adapter to recyclerview
         binding.recyclerViewPhyObs.apply {
             layoutManager = LinearLayoutManager(context)

@@ -7,25 +7,19 @@ import android.view.ViewGroup
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
-import com.fertail.istock.Constant
-import com.fertail.istock.R
+import com.fertail.istock.commonApplication.Constant
 import com.fertail.istock.database.table.PoMainAndSubTable
 import com.fertail.istock.database.table.PoMainTable
 import com.fertail.istock.database.table.PoSubTable
 import com.fertail.istock.databinding.AddPoListBottomSheetBinding
-import com.fertail.istock.databinding.FragmentEpuipmentInfoBinding
-import com.fertail.istock.databinding.LayoutPersistentBottomSheetBinding
 import com.fertail.istock.util.CommonUtils
-import com.fertail.istock.view_model.GetNounViewModel
 import com.fertail.istock.view_model.PoViewModel
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.flow.collect
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
-class AddPoListSheetDialogFragment : BottomSheetDialogFragment(), Constant{
+class AddPoListSheetDialogFragment : BottomSheetDialogFragment(), Constant {
 
     private var _binding: AddPoListBottomSheetBinding? = null
     private val binding get() = _binding!!

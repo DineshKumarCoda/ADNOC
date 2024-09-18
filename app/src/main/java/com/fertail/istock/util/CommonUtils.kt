@@ -11,6 +11,9 @@ import android.provider.MediaStore
 import android.util.Log
 import androidx.exifinterface.media.ExifInterface
 import com.fertail.istock.*
+import com.fertail.istock.activity.LoginActivity
+import com.fertail.istock.commonApplication.CommonInterface
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.internetChecking.NetworkChangeReceiver
 import java.io.File
 
@@ -76,7 +79,6 @@ object CommonUtils {
 
 
     fun showLogotPopup(context: Context){
-
         if(iStockApplication.pvDataCompletedModel.data.isNotEmpty()) {
             showAlert(context, "Please upload all completed item before you logout")
             return

@@ -7,9 +7,9 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
-import com.fertail.istock.VerificationDetailsActivity
+import com.fertail.istock.activity.VerificationDetailsActivity
 import com.fertail.istock.databinding.FragmentFunctionalLocationBinding
-import com.fertail.istock.iStockApplication
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.model.GetAllMasterDataResponse
 import com.fertail.istock.ui.BaseFragment
 import com.fertail.istock.ui.bottomsheet.FunctionalLocationChooseBottomsheet

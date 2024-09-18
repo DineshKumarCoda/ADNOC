@@ -1,10 +1,8 @@
-package com.fertail.istock
+package com.fertail.istock.activity
 
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.navigation.findNavController
-import androidx.navigation.ui.AppBarConfiguration
 import com.fertail.istock.databinding.ActivityVerificationDetailsBinding
 import com.fertail.istock.model.PVData
 

@@ -3,9 +3,7 @@ package com.fertail.istock.view_model
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.fertail.istock.api.iStockService
-import com.fertail.istock.iStockApplication
 import com.fertail.istock.model.*
-import com.google.gson.Gson
 import kotlinx.coroutines.*
 
 class SaveEquipmentViewModel : ViewModel() {

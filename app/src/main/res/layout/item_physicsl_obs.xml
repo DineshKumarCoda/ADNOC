@@ -4,13 +4,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginStart="@dimen/_2sdp"
         android:orientation="horizontal">
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/_2sdp"
-            android:layout_weight="2"
+            android:layout_weight="1"
             android:orientation="vertical">
 
             <com.google.android.material.textview.MaterialTextView
@@ -20,8 +21,9 @@
                 android:fontFamily="@font/poppins_medium"
                 android:text="Physical Observation"
                 android:singleLine="true"
-                android:textColor="@color/side_menu_text_color"
-                android:textSize="@dimen/_10ssp" />
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_11sdp" />
 
 
             <com.google.android.material.textview.MaterialTextView
@@ -39,7 +41,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_2sdp"
-            android:layout_weight="1"
+            android:layout_weight=".6"
             android:orientation="vertical">
 
             <com.google.android.material.textview.MaterialTextView
@@ -48,8 +50,9 @@
                 android:contentDescription="@string/nav_header_desc"
                 android:fontFamily="@font/poppins_medium"
                 android:text="No.of items"
-                android:textColor="@color/side_menu_text_color"
-                android:textSize="@dimen/_10ssp" />
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_11sdp" />
 
 
             <EditText
@@ -63,14 +66,34 @@
         </LinearLayout>
 
 
-    <ImageButton
-        android:id="@+id/remove"
-        android:layout_margin="@dimen/_5sdp"
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_2sdp"
+        android:layout_weight=".5"
         android:layout_gravity="center"
-        android:background="@drawable/ic_baseline_remove_circle_24"
-        android:layout_width="@dimen/_20sdp"
-        android:layout_height="@dimen/_20sdp"/>
+        android:orientation="horizontal">
 
+
+        <ImageButton
+            android:id="@+id/camera_iv"
+            android:layout_margin="@dimen/_5sdp"
+            android:layout_gravity="center"
+            android:background="@drawable/ic_camera_alt"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_20sdp"/>
+
+
+        <ImageButton
+            android:id="@+id/remove"
+            android:layout_margin="@dimen/_5sdp"
+            android:layout_gravity="center"
+            android:background="@drawable/ic_baseline_remove_circle_24"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_20sdp"/>
+
+
+    </LinearLayout>
 
     </LinearLayout>
 

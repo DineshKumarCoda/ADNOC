@@ -1,10 +1,7 @@
-package com.fertail.istock
+package com.fertail.istock.commonApplication
 
 import android.content.Context
 import android.content.SharedPreferences
-import android.net.Uri
-import com.fertail.istock.model.PVData
-import com.google.gson.Gson
 import javax.inject.Inject
 
 class AppPreference @Inject constructor(context: Context) {

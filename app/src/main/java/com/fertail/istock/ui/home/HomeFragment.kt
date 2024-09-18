@@ -13,7 +13,10 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.fertail.istock.*
+import com.fertail.istock.activity.DashboardActivity
+import com.fertail.istock.activity.QRScanningDetailActivity
 import com.fertail.istock.amazonApi.S3Uploader
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.databinding.FragmentHomeBinding
 import com.fertail.istock.model.UserDetailsResponse
 import com.fertail.istock.ui.ScannerActivity
@@ -181,6 +184,7 @@ class HomeFragment : Fragment() {
             (activity as DashboardActivity?)?.openDrawer()
         }
 
+
     }
 
     override fun onResume() {
@@ -207,11 +211,9 @@ class HomeFragment : Fragment() {
         })
 
         getNounViewModel.showLoading.observe(this, Observer { isLoading ->
-
             if (isLoading){
                 binding.progressbar.visibility = View.VISIBLE
             }else{
-
                 if (iStockApplication.appPreference.LocationHierarchy == "") {
                     getNounViewModel.getAllLocationHierarchy()
                 }else if (iStockApplication.appPreference.AssetTypeMaster == "") {

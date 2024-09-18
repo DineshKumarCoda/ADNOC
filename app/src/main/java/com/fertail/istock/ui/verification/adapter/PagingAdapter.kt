@@ -5,13 +5,9 @@ import android.view.ViewGroup
 import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
-import com.fertail.istock.ItemSelectedForNoune
+import com.fertail.istock.activity.ItemSelectedForNoune
 import com.fertail.istock.databinding.ItemFunctionalBinding
-import com.fertail.istock.model.AttributesItem
 import com.fertail.istock.model.NounTable
-import dagger.hilt.android.AndroidEntryPoint
-import okhttp3.internal.notifyAll
-import javax.inject.Inject
 
 class PagingAdapter constructor(val param: ItemSelectedForNoune) :
     PagingDataAdapter<NounTable, PagingAdapter.MainViewHolder>(DIFF_CALLBACK) {
@@ -44,7 +40,6 @@ class PagingAdapter constructor(val param: ItemSelectedForNoune) :
                 param.selectedItem(item?.noun?:"")
             }
         }
-
 
     }
 }

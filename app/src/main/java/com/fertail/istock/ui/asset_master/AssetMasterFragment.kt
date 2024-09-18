@@ -6,9 +6,8 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import com.fertail.istock.DashboardActivity
+import com.fertail.istock.activity.DashboardActivity
 import com.fertail.istock.databinding.FragmentAssetMasterBinding
-import com.fertail.istock.databinding.FragmentHomeBinding
 import com.fertail.istock.ui.home.HomeViewModel
 
 class AssetMasterFragment : Fragment()  {

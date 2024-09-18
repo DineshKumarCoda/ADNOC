@@ -8,7 +8,7 @@ import androidx.paging.PagingConfig
 import androidx.paging.cachedIn
 import com.fertail.istock.api.iStockService
 import com.fertail.istock.database.ProjectDeo
-import com.fertail.istock.iStockApplication
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.model.AttributesItem
 import com.fertail.istock.model.ModifierItem
 import com.fertail.istock.model.NounItem
@@ -77,56 +77,23 @@ class GetNounViewModel @Inject constructor(private val database : ProjectDeo) : 
     fun getModifier(noun: String) : ArrayList<AttributesItem>{
         val item : ArrayList<AttributesItem> = ArrayList()
         showLoading.value = true
-
         database.getModifier(noun).let {
             item.addAll(it)
         }
-
         showLoading.postValue(false)
 
         return item
-
-//        job = CoroutineScope(Dispatchers.IO + exceptionHandler).launch {
-//            val response = mIStockService.getModifier(noun)
-//            withContext(Dispatchers.Main) {
-//                if (response.isSuccessful) {
-//                    val gson = Gson()
-//                    val json = gson.toJson(response.body())
-//                    iStockApplication.appPreference.KEY_All_Master = json
-//                    showSuccessModifier.postValue(response.body())
-//                    showLoading.postValue(false)
-//                } else {
-//                    onError("Error : ${response.message()} ")
-//                }
-//
-//            }
-//        }
     }
 
     fun getAttributes(noun: String, modifier:String) {
         showLoading.value = true
         job = CoroutineScope(Dispatchers.IO + exceptionHandler).launch {
-
             database.getAttribute(noun, modifier).let {
                 val item : ArrayList<AttributesItem> = ArrayList()
                 item.addAll(it)
                 showSuccessAttributes.postValue(item)
                 showLoading.postValue(false)
             }
-
-//            val response = mIStockService.getAttributes(noun, modifier)
-//            withContext(Dispatchers.Main) {
-//                if (response.isSuccessful) {
-//                    val gson = Gson()
-//                    val json = gson.toJson(response.body())
-//                    iStockApplication.appPreference.KEY_All_Master = json
-//                    showSuccessAttributes.postValue(response.body())
-//                    showLoading.postValue(false)
-//                } else {
-//                    onError("Error : ${response.message()} ")
-//                }
-//
-//            }
         }
     }
 
@@ -160,7 +127,6 @@ class GetNounViewModel @Inject constructor(private val database : ProjectDeo) : 
             val response = mIStockService.getLocationHierarchyMaster()
             withContext(Dispatchers.Main) {
                 if (response.isSuccessful) {
-
                     response.body()?.let {
                         database.insertLocationHierarchyMaster(it)
                     }
@@ -186,25 +152,14 @@ class GetNounViewModel @Inject constructor(private val database : ProjectDeo) : 
             val response = mIStockService.getDictionary()
             withContext(Dispatchers.Main) {
                 if (response.isSuccessful) {
-//                    val gson = Gson()
-//                    val json = gson.toJson(response.body())
-
-
                     val gson = Gson()
                     val json = gson.toJson(response.body())
                     val myType = object : TypeToken<ArrayList<NounTable>>() {}.type
-                    val nounItem = gson.fromJson<ArrayList<NounTable>>(
-                        json,
-                        myType
-                    )
-
+                    val nounItem = gson.fromJson<ArrayList<NounTable>>(json, myType)
                     nounItem.let {
                         val tempList :  ArrayList<NounTable> = ArrayList()
-
                         it.forEach {
-
                             val test =  tempList.filter {   s -> (s.noun.equals(it.noun))}
-
                             if (test.isEmpty()){
                                 tempList.add(it)
                             }
@@ -212,12 +167,6 @@ class GetNounViewModel @Inject constructor(private val database : ProjectDeo) : 
 
                         database.insertNounItem(tempList)
                     }
-
-
-
-
-//                    iStockApplication.appPreference.KEY_All_Master = json
-//                    showSuccessAttributes.postValue(response.body())
                     showLoading.postValue(false)
                     response.body()?.let {
                         database.insertDictionary(it)

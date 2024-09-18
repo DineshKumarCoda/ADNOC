@@ -6,9 +6,8 @@ import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.fertail.istock.VerificationDetailsActivity
+import com.fertail.istock.activity.VerificationDetailsActivity
 import com.fertail.istock.databinding.FragmentAsetBuildingBinding
-import com.fertail.istock.databinding.FragmentEquipmentBinding
 import com.fertail.istock.ui.BaseFragment
 
 class AssetBuildingFragment : BaseFragment() {

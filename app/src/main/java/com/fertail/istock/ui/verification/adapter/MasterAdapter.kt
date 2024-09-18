@@ -3,7 +3,7 @@ package com.fertail.istock.ui.verification.adapter
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.fertail.istock.ItemSelectedForNoune
+import com.fertail.istock.activity.ItemSelectedForNoune
 import com.fertail.istock.databinding.ItemFunctionalBinding
 import com.fertail.istock.model.AllMasterItem
 

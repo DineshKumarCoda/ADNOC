@@ -1,15 +1,16 @@
-package com.fertail.istock
+package com.fertail.istock.activity
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.fertail.istock.ui.verification.adapter.ApiListAdapter
 import com.fertail.istock.databinding.ActivityApiListBinding
 import com.fertail.istock.util.CommonUtils
 
 class ApiListActivity : AppCompatActivity() {
 
     private lateinit var binding:ActivityApiListBinding
-    private lateinit var adapter:ApiListAdapter
+    private lateinit var adapter: ApiListAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

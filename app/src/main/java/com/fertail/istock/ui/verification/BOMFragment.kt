@@ -8,6 +8,10 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.fertail.istock.*
+import com.fertail.istock.activity.VerificationDetailsActivity
+import com.fertail.istock.activity.VerificationDetailsMobileActivity
+import com.fertail.istock.commonApplication.CommonInterface
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.databinding.FragmentBomBinding
 import com.fertail.istock.model.BOMModel
 import com.fertail.istock.model.NumberData

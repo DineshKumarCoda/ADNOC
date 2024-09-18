@@ -1,4 +1,4 @@
-package com.fertail.istock
+package com.fertail.istock.activity
 
 
 import android.content.Context
@@ -11,7 +11,11 @@ import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.fertail.istock.ui.verification.adapter.ExcelReportEquipmentAdapter
+import com.fertail.istock.ui.verification.adapter.ExcelReportMaterialAdapter
+import com.fertail.istock.R
 import com.fertail.istock.databinding.ActivityCompletedReportBinding
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.util.CommonUtils
 import com.fertail.istock.util.SessionManager
 import com.fertail.istock.util.UriWithDate
@@ -20,9 +24,6 @@ import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
 import java.io.File
 import java.io.FileOutputStream
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 class CompletedReportActivity : AppCompatActivity() {
     lateinit var binding: ActivityCompletedReportBinding
@@ -41,12 +42,12 @@ class CompletedReportActivity : AppCompatActivity() {
         session = SessionManager(this)
         EventBus.getDefault().register(this)
         callAdapter()
-        clickListner()
+        clickListener()
 
     }
 
 
-    private fun clickListner() {
+    private fun clickListener() {
         binding.imgBack.setOnClickListener {
             finish()
         }

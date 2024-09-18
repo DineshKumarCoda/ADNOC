@@ -12,9 +12,8 @@ import android.widget.Button
 import android.widget.ImageButton
 import android.widget.SeekBar
 import android.widget.TextView
-import com.fertail.istock.ImageZoomActivity
+import com.fertail.istock.activity.ImageZoomActivity
 import com.fertail.istock.R
-import com.fertail.istock.VideoPlayerActivity
 import com.fertail.istock.ui.dataclass.CustomInterface
 
 class AudioPlayerSingle : AppCompatActivity() {

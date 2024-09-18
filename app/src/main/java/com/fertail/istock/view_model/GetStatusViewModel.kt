@@ -8,7 +8,7 @@ import androidx.paging.PagingConfig
 import androidx.paging.cachedIn
 import com.fertail.istock.api.iStockService
 import com.fertail.istock.database.ProjectDeo
-import com.fertail.istock.iStockApplication
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.model.SiteMaster
 import com.fertail.istock.ui.verification.adapter.SitePagingSource
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -47,10 +47,8 @@ class GetStatusViewModel @Inject constructor(private val database : ProjectDeo) 
     fun getAllSiteMaster() {
         showLoading.value = true
         job = CoroutineScope(Dispatchers.IO + exceptionHandler).launch {
-
             val allMasterItem: ArrayList<SiteMaster> = ArrayList()
-
-            var model = SiteMaster();
+            var model = SiteMaster()
             model.id = "1"
             model.highLevelLocation = "Active"
 

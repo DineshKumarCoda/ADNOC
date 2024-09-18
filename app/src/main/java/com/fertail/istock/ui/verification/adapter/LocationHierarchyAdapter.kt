@@ -5,7 +5,7 @@ import android.view.ViewGroup
 import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
-import com.fertail.istock.ItemSelectedForNoune
+import com.fertail.istock.activity.ItemSelectedForNoune
 import com.fertail.istock.databinding.ItemFunctionalBinding
 import com.fertail.istock.model.LocationMaster
 
@@ -32,14 +32,11 @@ class LocationHierarchyAdapter constructor(val param: ItemSelectedForNoune) :
 
     override fun onBindViewHolder(holder: MainViewHolder, position: Int) {
         val item = getItem(position)
-
         holder.binding.apply {
             this.idDescription.text = item?.locationHierarchy?:""
             this.baseCardview.setOnClickListener {
                 param.selectedItem(item?.locationHierarchy?:"")
             }
         }
-
-
     }
 }

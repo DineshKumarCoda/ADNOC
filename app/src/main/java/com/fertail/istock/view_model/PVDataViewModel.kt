@@ -1,12 +1,10 @@
 package com.fertail.istock.view_model
 
-import android.os.Handler
-import android.os.Looper
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.fertail.istock.Constant
+import com.fertail.istock.commonApplication.Constant
 import com.fertail.istock.api.iStockService
-import com.fertail.istock.iStockApplication
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.model.PVData
 import com.fertail.istock.util.NetworkUtils
 import com.google.gson.Gson

@@ -4,11 +4,12 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.fertail.istock.Constant
+import com.fertail.istock.commonApplication.Constant
 import com.fertail.istock.databinding.LayoutPersistentBottomSheetBinding
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
-class CustomBottomSheetDialogFragment (val assets: String,val actionListener: actionSelected) : BottomSheetDialogFragment(), Constant{
+class CustomBottomSheetDialogFragment (val assets: String,val actionListener: actionSelected) : BottomSheetDialogFragment(),
+    Constant {
 
     private var _binding: LayoutPersistentBottomSheetBinding? = null
     private val binding get() = _binding!!

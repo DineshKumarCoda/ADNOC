@@ -1,5 +1,6 @@
 package com.fertail.istock.ui.profile
 
+import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
@@ -11,22 +12,18 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.Toast
-import androidx.core.content.ContextCompat
-import androidx.fragment.app.viewModels
-import com.fertail.istock.ApiListActivity
-import com.fertail.istock.DashboardActivity
+import com.fertail.istock.activity.ApiListActivity
+import com.fertail.istock.activity.DashboardActivity
 import com.fertail.istock.R
 import com.fertail.istock.api.iStockService
 import com.fertail.istock.databinding.FragmentProfileBinding
-import com.fertail.istock.iStockApplication
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.model.UserDetailsResponse
 import com.fertail.istock.ui.BaseFragment
 import com.fertail.istock.util.CommonUtils
-import com.fertail.istock.view_model.GetNounViewModel
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.android.synthetic.main.toolbar.view.select_iv
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
@@ -39,31 +36,28 @@ class ProfileFragment : BaseFragment() {
     private var _binding: FragmentProfileBinding? = null
     private val binding get() = _binding!!
 
-    lateinit var userDetailsResponse : UserDetailsResponse
+    private lateinit var userDetailsResponse : UserDetailsResponse
 
-    private val genDictionary : GetNounViewModel by viewModels()
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?): View? {
+    @SuppressLint("SetTextI18n")
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentProfileBinding.inflate(inflater, container, false)
-
 
         val gson = Gson()
         val myType = object : TypeToken<UserDetailsResponse>() {}.type
-        userDetailsResponse = gson.fromJson<UserDetailsResponse>(iStockApplication.appPreference.KEY_USER_DETAILS, myType)
+        userDetailsResponse = gson.fromJson(iStockApplication.appPreference.KEY_USER_DETAILS, myType)
 
         binding.appVersion?.text = CommonUtils.getAppVersion()
         binding.title.text = userDetailsResponse.firstName + " " +userDetailsResponse.lastName
-        binding.titleEmailIdResponse.setText(userDetailsResponse.emailId)
-        binding.titlePhoneIdResponse.setText(userDetailsResponse.mobile)
-        binding.titleUesrIdResponse.setText(userDetailsResponse.userName)
+        binding.titleEmailIdResponse.text = userDetailsResponse.emailId
+        binding.titlePhoneIdResponse.text = userDetailsResponse.mobile
+        binding.titleUesrIdResponse.text = userDetailsResponse.userName
 
-        binding.idUrl.text = iStockService().getBaseUrl()
+//        binding.idUrl.text = iStockService().getBaseUrl()
+        setDomainText(iStockService().getBaseUrl())
 
         clickable()
-        initToolbor()
+        initToolbar()
         return binding.root
     }
 
@@ -108,6 +102,20 @@ class ProfileFragment : BaseFragment() {
             }
         }
 
+    }
+
+    private fun setDomainText(baseUrl: String) {
+        val domain = extractDomain(baseUrl)
+        domain?.let {
+            binding.idUrl.text = it
+        }
+
+    }
+
+    private fun extractDomain(url: String): String? {
+        val regex = Regex("https?://([a-zA-Z0-9.-]+)")
+        val matchResult = regex.find(url)
+        return matchResult?.groups?.get(1)?.value
     }
 
 
@@ -166,7 +174,7 @@ class ProfileFragment : BaseFragment() {
     }
 
 
-    private fun initToolbor() {
+    private fun initToolbar() {
 
         binding.toolbarProfile.btnMenu.visibility = View.GONE
         binding.toolbarProfile.btnBack.visibility = View.VISIBLE
@@ -182,7 +190,7 @@ class ProfileFragment : BaseFragment() {
         }
 
         binding.idDictionary.setOnClickListener {
-            genDictionary.getDictionary()
+//            genDictionary.getDictionary()
         }
     }
 

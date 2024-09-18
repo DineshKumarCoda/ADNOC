@@ -9,11 +9,14 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.fertail.istock.*
+import com.fertail.istock.activity.DashboardActivity
+import com.fertail.istock.activity.VerificationDetailsMobileActivity
+import com.fertail.istock.activity.VerificationDetailsNewActivity
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.databinding.FragmentReportListBinding
 import com.fertail.istock.model.PVData
 import com.fertail.istock.ui.BaseFragment
@@ -64,7 +67,7 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
         initClickLitsner()
         observeViewModel()
         initToolbor()
-        data=iStockApplication.pvDataCompletedModel.data
+        data= iStockApplication.pvDataCompletedModel.data
         initRecyclerView(data)
         return binding.root
     }

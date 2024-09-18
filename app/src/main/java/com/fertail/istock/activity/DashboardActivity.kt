@@ -1,13 +1,10 @@
-package com.fertail.istock
+package com.fertail.istock.activity
 
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.Menu
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
 import androidx.navigation.NavController
 import androidx.navigation.Navigation
@@ -16,18 +13,15 @@ import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
+import com.fertail.istock.R
 import com.fertail.istock.databinding.ActivityDashboardBinding
 import com.fertail.istock.util.CommonUtils
 import com.google.android.material.navigation.NavigationView
 import dagger.hilt.android.AndroidEntryPoint
-import org.greenrobot.eventbus.EventBus
-import org.greenrobot.eventbus.Subscribe
-import org.greenrobot.eventbus.ThreadMode
-import java.util.*
+
 
 @AndroidEntryPoint
 class DashboardActivity : AppCompatActivity()  {
-
     private lateinit var appBarConfiguration: AppBarConfiguration
     lateinit var binding: ActivityDashboardBinding
     private lateinit var navController: NavController
@@ -58,18 +52,16 @@ class DashboardActivity : AppCompatActivity()  {
             CommonUtils.showLogotPopup(this@DashboardActivity)
         }
 
-
-        appBarConfiguration = AppBarConfiguration(
-            setOf(R.id.nav_home, R.id.nav_profile, R.id.nav_verification,
-                R.id.nav_report_list),binding.drawerLayout)
+        appBarConfiguration = AppBarConfiguration(setOf(
+            R.id.nav_home, R.id.nav_profile, R.id.nav_verification,
+            R.id.nav_report_list, R.id.nav_stock_master
+        ),binding.drawerLayout)
 
         setupActionBarWithNavController(navController, appBarConfiguration)
         navView.setupWithNavController(navController)
 
         binding.appBarMain.includedMain.navigation.setupWithNavController(navController)
         binding.appBarMain.includedMain.navigation.itemIconTintList = null
-
-
 
         binding.appBarMain.includedMain.navigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
@@ -85,15 +77,15 @@ class DashboardActivity : AppCompatActivity()  {
                     navController.navigate(R.id.nav_verification)
                     true
                 }
+
                 R.id.nav_report_list -> {
                     navController.navigate(R.id.nav_report_list)
                     true
                 }
+
                 else -> false
             }
         }
-
-
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -114,6 +106,7 @@ class DashboardActivity : AppCompatActivity()  {
         binding.drawerLayout.openDrawer(GravityCompat.END)
     }
 
+
     fun backClicked(){
         onBackPressed()
     }
@@ -126,6 +119,4 @@ class DashboardActivity : AppCompatActivity()  {
             navController.navigate(R.id.nav_home)
         }
     }
-
-
 }

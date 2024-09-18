@@ -8,7 +8,7 @@ import androidx.paging.PagingConfig
 import androidx.paging.cachedIn
 import com.fertail.istock.api.iStockService
 import com.fertail.istock.database.ProjectDeo
-import com.fertail.istock.iStockApplication
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.model.ClassificationHierarchyModel
 import com.fertail.istock.ui.verification.adapter.ClassificationHierarchyPagingSource
 import com.google.gson.Gson
@@ -55,7 +55,6 @@ class ClassificationHierarchyViewModel @Inject constructor(private val database 
                     response.body()?.let {
                         database.insertClassificationHierarchyMaster(it)
                     }
-
                     val gson = Gson()
                     val json = gson.toJson(response.body())
                     iStockApplication.appPreference.AssetTypeMaster = json

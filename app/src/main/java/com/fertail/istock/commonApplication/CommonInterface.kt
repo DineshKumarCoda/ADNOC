@@ -1,4 +1,4 @@
-package com.fertail.istock
+package com.fertail.istock.commonApplication
 
 import android.content.DialogInterface
 

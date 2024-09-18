@@ -753,7 +753,5 @@ data class AssetBuilding(
     var width: String? = null,
 
     @field:SerializedName("Location")
-    var location: String? = null
+    var location: String? = null,
 )
-
-

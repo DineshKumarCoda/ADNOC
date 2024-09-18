@@ -5,7 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.fertail.istock.Constant
+import com.fertail.istock.commonApplication.Constant
 import com.fertail.istock.R
 import com.fertail.istock.databinding.ItemCompletedReportBinding
 import com.fertail.istock.model.PVData

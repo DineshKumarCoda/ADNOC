@@ -10,12 +10,17 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.fertail.istock.*
+import com.fertail.istock.activity.DashboardActivity
+import com.fertail.istock.activity.ItemSelectedForNoune
+import com.fertail.istock.activity.VerificationDetailsMobileActivity
+import com.fertail.istock.activity.VerificationDetailsNewActivity
+import com.fertail.istock.commonApplication.CommonInterface
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.databinding.FragmentVerificationBinding
 import com.fertail.istock.model.*
 import com.fertail.istock.ui.BaseFragment
@@ -44,17 +49,12 @@ class VerificationFragment : BaseFragment(), ReportClickListener {
     private val binding get() = _binding!!
     lateinit var  viewModel: PVDataViewModel
     private val masterViewModel: GetAllMasterViewModel by viewModels()
-
-
     private val data = ArrayList<PVData>()
     lateinit var adapter: VerificationReportAdapter
-    var butnClicked = false
+    private var btnClicked = false
     var isMaterialSelected = true
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?): View {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentVerificationBinding.inflate(inflater, container, false)
 
         viewModel = ViewModelProvider(this)[PVDataViewModel::class.java]
@@ -107,14 +107,12 @@ class VerificationFragment : BaseFragment(), ReportClickListener {
             } else {
                 var modalBottomSheet : ChooseMassterBottomsheet? = null
 
-                modalBottomSheet = ChooseMassterBottomsheet( object : ItemSelectedForNoune {
+                modalBottomSheet = ChooseMassterBottomsheet(object : ItemSelectedForNoune {
                     override fun selectedItem(noun: String) {
 
                         val splittedArray = noun.split("##")
-
                         binding.idFarID.text = splittedArray[0]
                         binding.idRegion.text = splittedArray[1]
-
                         val newItem: ArrayList<PVData> = ArrayList()
                         val newItem1 = data.filter { s ->
                             (s.fixedAssetNo?.contains(splittedArray[0], true) == true)
@@ -210,8 +208,8 @@ class VerificationFragment : BaseFragment(), ReportClickListener {
         }
 
         binding.addnew.setOnClickListener {
-                butnClicked = true
-                viewModel.getCurrentLoc()
+            btnClicked = true
+            viewModel.getCurrentLoc()
 
         }
 
@@ -309,7 +307,6 @@ class VerificationFragment : BaseFragment(), ReportClickListener {
                             VerificationDetailsNewActivity.start(requireContext(), data)
                         }
                     }
-
                     override fun onPermissionDenied(deniedPermissions: List<String>) {}
                 })
                 .setDeniedMessage("If you reject permission,you can not use this service\n\nPlease turn on permissions at [Setting] > [Permission]")
@@ -319,21 +316,20 @@ class VerificationFragment : BaseFragment(), ReportClickListener {
                 .check()
 
         }else{
-            CommonUtils.showAlertWithCancel(
-                requireContext(), "Item marked as completed",
+            CommonUtils.showAlertWithCancel(requireContext(), "Item marked as completed",
                 object : CommonInterface {
                     override fun btnPositiveSelected(dialog: DialogInterface) {
                         val gson = Gson()
                         val myType = object : TypeToken<UserDetailsResponse>() {}.type
                         val userDetailsResponse = gson.fromJson<UserDetailsResponse>(
-                            iStockApplication.appPreference.KEY_USER_DETAILS,
-                            myType)
+                            iStockApplication.appPreference.KEY_USER_DETAILS, myType)
 
 
                         val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZ")
                         val currentDate = sdf.format(Date())
                         System.out.println(" C DATE is  $currentDate")
 
+                        data.remarks = "Asset Not Available"
                         data.isSaved = true
                         data.mVerificateionDate = currentDate
                         data.mVerifiedBy = userDetailsResponse.userid
@@ -341,12 +337,10 @@ class VerificationFragment : BaseFragment(), ReportClickListener {
                         var i = 0
                         var id = -1
                         for (x in iStockApplication.pvDataModel.data) {
-
                             if (x.assetNo.equals(data.assetNo)) {
                                 id = i
                                 break
                             }
-
                             i += 1
                         }
 
@@ -368,7 +362,6 @@ class VerificationFragment : BaseFragment(), ReportClickListener {
                 })
         }
 
-
     }
 
     private fun observeViewModel() {
@@ -383,13 +376,12 @@ class VerificationFragment : BaseFragment(), ReportClickListener {
 
         viewModel.getCurrentLocSuccess.observe(viewLifecycleOwner, Observer { countries ->
             countries?.let {
-                if (butnClicked) {
+                if (btnClicked) {
                     val gson = Gson()
                     val myType = object : TypeToken<UserDetailsResponse>() {}.type
                     val userDetailsResponse = gson.fromJson<UserDetailsResponse>(
                         iStockApplication.appPreference.KEY_USER_DETAILS,
-                        myType
-                    )
+                        myType)
 
 
                     val tempData = ArrayList<PVData>()
@@ -405,7 +397,6 @@ class VerificationFragment : BaseFragment(), ReportClickListener {
                     it.assetBuilding = AssetBuilding()
 
                     tempData.add(it)
-//                    itemClicked(it)
 
                     iStockApplication.updatePVData(tempData).let {
                         data.clear()
@@ -413,7 +404,7 @@ class VerificationFragment : BaseFragment(), ReportClickListener {
                         initRecyclerView(data)
                     }
 
-                    butnClicked = false
+                    btnClicked = false
                 }
 
             }

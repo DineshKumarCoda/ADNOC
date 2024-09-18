@@ -8,7 +8,7 @@ import androidx.paging.PagingConfig
 import androidx.paging.cachedIn
 import com.fertail.istock.api.iStockService
 import com.fertail.istock.database.ProjectDeo
-import com.fertail.istock.iStockApplication
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.model.LocationMaster
 import com.fertail.istock.ui.verification.adapter.LocationHierarchyPagingSource
 import com.google.gson.Gson
@@ -29,7 +29,7 @@ class LocationHierarchyViewModel @Inject constructor(private val database : Proj
     val showError = MutableLiveData<String?>()
     val showLoading = MutableLiveData<Boolean>()
 
-    var queryTxt = "";
+    var queryTxt = ""
 
     fun setQueryText(query : String){
         queryTxt = query;
@@ -51,11 +51,9 @@ class LocationHierarchyViewModel @Inject constructor(private val database : Proj
             val response = mIStockService.getLocationHierarchyMaster()
             withContext(Dispatchers.Main) {
                 if (response.isSuccessful) {
-
                     response.body()?.let {
                         database.insertLocationHierarchyMaster(it)
                     }
-
                     val gson = Gson()
                     val json = gson.toJson(response.body())
                     iStockApplication.appPreference.LocationHierarchy = json

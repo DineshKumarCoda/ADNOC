@@ -1,4 +1,4 @@
-package com.fertail.istock
+package com.fertail.istock.activity
 
 import android.content.Context
 import android.content.Intent
@@ -9,6 +9,7 @@ import android.widget.Toast
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import com.fertail.istock.databinding.ActivityLoginBinding
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.model.LoginRequest
 import com.fertail.istock.util.CommonUtils
 import com.fertail.istock.view_model.LoginViewModel

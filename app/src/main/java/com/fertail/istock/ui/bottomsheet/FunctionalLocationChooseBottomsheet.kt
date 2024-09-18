@@ -6,14 +6,13 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.fertail.istock.Constant
-import com.fertail.istock.VerificationDetailsActivity
+import com.fertail.istock.commonApplication.Constant
+import com.fertail.istock.activity.VerificationDetailsActivity
 import com.fertail.istock.databinding.BottomSheetFunctionalBinding
 import com.fertail.istock.model.*
 import com.fertail.istock.ui.verification.FuntionalLocationFragment
 import com.fertail.istock.ui.verification.adapter.*
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
-import kotlinx.android.synthetic.main.fragment_functional_location.*
 
 class FunctionalLocationChooseBottomsheet(
     internal var type: String,

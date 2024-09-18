@@ -1,6 +1,6 @@
 package com.fertail.istock.api
 
-import com.fertail.istock.iStockApplication
+import com.fertail.istock.commonApplication.iStockApplication
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -14,6 +14,7 @@ class iStockService {
 //    private val BASE_URL = "https://acb.prosolonline.com/"
 //    private val BASE_URL = "https://admin.prosolonline.com/"
     private var BASE_URL =  "https://adportsgroup.prosolonline.com/"
+//    private var BASE_URL =  "https://jazan.prosolonline.com/istock"
 //    private var BASE_URL = base()
 
 //    private val BASE_URL_WCB = "https://wcb.prosolonline.com/"

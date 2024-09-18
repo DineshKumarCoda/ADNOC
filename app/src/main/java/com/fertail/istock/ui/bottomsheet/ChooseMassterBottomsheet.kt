@@ -9,8 +9,8 @@ import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.fertail.istock.Constant
-import com.fertail.istock.ItemSelectedForNoune
+import com.fertail.istock.commonApplication.Constant
+import com.fertail.istock.activity.ItemSelectedForNoune
 import com.fertail.istock.databinding.BottomSheetFunctionalBinding
 import com.fertail.istock.ui.verification.adapter.MainLoadStateAdapter
 import com.fertail.istock.ui.verification.adapter.PagingMasterAdapter
@@ -52,8 +52,6 @@ class ChooseMassterBottomsheet(
 
         initRecyclerView()
 
-
-
         return binding.root
     }
 
@@ -63,9 +61,7 @@ class ChooseMassterBottomsheet(
         binding.helpRecyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.progressbar.visibility = View.GONE
         val adapter = PagingMasterAdapter(param)
-        binding.helpRecyclerView.adapter = adapter.withLoadStateFooter(
-            MainLoadStateAdapter()
-        )
+        binding.helpRecyclerView.adapter = adapter.withLoadStateFooter(MainLoadStateAdapter())
 
         binding.idSearch.addTextChangedListener(object :TextWatcher {
             override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {

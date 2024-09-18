@@ -19,8 +19,7 @@ class VerficationNewFragment : BaseFragment(), ReportClickListener {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
+        savedInstanceState: Bundle?): View {
         _binding = FragmentVerificationBinding.inflate(inflater, container, false)
 
         return binding.root

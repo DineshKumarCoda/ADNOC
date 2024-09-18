@@ -9,8 +9,8 @@ import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.fertail.istock.Constant
-import com.fertail.istock.ItemSelectedForNoune
+import com.fertail.istock.commonApplication.Constant
+import com.fertail.istock.activity.ItemSelectedForNoune
 import com.fertail.istock.databinding.BottomSheetFunctionalBinding
 import com.fertail.istock.model.NounTable
 import com.fertail.istock.ui.verification.adapter.GetNouneAdapter
@@ -40,16 +40,11 @@ class ChooseNounBottomsheet(
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-//        val sheetBehavior = BottomSheetBehavior.from(binding.idContainer)
-//        sheetBehavior.peekHeight = 500
-
     }
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
+        savedInstanceState: Bundle?): View {
         _binding = BottomSheetFunctionalBinding.inflate(inflater, container, false)
 
         binding.progressbar.visibility = View.VISIBLE
@@ -58,21 +53,15 @@ class ChooseNounBottomsheet(
         binding.idSearch.visibility = View.VISIBLE
 
         initRecyclerView()
-
-
-
         return binding.root
     }
 
 
     private fun initRecyclerView() {
-
         binding.helpRecyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.progressbar.visibility = View.GONE
         val adapter = PagingAdapter(param)
-        binding.helpRecyclerView.adapter = adapter.withLoadStateFooter(
-            MainLoadStateAdapter()
-        )
+        binding.helpRecyclerView.adapter = adapter.withLoadStateFooter(MainLoadStateAdapter())
 
         binding.idSearch.addTextChangedListener(object :TextWatcher {
             override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {

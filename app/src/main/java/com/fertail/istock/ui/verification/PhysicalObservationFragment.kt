@@ -7,17 +7,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.LinearLayoutManager
-import com.fertail.istock.DashboardActivity
 import com.fertail.istock.R
-import com.fertail.istock.VerificationDetailsActivity
+import com.fertail.istock.activity.VerificationDetailsActivity
 import com.fertail.istock.databinding.FragmentPhysicalObservationBinding
-import com.fertail.istock.databinding.FragmentVerificationBinding
 import com.fertail.istock.ui.BaseFragment
-import com.fertail.istock.ui.stock_help.ItemsHelpModel
-import com.fertail.istock.ui.stock_help.StockHelpAdapter
 
 class PhysicalObservationFragment  : BaseFragment() {
     private var _binding: FragmentPhysicalObservationBinding? = null

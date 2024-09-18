@@ -8,7 +8,7 @@ import androidx.paging.PagingConfig
 import androidx.paging.cachedIn
 import com.fertail.istock.api.iStockService
 import com.fertail.istock.database.ProjectDeo
-import com.fertail.istock.iStockApplication
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.model.AllMasterItem
 import com.fertail.istock.ui.verification.adapter.MasterPagingSource
 import com.google.gson.Gson
@@ -51,13 +51,9 @@ class GetAllMasterViewModel @Inject constructor(private val database : ProjectDe
             val response = mIStockService.getAllMaster()
             withContext(Dispatchers.Main) {
                 if (response.isSuccessful) {
-
-
                     response.body()?.let {
                         database.insertAllMaster(it)
                     }
-
-
                     val gson = Gson()
                     val json = gson.toJson(response.body())
                     iStockApplication.appPreference.KEY_All_Master = json

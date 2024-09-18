@@ -3,10 +3,7 @@ package com.fertail.istock.ui.scan
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import com.fertail.istock.BaseActivity
-import com.fertail.istock.DashboardActivity
-import com.fertail.istock.VerificationDetailsActivity
-import com.fertail.istock.databinding.ActivityDashboardBinding
+import com.fertail.istock.activity.BaseActivity
 import com.fertail.istock.databinding.ActivityScanBinding
 import com.fertail.istock.ui.ScannerActivity
 import com.fertail.istock.ui.dataclass.actionSelected

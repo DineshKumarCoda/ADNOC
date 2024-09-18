@@ -1,19 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
+
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical">
+            android:layout_height="0dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toTopOf="@+id/btnSave"
+            app:layout_constraintTop_toTopOf="parent">
+
 
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/topcl"
+                android:id="@+id/cons_parent"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/body_color"
@@ -26,10 +34,10 @@
                     android:id="@+id/imgBack"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
+                    android:layout_marginStart="@dimen/_10sdp"
                     android:background="@drawable/round_white"
                     android:foreground="?attr/selectableItemBackgroundBorderless"
                     android:src="@drawable/left_arrow"
-                    android:layout_marginStart="@dimen/_10sdp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -38,7 +46,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    tools:text="MAT Code: PWAWP00025"
+                    android:text="MAT Code: PWAWP00025"
                     android:textColor="@color/side_menu_text_color"
                     android:textSize="@dimen/_14ssp"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -51,13 +59,12 @@
                     android:id="@+id/select_iv"
                     android:layout_width="@dimen/_30sdp"
                     android:layout_height="@dimen/_30sdp"
-                    android:visibility="visible"
-                    android:src="@drawable/select_icon"
                     android:layout_marginEnd="10dp"
+                    android:src="@drawable/select_icon"
+                    android:visibility="visible"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
-
 
 
                 <ImageView
@@ -74,1261 +81,237 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-
             <View
                 android:id="@+id/horizontalView1"
                 android:layout_width="match_parent"
                 android:layout_height="2dp"
                 android:background="@color/line_color"
-                app:layout_constraintTop_toBottomOf="@+id/topcl" />
+                app:layout_constraintTop_toBottomOf="@+id/cons_parent" />
 
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/idDecContainer"
                 android:layout_width="match_parent"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintRight_toRightOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/horizontalView1"
+                android:layout_height="wrap_content"
                 android:layout_marginLeft="13dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginRight="13dp"
-                android:layout_height="wrap_content">
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/horizontalView1">
 
                 <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/idDiscTitle"
+                    android:id="@+id/short_des_txt"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins_medium"
-                    android:text="@string/material_description"
+                    android:text="Material Description :"
                     android:textColor="@color/black"
-                    tools:visibility="visible"
+                    android:textSize="@dimen/_11sdp"
+                    android:textStyle="bold"
                     android:visibility="visible"
-                    android:textSize="@dimen/_11ssp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
 
+                <EditText
+                    android:id="@+id/short_des_edit_txt"
+                    style="@style/edittext_style_multiline"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_30sdp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="start"
+                    android:hint="@string/type_here"
+                    android:inputType="textCapCharacters|textNoSuggestions"
+                    android:singleLine="true"
+                    android:textColor="@color/text_photo_color"
+                    android:textSize="@dimen/_10ssp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/short_des_txt" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/long_des_cons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="13dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginRight="13dp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/idDecContainer">
+
 
                 <EditText
-                    android:id="@+id/idDisc"
-                    android:layout_width="match_parent"
-                    android:fontFamily="@font/poppins_medium"
+                    android:id="@+id/idLongDisc"
                     style="@style/edittext_style_multiline"
+                    android:layout_width="match_parent"
                     android:layout_height="@dimen/_50sdp"
+                    android:fontFamily="@font/poppins_medium"
                     android:gravity="start"
                     android:hint="@string/type_here"
                     android:inputType="textCapCharacters|textNoSuggestions|textMultiLine"
                     android:textColor="@color/text_photo_color"
                     android:textSize="@dimen/_10ssp"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/idDiscTitle" />
+                    app:layout_constraintTop_toTopOf="parent" />
+
 
                 <View
-                    android:id="@+id/view1"
+                    android:id="@+id/horizontalView2"
                     android:layout_width="match_parent"
                     android:layout_height="0.7dp"
                     android:layout_marginTop="@dimen/_5sdp"
                     android:background="@color/line_color"
-                    app:layout_constraintTop_toBottomOf="@+id/idDisc" />
+                    app:layout_constraintTop_toBottomOf="@+id/idLongDisc" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+
             <androidx.core.widget.NestedScrollView
-                android:id="@+id/deatils_scrollview"
+                android:id="@+id/details_scrollview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="13dp"
-                android:layout_marginTop="10dp"
                 android:layout_marginRight="13dp"
                 android:layout_marginBottom="10dp"
-                android:layout_weight="1"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/idDecContainer">
+                app:layout_constraintTop_toBottomOf="@+id/long_des_cons">
 
-                <LinearLayout
+
+                <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    app:cardUseCompatPadding="true">
 
-                    <com.google.android.material.card.MaterialCardView
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/parent_cons_first"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        app:cardCornerRadius="@dimen/_5sdp"
-                        app:cardUseCompatPadding="true">
+                        android:layout_marginBottom="@dimen/_10sdp"
+                        android:paddingBottom="@dimen/_8sdp">
+
 
                         <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/first_drop_down"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:padding="@dimen/_5sdp">
+                            android:layout_marginHorizontal="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_5sdp"
+                            android:background="@drawable/main_title_drop_down_bg"
+                            app:layout_constraintLeft_toLeftOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
 
-                            <LinearLayout
-                                android:layout_width="match_parent"
+                            <TextView
+                                android:id="@+id/title_one"
+                                android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                               app:layout_constraintTop_toTopOf="parent">
-
-                                <LinearLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:orientation="horizontal">
-
-
-                                    <com.google.android.material.textview.MaterialTextView
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_weight=".6"
-                                        android:background="@drawable/box_bg_rect"
-                                        android:padding="@dimen/_4sdp"
-                                        android:text="SAP Code"
-                                        android:fontFamily="@font/poppins_medium"
-                                        android:textColor="@color/black"
-                                        android:textSize="@dimen/_11ssp" />
-
-                                    <com.google.android.material.textview.MaterialTextView
-                                        android:id="@+id/idSAPCOde"
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_weight="1"
-                                        android:fontFamily="@font/poppins_medium"
-                                        android:textColor="@color/black"
-                                        android:background="@drawable/box_bg_rect"
-                                        android:padding="@dimen/_4sdp"
-                                        android:textSize="@dimen/_10ssp" />
-
-
-                                </LinearLayout>
-
-                                <LinearLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:orientation="horizontal">
-
-
-                                    <com.google.android.material.textview.MaterialTextView
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_weight=".6"
-                                        android:background="@drawable/box_bg_rect"
-                                        android:padding="@dimen/_4sdp"
-                                        android:text="S.Location"
-                                        android:fontFamily="@font/poppins_medium"
-                                        android:textColor="@color/black"
-                                        android:textSize="@dimen/_11ssp" />
-
-                                    <com.google.android.material.textview.MaterialTextView
-                                        android:id="@+id/idStorageLocationValue"
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_weight="1"
-                                        android:fontFamily="@font/poppins_medium"
-                                        android:textColor="@color/black"
-                                        android:background="@drawable/box_bg_rect"
-                                        android:padding="@dimen/_4sdp"
-                                        android:textSize="@dimen/_10ssp" />
-
-
-                                </LinearLayout>
-
-                                <LinearLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:orientation="horizontal">
-
-
-                                    <com.google.android.material.textview.MaterialTextView
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_weight=".6"
-                                        android:background="@drawable/box_bg_rect"
-                                        android:padding="@dimen/_4sdp"
-                                        android:text="Storage Bin"
-                                        android:fontFamily="@font/poppins_medium"
-                                        android:textColor="@color/black"
-                                        android:textSize="@dimen/_11ssp" />
-
-                                    <com.google.android.material.textview.MaterialTextView
-                                        android:id="@+id/idStorageBinValue"
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_weight="1"
-                                        android:fontFamily="@font/poppins_medium"
-                                        android:textColor="@color/black"
-                                        android:background="@drawable/box_bg_rect"
-                                        android:padding="@dimen/_4sdp"
-                                        android:textSize="@dimen/_10ssp" />
-
-
-                                </LinearLayout>
-
-                                <LinearLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:orientation="horizontal">
-
-
-                                    <com.google.android.material.textview.MaterialTextView
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_weight=".6"
-                                        android:background="@drawable/box_bg_rect"
-                                        android:padding="@dimen/_4sdp"
-                                        android:fontFamily="@font/poppins_medium"
-                                        android:text="SYS Balance"
-                                        android:textColor="@color/black"
-                                        android:textSize="@dimen/_11ssp" />
-
-                                    <com.google.android.material.textview.MaterialTextView
-                                        android:id="@+id/idSYSValue"
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_weight="1"
-                                        android:fontFamily="@font/poppins_medium"
-                                        android:textColor="@color/black"
-                                        android:background="@drawable/box_bg_rect"
-                                        android:padding="@dimen/_4sdp"
-                                        android:textSize="@dimen/_10ssp" />
-
-
-                                </LinearLayout>
-
-                                <LinearLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:orientation="horizontal">
-
-
-                                    <com.google.android.material.textview.MaterialTextView
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_weight=".6"
-                                        android:background="@drawable/box_bg_rect"
-                                        android:padding="@dimen/_4sdp"
-                                        android:text="UOM"
-                                        android:fontFamily="@font/poppins_medium"
-                                        android:textColor="@color/black"
-                                        android:textSize="@dimen/_11ssp" />
-
-                                    <com.google.android.material.textview.MaterialTextView
-                                        android:id="@+id/idUOMValue"
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_weight="1"
-                                        android:background="@drawable/box_bg_rect"
-                                        android:fontFamily="@font/poppins_medium"
-                                        android:textColor="@color/black"
-                                        android:padding="@dimen/_4sdp"
-                                        android:textSize="@dimen/_10ssp" />
-
-
-                                </LinearLayout>
-
-
-                                <LinearLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:orientation="horizontal"
-                                    android:visibility="gone">
-
-                                    <LinearLayout
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginEnd="@dimen/_2sdp"
-                                        android:layout_weight="1"
-                                        android:orientation="vertical">
-
-                                        <com.google.android.material.textview.MaterialTextView
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content"
-                                            android:contentDescription="@string/nav_header_desc"
-                                            android:fontFamily="@font/poppins_medium"
-                                            android:text="SAP CODE"
-                                            android:textColor="@color/side_menu_text_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-
-                                        <EditText
-                                            android:id="@+id/sapCode"
-                                            style="@style/edittext_style_without_drawable"
-                                            android:hint="@string/type_here"
-                                            android:inputType="textCapCharacters|textNoSuggestions"
-                                            android:textColor="@color/text_photo_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-                                    </LinearLayout>
-
-                                    <LinearLayout
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginStart="@dimen/_2sdp"
-                                        android:layout_weight="1"
-                                        android:orientation="vertical">
-
-                                        <com.google.android.material.textview.MaterialTextView
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content"
-                                            android:contentDescription="@string/nav_header_desc"
-                                            android:fontFamily="@font/poppins_medium"
-                                            android:text="Storage BIN"
-                                            android:textColor="@color/side_menu_text_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-
-                                        <EditText
-                                            android:id="@+id/idStorageBin"
-                                            style="@style/edittext_style_without_drawable"
-                                            android:hint="@string/type_here"
-                                            android:inputType="textCapCharacters|textNoSuggestions"
-                                            android:textColor="@color/text_photo_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-                                    </LinearLayout>
-
-
-                                </LinearLayout>
-
-                                <LinearLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="@dimen/_5sdp"
-                                    android:orientation="horizontal"
-                                    android:visibility="gone">
-
-                                    <LinearLayout
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginEnd="@dimen/_2sdp"
-                                        android:layout_weight="1"
-                                        android:orientation="vertical">
-
-                                        <com.google.android.material.textview.MaterialTextView
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content"
-                                            android:contentDescription="@string/nav_header_desc"
-                                            android:fontFamily="@font/poppins_medium"
-                                            android:text="Storage Location"
-                                            android:textColor="@color/side_menu_text_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-
-                                        <EditText
-                                            android:id="@+id/idStorageLocation"
-                                            style="@style/edittext_style_without_drawable"
-                                            android:hint="@string/type_here"
-                                            android:inputType="textCapCharacters|textNoSuggestions"
-                                            android:textColor="@color/text_photo_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-                                    </LinearLayout>
-
-                                    <LinearLayout
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginStart="@dimen/_2sdp"
-                                        android:layout_weight="1"
-                                        android:orientation="vertical">
-
-                                        <com.google.android.material.textview.MaterialTextView
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content"
-                                            android:contentDescription="@string/nav_header_desc"
-                                            android:fontFamily="@font/poppins_medium"
-                                            android:text="GR Date"
-                                            android:textColor="@color/side_menu_text_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-
-                                        <TextView
-                                            android:id="@+id/idGRDate"
-                                            style="@style/edittext_style_without_drawable"
-                                            android:hint="@string/type_here"
-                                            android:textColor="@color/text_photo_color"
-                                            android:textSize="@dimen/_11ssp"
-                                            app:drawableEndCompat="@drawable/icon_calender" />
-
-                                    </LinearLayout>
-
-
-                                </LinearLayout>
-
-                                <LinearLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="@dimen/_5sdp"
-                                    android:orientation="horizontal"
-                                    android:visibility="gone">
-
-                                    <LinearLayout
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginEnd="@dimen/_2sdp"
-                                        android:layout_weight="1"
-                                        android:orientation="vertical">
-
-                                        <com.google.android.material.textview.MaterialTextView
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content"
-                                            android:contentDescription="@string/nav_header_desc"
-                                            android:fontFamily="@font/poppins_medium"
-                                            android:text="SYS BAL"
-                                            android:textColor="@color/side_menu_text_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-
-                                        <EditText
-                                            android:id="@+id/idSysBal"
-                                            style="@style/edittext_style_without_drawable"
-                                            android:hint="@string/type_here"
-                                            android:inputType="textCapCharacters|textNoSuggestions"
-                                            android:textColor="@color/text_photo_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-                                    </LinearLayout>
-
-                                    <LinearLayout
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginStart="@dimen/_2sdp"
-                                        android:layout_marginEnd="@dimen/_2sdp"
-                                        android:layout_weight="1"
-                                        android:orientation="vertical">
-
-                                        <com.google.android.material.textview.MaterialTextView
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content"
-                                            android:contentDescription="@string/nav_header_desc"
-                                            android:fontFamily="@font/poppins_medium"
-                                            android:text="Qty as on"
-                                            android:textColor="@color/side_menu_text_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-
-                                        <TextView
-                                            android:id="@+id/idQtyAsOn"
-                                            style="@style/edittext_style_without_drawable"
-                                            android:hint="@string/type_here"
-                                            android:textColor="@color/text_photo_color"
-                                            android:textSize="@dimen/_11ssp"
-                                            app:drawableEndCompat="@drawable/icon_calender" />
-
-                                    </LinearLayout>
-
-                                    <LinearLayout
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginStart="@dimen/_2sdp"
-                                        android:layout_weight="1"
-                                        android:orientation="vertical">
-
-                                        <com.google.android.material.textview.MaterialTextView
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content"
-                                            android:contentDescription="@string/nav_header_desc"
-                                            android:fontFamily="@font/poppins_medium"
-                                            android:text="UOM"
-                                            android:textColor="@color/side_menu_text_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-
-                                        <EditText
-                                            android:id="@+id/idUOM"
-                                            style="@style/edittext_style_without_drawable"
-                                            android:hint="@string/type_here"
-                                            android:inputType="textCapCharacters|textNoSuggestions"
-                                            android:textColor="@color/text_photo_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-                                    </LinearLayout>
-
-
-                                </LinearLayout>
-
-
-                            </LinearLayout>
+                                android:layout_margin="@dimen/_8sdp"
+                                android:fontFamily="@font/poppins_medium"
+                                android:text="Stock Verification"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/_11ssp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                            <ImageButton
+                                android:id="@+id/first_arrow_iv"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="@dimen/_12sdp"
+                                android:background="@drawable/ic_baseline_keyboard_arrow_down_24"
+                                android:clickable="false"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
 
 
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-                    </com.google.android.material.card.MaterialCardView>
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_10sdp"
-                        app:cardUseCompatPadding="true">
-
-                        <androidx.constraintlayout.widget.ConstraintLayout
+                        <LinearLayout
+                            android:id="@+id/physicalContainer"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginBottom="@dimen/_10sdp">
+                            android:layout_margin="@dimen/_5sdp"
+                            app:layout_constraintTop_toBottomOf="@+id/first_drop_down">
 
-                            <androidx.constraintlayout.widget.ConstraintLayout
-                                android:id="@+id/first_drop_down"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/_10sdp"
-                                android:layout_marginHorizontal="@dimen/_5sdp"
-                                android:background="@drawable/main_title_drop_down_bg"
-                                app:layout_constraintLeft_toLeftOf="parent"
-                                app:layout_constraintTop_toTopOf="parent">
-
-                                <TextView
-                                    android:id="@+id/title_one"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_margin="@dimen/_10sdp"
-                                    android:fontFamily="@font/poppins_medium"
-                                    android:text="PHYSICAL OBSERVATION"
-                                    android:textColor="@color/black"
-                                    android:textSize="@dimen/_11ssp"
-                                    app:layout_constraintBottom_toBottomOf="parent"
-                                    app:layout_constraintStart_toStartOf="parent"
-                                    app:layout_constraintTop_toTopOf="parent" />
-
-
-                                <ImageButton
-                                    android:id="@+id/idFirstArrrow"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_margin="@dimen/_10sdp"
-                                    android:clickable="false"
-                                    android:background="@drawable/ic_baseline_keyboard_arrow_up_24"
-                                    app:layout_constraintBottom_toBottomOf="parent"
-                                    app:layout_constraintEnd_toEndOf="parent"
-                                    app:layout_constraintTop_toTopOf="parent" />
-
-
-                            </androidx.constraintlayout.widget.ConstraintLayout>
 
                             <LinearLayout
-                                android:id="@+id/physicalContainer"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_margin="@dimen/_5sdp"
-                                app:layout_constraintTop_toBottomOf="@+id/first_drop_down"
-                                tools:visibility="visible">
+                                android:layout_marginBottom="@dimen/_5sdp"
+                                android:orientation="vertical"
+                                app:layout_constraintTop_toBottomOf="@+id/view1">
 
                                 <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginBottom="@dimen/_5sdp"
-                                    android:orientation="vertical"
-                                    app:layout_constraintTop_toBottomOf="@+id/view1">
-
-                                    <LinearLayout
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:orientation="horizontal">
-
-                                        <LinearLayout
-                                            android:layout_width="0dp"
-                                            android:layout_height="wrap_content"
-                                            android:layout_marginEnd="@dimen/_2sdp"
-                                            android:layout_weight="1"
-                                            android:orientation="vertical">
-
-                                            <com.google.android.material.textview.MaterialTextView
-                                                android:layout_width="wrap_content"
-                                                android:layout_height="wrap_content"
-                                                android:contentDescription="@string/nav_header_desc"
-                                                android:fontFamily="@font/poppins_medium"
-                                                android:text="PHY BAL"
-                                                android:textColor="@color/side_menu_text_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-
-                                            <EditText
-                                                android:id="@+id/idPhyBal"
-                                                style="@style/edittext_style_without_drawable"
-                                                android:hint="@string/type_here"
-                                                android:inputType="textCapCharacters|textNoSuggestions"
-                                                android:textColor="@color/text_photo_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-                                        </LinearLayout>
-
-                                        <LinearLayout
-                                            android:layout_width="0dp"
-                                            android:layout_height="wrap_content"
-                                            android:layout_marginStart="@dimen/_2sdp"
-                                            android:layout_weight="1"
-                                            android:orientation="vertical"
-                                            android:visibility="invisible">
-
-                                            <com.google.android.material.textview.MaterialTextView
-                                                android:layout_width="wrap_content"
-                                                android:layout_height="wrap_content"
-                                                android:contentDescription="@string/nav_header_desc"
-                                                android:fontFamily="@font/poppins_medium"
-                                                android:text="No.of item against PV"
-                                                android:textColor="@color/side_menu_text_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-
-                                            <EditText
-                                                android:id="@+id/idNoOfItemPV"
-                                                style="@style/edittext_style_without_drawable"
-                                                android:hint="@string/type_here"
-                                                android:inputType="textCapCharacters|textNoSuggestions"
-                                                android:textColor="@color/text_photo_color"
-                                                android:textSize="@dimen/_11ssp" />
-                                        </LinearLayout>
-
-
-                                    </LinearLayout>
+                                    android:orientation="horizontal">
 
 
                                     <LinearLayout
-
-                                        android:layout_width="match_parent"
+                                        android:layout_width="0dp"
                                         android:layout_height="wrap_content"
-                                        android:layout_marginTop="@dimen/_5sdp"
+                                        android:layout_marginEnd="@dimen/_2sdp"
+                                        android:layout_weight="1"
                                         android:orientation="vertical">
 
-                                        <androidx.recyclerview.widget.RecyclerView
-                                            android:id="@+id/recyclerViewPhyObs"
-                                            android:layout_width="match_parent"
+                                        <com.google.android.material.textview.MaterialTextView
+                                            android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:nestedScrollingEnabled="true"
-                                            android:orientation="vertical"
-                                            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                                            tools:itemCount="2"
-                                            tools:listitem="@layout/item_physicsl_obs" />
-                                    </LinearLayout>
-
-                                    <LinearLayout
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginTop="@dimen/_5sdp"
-                                        android:orientation="horizontal"
-                                        android:visibility="gone">
-
-                                        <LinearLayout
-                                            android:layout_width="0dp"
-                                            android:layout_height="wrap_content"
-                                            android:layout_marginEnd="@dimen/_2sdp"
-                                            android:layout_weight="1"
-                                            android:orientation="vertical">
-
-                                            <com.google.android.material.textview.MaterialTextView
-                                                android:layout_width="wrap_content"
-                                                android:layout_height="wrap_content"
-                                                android:contentDescription="@string/nav_header_desc"
-                                                android:fontFamily="@font/poppins_medium"
-                                                android:text="Physical Observation"
-                                                android:textColor="@color/side_menu_text_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-
-                                            <com.google.android.material.textview.MaterialTextView
-                                                android:id="@+id/idPhysicalObservation"
-                                                style="@style/edittext_style"
-                                                android:hint="@string/type_here"
-                                                android:textColor="@color/text_photo_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-
-                                        </LinearLayout>
-
-                                        <LinearLayout
-                                            android:layout_width="0dp"
-                                            android:layout_height="wrap_content"
-                                            android:layout_marginStart="@dimen/_2sdp"
-                                            android:layout_weight="1"
-                                            android:orientation="vertical">
-
-                                            <com.google.android.material.textview.MaterialTextView
-                                                android:layout_width="wrap_content"
-                                                android:layout_height="wrap_content"
-                                                android:contentDescription="@string/nav_header_desc"
-                                                android:fontFamily="@font/poppins_medium"
-                                                android:text="No.of items"
-                                                android:textColor="@color/side_menu_text_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-
-                                            <EditText
-                                                android:id="@+id/idNoOfItemExpired"
-                                                style="@style/edittext_style_without_drawable"
-                                                android:hint="@string/type_here"
-                                                android:inputType="textCapCharacters|textNoSuggestions"
-                                                android:textColor="@color/text_photo_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-                                        </LinearLayout>
-
-
-                                    </LinearLayout>
-
-                                    <LinearLayout
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginTop="@dimen/_5sdp"
-                                        android:orientation="horizontal"
-                                        android:visibility="gone">
-
-                                        <LinearLayout
-                                            android:layout_width="0dp"
-                                            android:layout_height="wrap_content"
-                                            android:layout_marginEnd="@dimen/_2sdp"
-                                            android:layout_weight="1"
-                                            android:orientation="vertical">
-
-                                            <com.google.android.material.textview.MaterialTextView
-                                                android:layout_width="wrap_content"
-                                                android:layout_height="wrap_content"
-                                                android:contentDescription="@string/nav_header_desc"
-                                                android:fontFamily="@font/poppins_medium"
-                                                android:text="Expired Date"
-                                                android:textColor="@color/side_menu_text_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-
-                                            <TextView
-                                                android:id="@+id/idExpiredDate"
-                                                style="@style/edittext_style_without_drawable"
-                                                android:hint="@string/type_here"
-                                                android:textColor="@color/text_photo_color"
-                                                android:textSize="@dimen/_11ssp"
-                                                app:drawableEndCompat="@drawable/icon_calender" />
-
-                                        </LinearLayout>
-
-                                        <LinearLayout
-                                            android:layout_width="0dp"
-                                            android:layout_height="wrap_content"
-                                            android:layout_marginStart="@dimen/_2sdp"
-                                            android:layout_weight="1"
-                                            android:orientation="vertical">
-
-                                            <com.google.android.material.textview.MaterialTextView
-                                                android:layout_width="wrap_content"
-                                                android:layout_height="wrap_content"
-                                                android:contentDescription="@string/nav_header_desc"
-                                                android:fontFamily="@font/poppins_medium"
-                                                android:text="Self Life"
-                                                android:textColor="@color/side_menu_text_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-
-                                            <EditText
-                                                android:id="@+id/idSelfLife"
-                                                style="@style/edittext_style_without_drawable"
-                                                android:hint="@string/type_here"
-                                                android:inputType="textCapCharacters|textNoSuggestions"
-                                                android:textColor="@color/text_photo_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-                                        </LinearLayout>
-
-
-                                    </LinearLayout>
-
-                                    <LinearLayout
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginTop="@dimen/_5sdp"
-                                        android:orientation="horizontal">
-
-                                        <LinearLayout
-                                            android:layout_width="0dp"
-                                            android:layout_height="wrap_content"
-                                            android:layout_marginEnd="@dimen/_2sdp"
-                                            android:layout_weight="1"
-                                            android:orientation="vertical">
-
-                                            <com.google.android.material.textview.MaterialTextView
-                                                android:layout_width="wrap_content"
-                                                android:layout_height="wrap_content"
-                                                android:contentDescription="@string/nav_header_desc"
-                                                android:fontFamily="@font/poppins_medium"
-                                                android:text="Bin Updation/Miss Placed"
-                                                android:textColor="@color/side_menu_text_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-
-                                            <EditText
-                                                android:id="@+id/idBINUpdation"
-                                                style="@style/edittext_style_without_drawable"
-                                                android:hint="@string/type_here"
-                                                android:inputType="textCapCharacters|textNoSuggestions"
-                                                android:textColor="@color/text_photo_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-                                        </LinearLayout>
-
-                                    </LinearLayout>
-
-                                    <androidx.constraintlayout.widget.ConstraintLayout
-                                        android:id="@+id/asset_cl"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginTop="8dp"
-                                        android:background="@drawable/assets_bg_new"
-                                        app:layout_constraintLeft_toLeftOf="parent"
-                                        app:layout_constraintTop_toTopOf="parent">
-
-                                        <TextView
-                                            android:id="@+id/assettv"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content"
-                                            android:layout_marginLeft="10dp"
+                                            android:contentDescription="@string/nav_header_desc"
                                             android:fontFamily="@font/poppins_medium"
-                                            android:paddingTop="5dp"
-                                            android:paddingBottom="5dp"
-                                            android:text="Material Images"
+                                            android:text="Physical Qty"
                                             android:textColor="@color/black"
-                                            android:textSize="@dimen/_11ssp"
-                                            app:layout_constraintLeft_toLeftOf="parent"
-                                            app:layout_constraintTop_toTopOf="parent" />
-
-                                        <View
-                                            android:id="@+id/assetviewone"
-                                            android:layout_width="match_parent"
-                                            android:layout_height="1dp"
-                                            android:layout_marginTop="5dp"
-                                            android:background="#40000000"
-                                            app:layout_constraintTop_toBottomOf="@+id/assettv" />
-
-
-                                        <LinearLayout
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content"
-                                            android:layout_marginTop="10dp"
-                                            android:layout_marginBottom="10dp"
-                                            android:gravity="center"
-                                            app:layout_constraintBottom_toBottomOf="parent"
-                                            app:layout_constraintLeft_toLeftOf="parent"
-                                            app:layout_constraintTop_toBottomOf="@+id/assetviewone">
-
-                                            <ImageView
-                                                android:id="@+id/addMaterialImage"
-                                                android:layout_width="30dp"
-                                                android:layout_height="30dp"
-                                                android:layout_margin="10dp"
-                                                android:src="@drawable/add_image_new" />
-
-                                            <androidx.recyclerview.widget.RecyclerView
-                                                android:id="@+id/rcyMaterialImage"
-                                                android:layout_width="wrap_content"
-                                                android:layout_height="wrap_content"
-                                                android:layout_weight="1"
-                                                android:scrollbars="horizontal"
-                                                tools:itemCount="1"
-                                                tools:listitem="@layout/image_item" />
-
-
-                                        </LinearLayout>
-
-                                    </androidx.constraintlayout.widget.ConstraintLayout>
-
-                                    <LinearLayout
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginTop="8dp"
-                                        android:orientation="horizontal">
-
-                                        <LinearLayout
-                                            android:layout_width="0dp"
-                                            android:layout_height="wrap_content"
-                                            android:layout_weight="1"
-                                            android:background="@drawable/box_bg"
-                                            android:orientation="vertical">
-
-                                            <com.google.android.material.textview.MaterialTextView
-                                                android:layout_width="match_parent"
-                                                android:layout_height="wrap_content"
-                                                android:contentDescription="@string/nav_header_desc"
-                                                android:fontFamily="@font/poppins_medium"
-                                                android:padding="10dp"
-                                                android:text="Name plate"
-                                                android:textColor="@color/side_menu_text_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-                                            <View
-                                                android:layout_width="match_parent"
-                                                android:layout_height="1dp"
-                                                android:background="@color/line_color"
-                                                app:layout_constraintTop_toBottomOf="@+id/toolbar_physical_observation" />
-
-                                            <LinearLayout
-                                                android:layout_width="match_parent"
-                                                android:layout_height="wrap_content"
-                                                android:layout_marginTop="10dp"
-                                                android:layout_marginBottom="10dp">
-
-                                                <ImageView
-                                                    android:id="@+id/idAddNamePlate"
-                                                    android:layout_width="30dp"
-                                                    android:layout_height="30dp"
-                                                    android:layout_margin="10dp"
-                                                    android:src="@drawable/add_image_new" />
-
-                                                <androidx.recyclerview.widget.RecyclerView
-                                                    android:id="@+id/rcyNamePlate"
-                                                    android:layout_width="match_parent"
-                                                    android:layout_height="wrap_content"
-                                                    android:layout_weight="1"
-                                                    android:orientation="horizontal"
-                                                    tools:itemCount="1"
-                                                    tools:listitem="@layout/image_item" />
-
-                                            </LinearLayout>
-
-                                        </LinearLayout>
-
-                                    </LinearLayout>
-
-                                    <LinearLayout
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginTop="8dp"
-                                        android:orientation="horizontal">
-
-                                        <LinearLayout
-                                            android:layout_width="match_parent"
-                                            android:layout_height="wrap_content"
-                                            android:layout_weight="1"
-                                            android:background="@drawable/box_bg_gray"
-                                            android:orientation="vertical">
-
-
-                                            <com.google.android.material.textview.MaterialTextView
-                                                android:layout_width="match_parent"
-                                                android:layout_height="wrap_content"
-                                                android:contentDescription="@string/nav_header_desc"
-                                                android:fontFamily="@font/poppins_medium"
-                                                android:padding="10dp"
-                                                android:text="Name Plate Text"
-                                                android:textColor="@color/side_menu_text_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-
-                                            <View
-                                                android:layout_width="match_parent"
-                                                android:layout_height="1dp"
-                                                android:background="@color/line_color"
-                                                app:layout_constraintTop_toBottomOf="@+id/toolbar_physical_observation" />
-
-                                            <LinearLayout
-                                                android:layout_width="match_parent"
-                                                android:layout_height="wrap_content">
-
-                                                <com.google.android.material.textview.MaterialTextView
-                                                    android:id="@+id/txtExtracted"
-                                                    android:layout_width="match_parent"
-                                                    android:layout_height="wrap_content"
-                                                    android:layout_margin="10dp"
-                                                    android:contentDescription="@string/nav_header_desc"
-                                                    android:fontFamily="@font/poppins"
-                                                    android:padding="10dp"
-                                                    android:textColor="@color/side_menu_text_color"
-                                                    android:textSize="@dimen/_11ssp" />
-
-
-                                            </LinearLayout>
-
-                                        </LinearLayout>
-
-                                    </LinearLayout>
-
-                                    <LinearLayout
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginTop="@dimen/_5sdp"
-                                        android:orientation="horizontal"
-                                        android:visibility="gone">
-
-                                        <LinearLayout
-                                            android:layout_width="0dp"
-                                            android:layout_height="wrap_content"
-                                            android:layout_marginEnd="@dimen/_2sdp"
-                                            android:layout_weight="1"
-                                            android:orientation="vertical">
-
-                                            <com.google.android.material.textview.MaterialTextView
-                                                android:layout_width="wrap_content"
-                                                android:layout_height="wrap_content"
-                                                android:contentDescription="@string/nav_header_desc"
-                                                android:fontFamily="@font/poppins_medium"
-                                                android:text="Make"
-                                                android:textColor="@color/side_menu_text_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-
-                                            <EditText
-                                                android:id="@+id/idMake"
-                                                style="@style/edittext_style_without_drawable"
-                                                android:gravity="start"
-                                                android:hint="@string/type_here"
-                                                android:inputType="textCapCharacters|textNoSuggestions"
-                                                android:textColor="@color/text_photo_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-                                        </LinearLayout>
-
-                                        <LinearLayout
-                                            android:layout_width="0dp"
-                                            android:layout_height="wrap_content"
-                                            android:layout_marginStart="@dimen/_2sdp"
-                                            android:layout_weight="1"
-                                            android:orientation="vertical">
-
-                                            <com.google.android.material.textview.MaterialTextView
-                                                android:layout_width="wrap_content"
-                                                android:layout_height="wrap_content"
-                                                android:contentDescription="@string/nav_header_desc"
-                                                android:fontFamily="@font/poppins_medium"
-                                                android:text="Model Part Number"
-                                                android:textColor="@color/side_menu_text_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-
-                                            <EditText
-                                                android:id="@+id/idModelPartNo"
-                                                style="@style/edittext_style_without_drawable"
-                                                android:hint="@string/type_here"
-                                                android:inputType="textCapCharacters|textNoSuggestions"
-                                                android:textColor="@color/text_photo_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-                                        </LinearLayout>
-
-
-                                    </LinearLayout>
-
-
-                                    <LinearLayout
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginTop="@dimen/_5sdp"
-                                        android:orientation="horizontal">
-
-                                        <LinearLayout
-                                            android:layout_width="0dp"
-                                            android:layout_height="wrap_content"
-                                            android:layout_marginEnd="@dimen/_2sdp"
-                                            android:layout_weight="1"
-                                            android:orientation="vertical"
-                                            android:visibility="gone">
-
-                                            <com.google.android.material.textview.MaterialTextView
-                                                android:layout_width="wrap_content"
-                                                android:layout_height="wrap_content"
-                                                android:contentDescription="@string/nav_header_desc"
-                                                android:fontFamily="@font/poppins_medium"
-                                                android:text="Description"
-                                                android:textColor="@color/side_menu_text_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-
-                                            <EditText
-                                                android:id="@+id/idDescription"
-                                                style="@style/edittext_style_without_drawable"
-                                                android:layout_height="@dimen/_50sdp"
-                                                android:gravity="start"
-                                                android:hint="@string/type_here"
-                                                android:inputType="textCapCharacters|textNoSuggestions"
-                                                android:textColor="@color/text_photo_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-                                        </LinearLayout>
-
-                                    </LinearLayout>
-
-                                    <LinearLayout
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginTop="@dimen/_5sdp"
-                                        android:orientation="horizontal">
-
-                                        <LinearLayout
-                                            android:layout_width="0dp"
-                                            android:layout_height="wrap_content"
-                                            android:layout_marginEnd="@dimen/_2sdp"
-                                            android:layout_weight="1"
-                                            android:orientation="vertical">
-
-                                            <com.google.android.material.textview.MaterialTextView
-                                                android:layout_width="wrap_content"
-                                                android:layout_height="wrap_content"
-                                                android:contentDescription="@string/nav_header_desc"
-                                                android:fontFamily="@font/poppins_medium"
-                                                android:text="Additional Info"
-                                                android:textColor="@color/side_menu_text_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-
-                                            <EditText
-                                                android:id="@+id/idAdditionalInfo"
-                                                style="@style/edittext_style_without_drawable"
-                                                android:layout_height="@dimen/_50sdp"
-                                                android:hint="@string/type_here"
-                                                android:scrollbars="vertical"
-                                                android:gravity="top|start"
-                                                android:maxLines="10"
-                                                android:inputType="textCapCharacters|textNoSuggestions|textMultiLine"
-                                                android:textColor="@color/text_photo_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-                                        </LinearLayout>
-
-                                        <androidx.cardview.widget.CardView
-                                            android:id="@+id/imageViewAudio_add"
-                                            android:layout_width="34dp"
-                                            android:layout_height="34dp"
-                                            android:background="#FFFFFF"
-                                            android:elevation="2dp"
-                                            android:layout_gravity="center"
-                                            android:layout_marginStart="@dimen/_2sdp"
-                                            android:layout_marginTop="@dimen/_10sdp"
-                                            android:translationZ="2dp"
-                                            app:cardBackgroundColor="#FFFFFF"
-                                            app:cardCornerRadius="22dp"
-                                            app:cardElevation="2dp"
-                                            app:layout_constraintEnd_toEndOf="parent"
-                                            app:layout_constraintTop_toTopOf="parent"
-                                            app:cardPreventCornerOverlap="false"
-                                            app:cardUseCompatPadding="false"
-                                            app:contentPadding="0dp">
-
-                                            <ImageView
-                                                android:id="@+id/imageAudio_add"
-                                                android:layout_width="match_parent"
-                                                android:layout_height="match_parent"
-                                                android:src="@drawable/record_audio_ic" />
-
-
-                                        </androidx.cardview.widget.CardView>
-
-                                    </LinearLayout>
-
-                                    <LinearLayout
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginTop="@dimen/_5sdp"
-                                        android:orientation="horizontal">
-
-                                        <LinearLayout
-                                            android:layout_width="0dp"
-                                            android:layout_height="wrap_content"
-                                            android:layout_marginEnd="@dimen/_2sdp"
-                                            android:layout_weight="1"
-                                            android:orientation="vertical">
-
-                                            <com.google.android.material.textview.MaterialTextView
-                                                android:layout_width="wrap_content"
-                                                android:layout_height="wrap_content"
-                                                android:contentDescription="@string/nav_header_desc"
-                                                android:fontFamily="@font/poppins_medium"
-                                                android:text="Remark"
-                                                android:textColor="@color/side_menu_text_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-
-                                            <EditText
-                                                android:id="@+id/idRemark"
-                                                style="@style/edittext_style_without_drawable"
-                                                android:layout_height="@dimen/_50sdp"
-                                                android:hint="@string/type_here"
-                                                android:scrollbars="vertical"
-                                                android:gravity="top|start"
-                                                android:maxLines="10"
-                                                android:inputType="textCapCharacters|textNoSuggestions|textMultiLine"
-                                                android:textColor="@color/text_photo_color"
-                                                android:textSize="@dimen/_11ssp" />
-
-
-
-                                        </LinearLayout>
-
-                                        <androidx.cardview.widget.CardView
-                                            android:id="@+id/imageViewAudio"
-                                            android:layout_width="34dp"
-                                            android:layout_height="34dp"
-                                            android:background="#FFFFFF"
-                                            android:elevation="2dp"
-                                            android:layout_gravity="center"
-                                            android:layout_marginStart="@dimen/_2sdp"
-                                            android:layout_marginTop="@dimen/_10sdp"
-                                            android:translationZ="2dp"
-                                            app:cardBackgroundColor="#FFFFFF"
-                                            app:cardCornerRadius="22dp"
-                                            app:cardElevation="2dp"
-                                            app:layout_constraintEnd_toEndOf="parent"
-                                            app:layout_constraintTop_toTopOf="parent"
-                                            app:cardPreventCornerOverlap="false"
-                                            app:cardUseCompatPadding="false"
-                                            app:contentPadding="0dp">
-
-                                            <ImageView
-                                                android:id="@+id/imageAudio"
-                                                android:layout_width="match_parent"
-                                                android:layout_height="match_parent"
-                                                android:src="@drawable/record_audio_ic" />
-
-
-                                        </androidx.cardview.widget.CardView>
-
+                                            android:textSize="@dimen/_11sdp"
+                                            android:textStyle="bold" />
+
+
+                                        <EditText
+                                            android:id="@+id/idPhyBal"
+                                            style="@style/edittext_style_without_drawable"
+                                            android:hint="@string/type_here"
+                                            android:inputType="textCapCharacters|textNoSuggestions"
+                                            android:textColor="@color/text_photo_color"
+                                            android:textSize="@dimen/_11ssp" />
 
                                     </LinearLayout>
 
 
                                 </LinearLayout>
 
-                            </LinearLayout>
 
-                            <androidx.constraintlayout.widget.ConstraintLayout
-                                android:id="@+id/second_drop_down"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/_10sdp"
-                                android:layout_marginHorizontal="@dimen/_5sdp"
-                                android:background="@drawable/main_title_drop_down_bg"
-                                app:layout_constraintLeft_toLeftOf="parent"
-                                app:layout_constraintTop_toBottomOf="@+id/physicalContainer">
+                                <LinearLayout
 
-                                <TextView
-                                    android:layout_width="wrap_content"
+                                    android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:layout_margin="@dimen/_10sdp"
-                                    android:fontFamily="@font/poppins_medium"
-                                    android:text="NOUN &amp; MODIFIER"
-                                    android:textColor="@color/black"
-                                    android:textSize="@dimen/_11ssp"
-                                    app:layout_constraintBottom_toBottomOf="parent"
-                                    app:layout_constraintStart_toStartOf="parent"
-                                    app:layout_constraintTop_toTopOf="parent" />
+                                    android:layout_marginTop="@dimen/_5sdp"
+                                    android:orientation="vertical">
 
+                                    <androidx.recyclerview.widget.RecyclerView
+                                        android:id="@+id/recyclerViewPhyObs"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:nestedScrollingEnabled="true"
+                                        android:orientation="vertical"
+                                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                                        tools:itemCount="2"
+                                        tools:listitem="@layout/item_physicsl_obs" />
 
-                                <ImageButton
-                                    android:id="@+id/idSecondArrow"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_margin="@dimen/_10sdp"
-                                    android:clickable="false"
-                                    android:background="@drawable/ic_baseline_keyboard_arrow_down_24"
-                                    app:layout_constraintBottom_toBottomOf="parent"
-                                    app:layout_constraintEnd_toEndOf="parent"
-                                    app:layout_constraintTop_toTopOf="parent" />
-
-
-                            </androidx.constraintlayout.widget.ConstraintLayout>
-
-                            <LinearLayout
-                                android:id="@+id/secondConatiner"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_margin="@dimen/_5sdp"
-                                android:orientation="vertical"
-                                android:visibility="visible."
-                                app:layout_constraintTop_toBottomOf="@+id/second_drop_down">
+                                </LinearLayout>
 
 
                                 <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_5sdp"
                                     android:orientation="horizontal">
 
                                     <LinearLayout
@@ -1336,6 +319,167 @@
                                         android:layout_height="wrap_content"
                                         android:layout_marginEnd="@dimen/_2sdp"
                                         android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <com.google.android.material.textview.MaterialTextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:contentDescription="@string/nav_header_desc"
+                                            android:fontFamily="@font/poppins_medium"
+                                            android:text="Stock Remark"
+                                            android:textColor="@color/black"
+                                            android:textSize="@dimen/_11sdp"
+                                            android:textStyle="bold" />
+
+
+                                        <com.google.android.material.textview.MaterialTextView
+                                            android:id="@+id/remark_txt"
+                                            style="@style/edittext_style"
+                                            android:layout_height="wrap_content"
+                                            android:gravity="top|start"
+                                            android:hint="@string/type_here"
+                                            android:padding="@dimen/_8sdp"
+                                            android:textColor="@color/text_photo_color"
+                                            android:textSize="@dimen/_11sdp" />
+
+                                    </LinearLayout>
+
+
+                                </LinearLayout>
+
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:id="@+id/asset_cl"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:background="@drawable/assets_bg_new"
+                                    app:layout_constraintLeft_toLeftOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent">
+
+                                    <TextView
+                                        android:id="@+id/assettv"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginLeft="10dp"
+                                        android:fontFamily="@font/poppins_medium"
+                                        android:paddingTop="5dp"
+                                        android:paddingBottom="5dp"
+                                        android:text="Physical Observation Images"
+                                        android:textColor="@color/black"
+                                        android:textSize="@dimen/_11sdp"
+                                        android:textStyle="bold"
+                                        app:layout_constraintLeft_toLeftOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+                                    <View
+                                        android:id="@+id/assetviewone"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="1dp"
+                                        android:layout_marginTop="5dp"
+                                        android:background="#40000000"
+                                        app:layout_constraintTop_toBottomOf="@+id/assettv" />
+
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="10dp"
+                                        android:layout_marginBottom="10dp"
+                                        android:gravity="center"
+                                        android:padding="@dimen/_8sdp"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        app:layout_constraintLeft_toLeftOf="parent"
+                                        app:layout_constraintTop_toBottomOf="@+id/assetviewone">
+
+
+                                        <androidx.recyclerview.widget.RecyclerView
+                                            android:id="@+id/rcyMaterialImage"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_margin="10dp"
+                                            android:layout_weight="1"
+                                            android:scrollbars="horizontal"
+                                            tools:itemCount="1"
+                                            tools:listitem="@layout/image_item" />
+
+
+                                    </LinearLayout>
+
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                            </LinearLayout>
+
+
+                        </LinearLayout>
+
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/second_drop_down"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:background="@drawable/main_title_drop_down_bg"
+                            app:layout_constraintTop_toBottomOf="@+id/physicalContainer">
+
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="@dimen/_8sdp"
+                                android:fontFamily="@font/poppins_medium"
+                                android:text="Physical Verification"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/_11ssp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                            <ImageButton
+                                android:id="@+id/idSecondArrow"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="@dimen/_12sdp"
+                                android:background="@drawable/ic_baseline_keyboard_arrow_down_24"
+                                android:clickable="false"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                        <LinearLayout
+                            android:id="@+id/secondConatiner_parent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="@dimen/_5sdp"
+                            android:orientation="vertical"
+                            android:visibility="visible"
+                            app:layout_constraintTop_toBottomOf="@+id/second_drop_down">
+
+                            <LinearLayout
+                                android:id="@+id/secondConatiner"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal">
+
+
+                                    <LinearLayout
+                                        android:layout_width="175dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_marginEnd="@dimen/_2sdp"
                                         android:orientation="vertical">
 
                                         <com.google.android.material.textview.MaterialTextView
@@ -1344,8 +488,9 @@
                                             android:contentDescription="@string/nav_header_desc"
                                             android:fontFamily="@font/poppins_medium"
                                             android:text="Noune"
-                                            android:textColor="@color/side_menu_text_color"
-                                            android:textSize="@dimen/_11ssp" />
+                                            android:textColor="@color/black"
+                                            android:textSize="@dimen/_11sdp"
+                                            android:textStyle="bold" />
 
 
                                         <com.google.android.material.textview.MaterialTextView
@@ -1357,7 +502,9 @@
                                             android:textColor="@color/text_photo_color"
                                             android:textSize="@dimen/_11ssp" />
 
+
                                     </LinearLayout>
+
 
                                     <LinearLayout
                                         android:layout_width="0dp"
@@ -1372,8 +519,9 @@
                                             android:contentDescription="@string/nav_header_desc"
                                             android:fontFamily="@font/poppins_medium"
                                             android:text="Modifier"
-                                            android:textColor="@color/side_menu_text_color"
-                                            android:textSize="@dimen/_11ssp" />
+                                            android:textColor="@color/black"
+                                            android:textSize="@dimen/_11sdp"
+                                            android:textStyle="bold" />
 
 
                                         <com.google.android.material.textview.MaterialTextView
@@ -1385,7 +533,6 @@
 
                                     </LinearLayout>
 
-
                                 </LinearLayout>
 
 
@@ -1394,7 +541,6 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="@dimen/_5sdp"
-                                    android:background="@drawable/asset_table"
                                     android:orientation="vertical"
                                     app:layout_constraintTop_toBottomOf="@+id/second_drop_down">
 
@@ -1404,14 +550,16 @@
                                         android:layout_height="wrap_content"
                                         android:orientation="horizontal">
 
+
                                         <LinearLayout
                                             android:layout_width="0dp"
                                             android:layout_height="wrap_content"
-                                            android:layout_weight="1.5"
+                                            android:layout_weight="1.1"
                                             android:background="@drawable/asset_table_gray"
                                             android:gravity="center"
                                             android:orientation="vertical"
                                             android:padding="@dimen/_5sdp">
+
 
                                             <com.google.android.material.textview.MaterialTextView
                                                 android:layout_width="wrap_content"
@@ -1425,12 +573,14 @@
 
                                         </LinearLayout>
 
+
                                         <LinearLayout
                                             android:layout_width="0dp"
                                             android:layout_height="wrap_content"
                                             android:layout_weight="1"
                                             android:background="@drawable/asset_table_gray"
                                             android:gravity="center"
+                                            android:visibility="visible"
                                             android:orientation="vertical"
                                             android:padding="@dimen/_5sdp">
 
@@ -1444,6 +594,7 @@
                                                 android:textSize="@dimen/_11ssp" />
 
                                         </LinearLayout>
+
 
                                         <LinearLayout
                                             android:layout_width="0dp"
@@ -1466,6 +617,7 @@
 
                                         </LinearLayout>
 
+
                                     </LinearLayout>
 
 
@@ -1480,150 +632,142 @@
 
                                 </LinearLayout>
 
+                                <View
+                                    android:id="@+id/char_view"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:background="#40000000" />
+
 
                             </LinearLayout>
 
+
                             <androidx.constraintlayout.widget.ConstraintLayout
-                                android:id="@+id/vendor_drop_down"
+                                android:id="@+id/asset_cons_images"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/_10sdp"
-                                android:layout_marginHorizontal="@dimen/_5sdp"
-                                android:background="@drawable/main_title_drop_down_bg"
+                                android:layout_marginTop="8dp"
+                                android:background="@drawable/assets_bg_new"
                                 app:layout_constraintLeft_toLeftOf="parent"
                                 app:layout_constraintTop_toBottomOf="@+id/secondConatiner">
 
                                 <TextView
-                                    android:layout_width="wrap_content"
+                                    android:id="@+id/asset_txt"
+                                    android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:layout_margin="@dimen/_10sdp"
+                                    android:layout_marginLeft="10dp"
                                     android:fontFamily="@font/poppins_medium"
-                                    android:text="VENDOR DETAILS"
+                                    android:paddingTop="5dp"
+                                    android:paddingBottom="5dp"
+                                    android:text="Material Images"
                                     android:textColor="@color/black"
                                     android:textSize="@dimen/_11ssp"
-                                    app:layout_constraintBottom_toBottomOf="parent"
-                                    app:layout_constraintStart_toStartOf="parent"
+                                    android:textStyle="bold"
+                                    app:layout_constraintLeft_toLeftOf="parent"
                                     app:layout_constraintTop_toTopOf="parent" />
 
+                                <View
+                                    android:id="@+id/asset_iv_view"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="1dp"
+                                    android:layout_marginTop="5dp"
+                                    android:background="#40000000"
+                                    app:layout_constraintTop_toBottomOf="@+id/asset_txt" />
 
-                                <ImageButton
-                                    android:id="@+id/idVendorArrow"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_margin="@dimen/_10sdp"
-                                    android:clickable="false"
-                                    android:background="@drawable/ic_baseline_keyboard_arrow_down_24"
-                                    app:layout_constraintBottom_toBottomOf="parent"
-                                    app:layout_constraintEnd_toEndOf="parent"
-                                    app:layout_constraintTop_toTopOf="parent" />
-
-
-                            </androidx.constraintlayout.widget.ConstraintLayout>
-
-                            <LinearLayout
-                                android:id="@+id/vendorContainer"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_margin="@dimen/_5sdp"
-                                android:orientation="vertical"
-                                android:visibility="gone"
-                                app:layout_constraintLeft_toLeftOf="parent"
-                                app:layout_constraintRight_toRightOf="parent"
-                                app:layout_constraintTop_toBottomOf="@+id/vendor_drop_down"
-                                tools:visibility="gone">
 
                                 <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:orientation="horizontal">
+                                    android:layout_marginTop="10dp"
+                                    android:layout_marginBottom="10dp"
+                                    android:gravity="center"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintLeft_toLeftOf="parent"
+                                    app:layout_constraintTop_toBottomOf="@+id/asset_iv_view">
 
-                                    <LinearLayout
-                                        android:layout_width="0dp"
+                                    <ImageView
+                                        android:id="@+id/add_material_iv"
+                                        android:layout_width="20dp"
+                                        android:layout_height="20dp"
+                                        android:layout_margin="10dp"
+                                        android:src="@drawable/add_icon" />
+
+                                    <androidx.recyclerview.widget.RecyclerView
+                                        android:id="@+id/rv_material_iv"
+                                        android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:layout_marginEnd="@dimen/_2sdp"
                                         android:layout_weight="1"
-                                        android:orientation="vertical">
-
-                                        <com.google.android.material.textview.MaterialTextView
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content"
-                                            android:contentDescription="@string/nav_header_desc"
-                                            android:fontFamily="@font/poppins_medium"
-                                            android:text="Manufacturer Name"
-                                            android:textColor="@color/side_menu_text_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-
-                                        <EditText
-                                            android:id="@+id/idManufacturerName"
-                                            style="@style/edittext_style_without_drawable"
-                                            android:hint="@string/type_here"
-                                            android:inputType="textCapCharacters|textNoSuggestions"
-                                            android:textColor="@color/text_photo_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-                                    </LinearLayout>
+                                        android:scrollbars="horizontal"
+                                        tools:itemCount="1"
+                                        tools:listitem="@layout/image_item" />
 
 
                                 </LinearLayout>
 
+
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                            <LinearLayout
+                                android:id="@+id/iv_asset_linear"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:orientation="horizontal"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@+id/asset_cons_images">
+
+
                                 <LinearLayout
-                                    android:layout_width="match_parent"
+                                    android:layout_width="0dp"
                                     android:layout_height="wrap_content"
-                                    android:orientation="horizontal">
+                                    android:layout_weight="1"
+                                    android:background="@drawable/box_bg"
+                                    android:orientation="vertical">
+
+
+                                    <com.google.android.material.textview.MaterialTextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:contentDescription="@string/nav_header_desc"
+                                        android:fontFamily="@font/poppins_medium"
+                                        android:padding="10dp"
+                                        android:text="Name plate Images"
+                                        android:textColor="@color/black"
+                                        android:textSize="@dimen/_11sdp"
+                                        android:textStyle="bold" />
+
+                                    <View
+                                        android:layout_width="match_parent"
+                                        android:layout_height="1dp"
+                                        android:background="@color/line_color"
+                                        app:layout_constraintTop_toBottomOf="@+id/toolbar_physical_observation" />
 
                                     <LinearLayout
-                                        android:layout_width="0dp"
+                                        android:layout_width="match_parent"
                                         android:layout_height="wrap_content"
-                                        android:layout_marginEnd="@dimen/_2sdp"
-                                        android:layout_weight="1"
-                                        android:orientation="vertical">
+                                        android:layout_marginTop="10dp"
+                                        android:layout_marginBottom="10dp">
 
-                                        <com.google.android.material.textview.MaterialTextView
-                                            android:layout_width="wrap_content"
+
+                                        <ImageView
+                                            android:id="@+id/idAddNamePlate"
+                                            android:layout_width="20dp"
+                                            android:layout_height="20dp"
+                                            android:layout_margin="10dp"
+                                            android:src="@drawable/add_icon" />
+
+                                        <androidx.recyclerview.widget.RecyclerView
+                                            android:id="@+id/rcyNamePlate"
+                                            android:layout_width="match_parent"
                                             android:layout_height="wrap_content"
-                                            android:contentDescription="@string/nav_header_desc"
-                                            android:fontFamily="@font/poppins_medium"
-                                            android:text="Part Number"
-                                            android:textColor="@color/side_menu_text_color"
-                                            android:textSize="@dimen/_11ssp" />
+                                            android:layout_weight="1"
+                                            android:orientation="horizontal"
+                                            tools:itemCount="1"
+                                            tools:listitem="@layout/image_item" />
 
 
-                                        <EditText
-                                            android:id="@+id/idParthNo"
-                                            style="@style/edittext_style_without_drawable"
-                                            android:hint="@string/type_here"
-                                            android:inputType="textCapCharacters|textNoSuggestions"
-                                            android:nextFocusDown="@id/idModelNo"
-                                            android:textColor="@color/text_photo_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-                                    </LinearLayout>
-
-                                    <LinearLayout
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginStart="@dimen/_2sdp"
-                                        android:layout_weight="1"
-                                        android:orientation="vertical">
-
-                                        <com.google.android.material.textview.MaterialTextView
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content"
-                                            android:contentDescription="@string/nav_header_desc"
-                                            android:fontFamily="@font/poppins_medium"
-                                            android:text="Model Number"
-                                            android:textColor="@color/side_menu_text_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-
-                                        <EditText
-                                            android:id="@+id/idModelNo"
-                                            style="@style/edittext_style_without_drawable"
-                                            android:hint="@string/type_here"
-                                            android:inputType="textCapCharacters|textNoSuggestions"
-                                            android:textColor="@color/text_photo_color"
-                                            android:textSize="@dimen/_11ssp" />
                                     </LinearLayout>
 
 
@@ -1633,284 +777,230 @@
                             </LinearLayout>
 
 
-                            <androidx.constraintlayout.widget.ConstraintLayout
-                                android:id="@+id/third_drop_down"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginHorizontal="@dimen/_5sdp"
-                                android:layout_marginTop="@dimen/_10sdp"
-                                android:background="@drawable/main_title_drop_down_bg"
-                                app:layout_constraintLeft_toLeftOf="parent"
-                                app:layout_constraintTop_toBottomOf="@+id/vendorContainer">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_margin="@dimen/_10sdp"
-                                    android:fontFamily="@font/poppins_medium"
-                                    android:text="EQUIPMENT DETAILS"
-                                    android:textColor="@color/black"
-                                    android:textSize="@dimen/_11ssp"
-                                    app:layout_constraintBottom_toBottomOf="parent"
-                                    app:layout_constraintStart_toStartOf="parent"
-                                    app:layout_constraintTop_toTopOf="parent" />
-
-
-                                <ImageButton
-                                    android:id="@+id/idThirdArrow"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_margin="@dimen/_10sdp"
-                                    android:clickable="false"
-                                    android:background="@drawable/ic_baseline_keyboard_arrow_down_24"
-                                    app:layout_constraintBottom_toBottomOf="parent"
-                                    app:layout_constraintEnd_toEndOf="parent"
-                                    app:layout_constraintTop_toTopOf="parent" />
-
-
-                            </androidx.constraintlayout.widget.ConstraintLayout>
-
                             <LinearLayout
-                                android:id="@+id/thirdConatiner"
+                                android:id="@+id/name_plate_parent"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_margin="@dimen/_5sdp"
-                                android:orientation="vertical"
-                                android:visibility="gone"
-                                app:layout_constraintLeft_toLeftOf="parent"
-                                app:layout_constraintRight_toRightOf="parent"
-                                app:layout_constraintTop_toBottomOf="@+id/third_drop_down"
-                                tools:visibility="gone">
+                                android:layout_marginTop="8dp"
+                                android:orientation="horizontal"
+                                app:layout_constraintTop_toBottomOf="@+id/iv_asset_linear">
+
 
                                 <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:orientation="horizontal">
+                                    android:layout_weight="1"
+                                    android:background="@drawable/box_bg_gray"
+                                    android:orientation="vertical">
+
+
+                                    <com.google.android.material.textview.MaterialTextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:contentDescription="@string/nav_header_desc"
+                                        android:fontFamily="@font/poppins_medium"
+                                        android:padding="10dp"
+                                        android:text="Name Plate Text"
+                                        android:textColor="@color/black"
+                                        android:textSize="@dimen/_11sdp"
+                                        android:textStyle="bold" />
+
+
+                                    <View
+                                        android:layout_width="match_parent"
+                                        android:layout_height="1dp"
+                                        android:background="@color/line_color"
+                                        app:layout_constraintTop_toBottomOf="@+id/toolbar_physical_observation" />
+
 
                                     <LinearLayout
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginEnd="@dimen/_2sdp"
-                                        android:layout_weight="1"
-                                        android:orientation="vertical">
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content">
 
                                         <com.google.android.material.textview.MaterialTextView
-                                            android:layout_width="wrap_content"
+                                            android:id="@+id/txtExtracted"
+                                            android:layout_width="match_parent"
                                             android:layout_height="wrap_content"
+                                            android:layout_margin="10dp"
                                             android:contentDescription="@string/nav_header_desc"
-                                            android:fontFamily="@font/poppins_medium"
-                                            android:text="Equip Name"
+                                            android:fontFamily="@font/poppins"
+                                            android:padding="10dp"
                                             android:textColor="@color/side_menu_text_color"
                                             android:textSize="@dimen/_11ssp" />
 
-
-                                        <EditText
-                                            android:id="@+id/idEquipName"
-                                            style="@style/edittext_style_without_drawable"
-                                            android:hint="@string/type_here"
-                                            android:imeOptions="actionNext"
-                                            android:inputType="textCapCharacters|textNoSuggestions"
-                                            android:textColor="@color/text_photo_color"
-                                            android:textSize="@dimen/_11ssp" />
 
                                     </LinearLayout>
 
                                 </LinearLayout>
 
-                                <LinearLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:orientation="horizontal">
-
-                                    <LinearLayout
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginEnd="@dimen/_2sdp"
-                                        android:layout_weight="1"
-                                        android:orientation="vertical">
-
-                                        <com.google.android.material.textview.MaterialTextView
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content"
-                                            android:contentDescription="@string/nav_header_desc"
-                                            android:fontFamily="@font/poppins_medium"
-                                            android:text="Equip Model No"
-                                            android:textColor="@color/side_menu_text_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-
-                                        <EditText
-                                            android:id="@+id/idEquipModelNo"
-                                            style="@style/edittext_style_without_drawable"
-                                            android:hint="@string/type_here"
-                                            android:imeOptions="actionNext"
-                                            android:inputType="textCapCharacters|textNoSuggestions"
-                                            android:nextFocusDown="@id/idEquipManufacture"
-                                            android:textColor="@color/text_photo_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-                                    </LinearLayout>
-
-                                    <LinearLayout
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginStart="@dimen/_2sdp"
-                                        android:layout_weight="1"
-                                        android:orientation="vertical">
-
-                                        <com.google.android.material.textview.MaterialTextView
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content"
-                                            android:contentDescription="@string/nav_header_desc"
-                                            android:fontFamily="@font/poppins_medium"
-                                            android:text="Equip Manufacture"
-                                            android:textColor="@color/side_menu_text_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-
-                                        <EditText
-                                            android:id="@+id/idEquipManufacture"
-                                            style="@style/edittext_style_without_drawable"
-                                            android:hint="@string/type_here"
-                                            android:imeOptions="actionNext"
-                                            android:inputType="textCapCharacters|textNoSuggestions"
-                                            android:nextFocusDown="@id/idEquipTagNo"
-                                            android:textColor="@color/text_photo_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-                                    </LinearLayout>
-
-
-                                </LinearLayout>
-
-                                <LinearLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="@dimen/_5sdp"
-                                    android:orientation="horizontal">
-
-                                    <LinearLayout
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginEnd="@dimen/_2sdp"
-                                        android:layout_weight="1"
-                                        android:orientation="vertical">
-
-                                        <com.google.android.material.textview.MaterialTextView
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content"
-                                            android:contentDescription="@string/nav_header_desc"
-                                            android:fontFamily="@font/poppins_medium"
-                                            android:text="Equip Tag No"
-                                            android:textColor="@color/side_menu_text_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-
-                                        <EditText
-                                            android:id="@+id/idEquipTagNo"
-                                            style="@style/edittext_style_without_drawable"
-                                            android:hint="@string/type_here"
-                                            android:imeOptions="actionNext"
-                                            android:inputType="textCapCharacters|textNoSuggestions"
-                                            android:textColor="@color/text_photo_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-                                    </LinearLayout>
-
-                                    <LinearLayout
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginStart="@dimen/_2sdp"
-                                        android:layout_weight="1"
-                                        android:orientation="vertical">
-
-                                        <com.google.android.material.textview.MaterialTextView
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content"
-                                            android:contentDescription="@string/nav_header_desc"
-                                            android:fontFamily="@font/poppins_medium"
-                                            android:text="Equip Serial No"
-                                            android:textColor="@color/side_menu_text_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-
-                                        <EditText
-                                            android:id="@+id/idSerialNo"
-                                            style="@style/edittext_style_without_drawable"
-                                            android:hint="@string/type_here"
-                                            android:imeOptions="actionNext"
-                                            android:inputType="textCapCharacters|textNoSuggestions"
-                                            android:textColor="@color/text_photo_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-                                    </LinearLayout>
-
-
-                                </LinearLayout>
-
-                                <LinearLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="@dimen/_5sdp"
-                                    android:orientation="horizontal">
-
-                                    <LinearLayout
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginEnd="@dimen/_2sdp"
-                                        android:layout_weight="1"
-                                        android:orientation="vertical">
-
-                                        <com.google.android.material.textview.MaterialTextView
-                                            android:layout_width="wrap_content"
-                                            android:layout_height="wrap_content"
-                                            android:contentDescription="@string/nav_header_desc"
-                                            android:fontFamily="@font/poppins_medium"
-                                            android:text="Additional Information"
-                                            android:textColor="@color/side_menu_text_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-
-                                        <EditText
-                                            android:id="@+id/idEquipAdditionalInfo"
-                                            style="@style/edittext_style_without_drawable"
-                                            android:hint="@string/type_here"
-                                            android:imeOptions="actionDone"
-                                            android:inputType="textCapCharacters|textNoSuggestions"
-                                            android:textColor="@color/text_photo_color"
-                                            android:textSize="@dimen/_11ssp" />
-
-                                    </LinearLayout>
-
-
-                                </LinearLayout>
 
                             </LinearLayout>
 
-                        </androidx.constraintlayout.widget.ConstraintLayout>
+                            <View
+                                android:id="@+id/horizontalView_vendor"
+                                android:layout_width="match_parent"
+                                android:layout_height="0.7dp"
+                                android:layout_marginTop="@dimen/_5sdp"
+                                android:background="@color/line_color"
+                                app:layout_constraintTop_toBottomOf="@+id/name_plate_parent" />
 
-                    </com.google.android.material.card.MaterialCardView>
 
-                </LinearLayout>
+
+                            <LinearLayout
+                            android:id="@+id/vendor_parent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_5sdp"
+                            android:orientation="vertical"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/name_plate_parent">
+
+
+
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/vendor_details_txt"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_medium"
+                                android:text="Vendor Details "
+                                android:textColor="@color/black"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:textSize="@dimen/_11sdp"
+                                android:textStyle="bold"
+                                android:visibility="visible"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                            <LinearLayout
+
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_5sdp"
+                                android:background="@drawable/box_bg"
+                                android:orientation="vertical"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@+id/name_plate_parent">
+
+
+                                <androidx.recyclerview.widget.RecyclerView
+                                    android:id="@+id/recyclerViewVendor"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:nestedScrollingEnabled="true"
+                                    android:orientation="vertical"
+                                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                                    tools:itemCount="1"
+                                    tools:listitem="@layout/vendor_layout" />
+
+                            </LinearLayout>
+
+
+
+                        </LinearLayout>
+
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_5sdp"
+                                android:orientation="horizontal"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@+id/vendor_parent">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginEnd="@dimen/_2sdp"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <com.google.android.material.textview.MaterialTextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:contentDescription="@string/nav_header_desc"
+                                        android:fontFamily="@font/poppins_medium"
+                                        android:text="Remark"
+                                        android:textColor="@color/black"
+                                        android:textSize="@dimen/_11sdp"
+                                        android:textStyle="bold" />
+
+
+                                    <EditText
+                                        android:id="@+id/idRemark"
+                                        style="@style/edittext_style_without_drawable"
+                                        android:layout_height="@dimen/_50sdp"
+                                        android:gravity="top|start"
+                                        android:hint="@string/type_here"
+                                        android:inputType="textCapCharacters|textNoSuggestions|textMultiLine"
+                                        android:maxLines="10"
+                                        android:scrollbars="vertical"
+                                        android:textColor="@color/text_photo_color"
+                                        android:textSize="@dimen/_11ssp" />
+
+
+                                </LinearLayout>
+
+                                <androidx.cardview.widget.CardView
+                                    android:id="@+id/imageViewAudio"
+                                    android:layout_width="34dp"
+                                    android:layout_height="34dp"
+                                    android:layout_gravity="center"
+                                    android:layout_marginStart="@dimen/_2sdp"
+                                    android:layout_marginTop="@dimen/_10sdp"
+                                    android:background="#FFFFFF"
+                                    android:elevation="2dp"
+                                    android:translationZ="2dp"
+                                    app:cardBackgroundColor="#FFFFFF"
+                                    app:cardCornerRadius="22dp"
+                                    app:cardElevation="2dp"
+                                    app:cardPreventCornerOverlap="false"
+                                    app:cardUseCompatPadding="false"
+                                    app:contentPadding="0dp"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent">
+
+                                    <ImageView
+                                        android:id="@+id/imageAudio"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:src="@drawable/record_audio_ic" />
+
+
+                                </androidx.cardview.widget.CardView>
+
+
+                            </LinearLayout>
+
+
+                        </LinearLayout>
+
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                </com.google.android.material.card.MaterialCardView>
+
 
             </androidx.core.widget.NestedScrollView>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSave"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="@dimen/_10sdp"
-                android:backgroundTint="@color/purple_200"
-                android:padding="10dp"
-                android:text="Save"
-                android:textColor="@color/white"
-                android:textSize="@dimen/_12ssp"
-                app:layout_constraintEnd_toEndOf="@+id/guidelineright"
-                app:layout_constraintStart_toStartOf="@+id/guidelineleft"
-                app:layout_constraintTop_toBottomOf="@+id/passwordContainer" />
-
-
         </LinearLayout>
+
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/_10sdp"
+            android:backgroundTint="@color/purple_200"
+            android:padding="10dp"
+            android:text="Save"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_12ssp"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+
 
         <ProgressBar
             android:id="@+id/progressbar"
@@ -1920,10 +1010,10 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:visibility="gone" />
+            app:layout_constraintTop_toTopOf="parent" />
+
+
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-
-</layout>
+</androidx.constraintlayout.widget.ConstraintLayout>

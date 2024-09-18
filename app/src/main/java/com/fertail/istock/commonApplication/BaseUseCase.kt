@@ -1,8 +1,6 @@
-package com.fertail.istock
+package com.fertail.istock.commonApplication
 
 import io.reactivex.Observable
-import org.json.JSONException
-import org.json.JSONObject
 
 abstract class BaseUseCase<T> {
 

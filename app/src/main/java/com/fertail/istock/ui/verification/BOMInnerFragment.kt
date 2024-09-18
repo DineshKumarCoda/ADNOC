@@ -26,6 +26,9 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.fertail.istock.*
+import com.fertail.istock.activity.VerificationDetailsActivity
+import com.fertail.istock.activity.VerificationDetailsMobileActivity
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.databinding.FragmntBomInnerBinding
 import com.fertail.istock.ui.BaseFragment
 import com.fertail.istock.ui.ScannerActivity

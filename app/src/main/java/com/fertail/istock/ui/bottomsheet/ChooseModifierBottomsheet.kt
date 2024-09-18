@@ -4,17 +4,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.fertail.istock.Constant
-import com.fertail.istock.ItemSelectedForNoune
-import com.fertail.istock.VerificationDetailsActivity
+import com.fertail.istock.commonApplication.Constant
+import com.fertail.istock.activity.ItemSelectedForNoune
 import com.fertail.istock.databinding.BottomSheetFunctionalBinding
 import com.fertail.istock.model.*
-import com.fertail.istock.ui.verification.FuntionalLocationFragment
 import com.fertail.istock.ui.verification.adapter.*
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
-import kotlinx.android.synthetic.main.fragment_functional_location.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -34,8 +30,7 @@ class ChooseModifierBottomsheet(
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
+        savedInstanceState: Bundle?): View {
         _binding = BottomSheetFunctionalBinding.inflate(inflater, container, false)
 
         binding.progressbar.visibility = View.VISIBLE
@@ -43,7 +38,6 @@ class ChooseModifierBottomsheet(
         binding.idTitle.text = type
 
         CoroutineScope(Dispatchers.Main ).launch{
-
             delay(2000)
             initRecyclerView()
         }
@@ -53,11 +47,9 @@ class ChooseModifierBottomsheet(
 
 
     private fun initRecyclerView() {
-
         binding.helpRecyclerView.layoutManager = LinearLayoutManager(requireContext())
         buisnessAdapter = GetModifierAdapter(data, param)
         binding.helpRecyclerView.adapter = buisnessAdapter
-
         binding.progressbar.visibility = View.GONE
     }
 

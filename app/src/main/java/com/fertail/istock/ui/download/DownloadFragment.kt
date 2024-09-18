@@ -5,12 +5,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
-import com.fertail.istock.DashboardActivity
-import com.fertail.istock.databinding.FragmentAssetMasterBinding
+import com.fertail.istock.activity.DashboardActivity
 import com.fertail.istock.databinding.FragmentDownloadBinding
-import com.fertail.istock.databinding.FragmentHelpBinding
-import com.fertail.istock.ui.home.HomeViewModel
 
 class DownloadFragment : Fragment() {
     private var _binding: FragmentDownloadBinding? = null

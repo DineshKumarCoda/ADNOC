@@ -1,7 +1,7 @@
 package com.fertail.istock.database
 
 import android.content.Context
-import com.fertail.istock.iStockApplication
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.model.PVData
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken

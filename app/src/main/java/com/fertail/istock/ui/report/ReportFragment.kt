@@ -6,10 +6,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.core.content.ContextCompat
 import androidx.navigation.findNavController
-import com.fertail.istock.CompletedReportActivity
-import com.fertail.istock.DashboardActivity
+import com.fertail.istock.activity.CompletedReportActivity
+import com.fertail.istock.activity.DashboardActivity
 import com.fertail.istock.R
 import com.fertail.istock.databinding.FragmentReportBinding
 import com.fertail.istock.ui.BaseFragment

@@ -1,4 +1,4 @@
-package com.fertail.istock
+package com.fertail.istock.activity
 
 import android.app.AlertDialog
 import android.content.Context
@@ -7,7 +7,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.ScaleGestureDetector
-import android.widget.Toast
+import com.fertail.istock.R
 import com.fertail.istock.databinding.ActivityZoomBinding
 import com.fertail.istock.ui.dataclass.CustomInterface
 import com.squareup.picasso.Picasso

@@ -186,11 +186,19 @@
         android:name="com.fertail.istock.ui.download.DownloadFragment"
         android:label="@string/menu_verification"
         tools:layout="@layout/fragment_download" />
+
+
     <fragment
         android:id="@+id/newFragment"
         android:name="com.fertail.istock.ui.NewFragment"
         android:label="NewFragment"
         tools:layout="@layout/fragment_new" />
 
+
+    <fragment
+        android:id="@+id/nav_stock_master"
+        android:name="com.fertail.istock.ui.MasterListFragment"
+        android:label="MasterList"
+        tools:layout="@layout/activity_stock_master"/>
 
 </navigation>

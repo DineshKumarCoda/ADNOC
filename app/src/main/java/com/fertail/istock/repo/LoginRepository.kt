@@ -1,11 +1,9 @@
 package com.fertail.istock.repo
 
-import com.fertail.istock.BaseUseCase
+import com.fertail.istock.commonApplication.BaseUseCase
 import com.fertail.istock.api.iStockApi
-import com.fertail.istock.model.LoginRequest
 import com.fertail.istock.model.LoginResponse
 import io.reactivex.Observable
-import java.util.*
 import javax.inject.Inject
 import kotlin.collections.HashMap
 

@@ -3,7 +3,7 @@ package com.fertail.istock.ui.verification
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.fertail.istock.Constant
+import com.fertail.istock.commonApplication.Constant
 import com.fertail.istock.databinding.ItemReportNewBinding
 import com.fertail.istock.model.PVData
 import com.fertail.istock.ui.ReportClickListener

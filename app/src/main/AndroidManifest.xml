@@ -4,6 +4,7 @@
     package="com.fertail.istock">
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
@@ -20,12 +21,15 @@
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
 
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
 
     <application
-        android:name=".iStockApplication"
+        android:name=".commonApplication.iStockApplication"
         android:allowBackup="false"
         android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
@@ -39,20 +43,19 @@
         android:usesCleartextTraffic="true"
         tools:ignore="DataExtractionRules"
         tools:replace="android:allowBackup">
+
         <activity
             android:name=".MediaPlayer.AudioPlayerSingle"
             android:exported="false"
-            android:theme="@style/Theme.IStock.NoActionBar"/>
-
-
+            android:theme="@style/Theme.IStock.NoActionBar" />
         <activity
-            android:name=".VideoPlayerActivity"
+            android:name=".activity.VideoPlayerActivity"
             android:configChanges="orientation"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.IStock.NoActionBar" />
         <activity
-            android:name=".ApiListActivity"
+            android:name=".activity.ApiListActivity"
             android:exported="false"
             android:theme="@style/Theme.IStock.NoActionBar" />
         <activity
@@ -60,7 +63,7 @@
             android:exported="false"
             android:theme="@style/Theme.IStock.NoActionBar" />
         <activity
-            android:name=".CompletedReportActivity"
+            android:name=".activity.CompletedReportActivity"
             android:exported="false"
             android:theme="@style/Theme.IStock.NoActionBar" />
 
@@ -72,7 +75,7 @@
             android:value="@integer/google_play_services_version" />
 
         <activity
-            android:name=".LoginActivity"
+            android:name=".activity.LoginActivity"
             android:configChanges="orientation"
             android:exported="true"
             android:label="@string/app_name"
@@ -85,14 +88,14 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".QRScanningDetailActivity"
+            android:name=".activity.QRScanningDetailActivity"
             android:configChanges="orientation"
             android:exported="false"
             android:label="@string/app_name"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.IStock.NoActionBar" />
         <activity
-            android:name=".DashboardActivity"
+            android:name=".activity.DashboardActivity"
             android:configChanges="orientation"
             android:exported="false"
             android:label="@string/app_name"
@@ -112,20 +115,20 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.IStock.NoActionBar" />
         <activity
-            android:name=".ImageZoomActivity"
+            android:name=".activity.ImageZoomActivity"
             android:configChanges="orientation"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.IStock.NoActionBar" />
         <activity
-            android:name=".VerificationDetailsActivity"
+            android:name=".activity.VerificationDetailsActivity"
             android:configChanges="orientation"
             android:exported="false"
             android:label="@string/app_name"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.IStock.NoActionBar" />
         <activity
-            android:name=".VerificationDetailsNewActivity"
+            android:name=".activity.VerificationDetailsNewActivity"
             android:configChanges="orientation"
             android:exported="false"
             android:label="@string/app_name"
@@ -153,7 +156,7 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.IStock.NoActionBar" />
         <activity
-            android:name=".VerificationDetailsMobileActivity"
+            android:name=".activity.VerificationDetailsMobileActivity"
             android:configChanges="orientation"
             android:exported="false"
             android:label="@string/app_name"
@@ -163,13 +166,6 @@
             android:name="com.journeyapps.barcodescanner.CaptureActivity"
             android:screenOrientation="portrait"
             tools:replace="screenOrientation" />
-        <activity
-            android:name=".ScannedQRDetailsActivity"
-            android:configChanges="orientation"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.IStock.NoActionBar" />
 
         <meta-data
             android:name="preloaded_fonts"

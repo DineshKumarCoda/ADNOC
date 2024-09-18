@@ -7,9 +7,9 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.fragment.app.FragmentActivity
 import androidx.recyclerview.widget.RecyclerView
-import com.fertail.istock.ImageZoomActivity
+import com.fertail.istock.activity.ImageZoomActivity
 import com.fertail.istock.R
-import com.fertail.istock.VideoPlayerActivity
+import com.fertail.istock.activity.VideoPlayerActivity
 import com.squareup.picasso.Picasso
 import java.io.File
 

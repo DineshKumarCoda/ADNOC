@@ -32,9 +32,9 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.fertail.istock.BuildConfig
 import com.fertail.istock.R
-import com.fertail.istock.VerificationDetailsActivity
+import com.fertail.istock.activity.VerificationDetailsActivity
 import com.fertail.istock.databinding.FragmentEpuipmentInfoBinding
-import com.fertail.istock.iStockApplication
+import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.model.AssetCondition
 import com.fertail.istock.model.AssetImages
 import com.fertail.istock.model.GIS

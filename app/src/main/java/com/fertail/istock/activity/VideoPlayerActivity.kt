@@ -1,4 +1,4 @@
-package com.fertail.istock
+package com.fertail.istock.activity
 
 import android.app.AlertDialog
 import android.content.Context
@@ -8,7 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
 import android.widget.MediaController
-import android.widget.VideoView
+import com.fertail.istock.R
 import com.fertail.istock.databinding.ActivityVideoPlayerBinding
 import com.fertail.istock.ui.dataclass.CustomInterface
 

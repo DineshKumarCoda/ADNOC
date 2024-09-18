@@ -20,8 +20,7 @@ class ClassificationHierarchyPagingSource(
 
             entities.forEach {
 
-              val test =  tempList.filter {   s -> (s.id.equals(it.id))}
-
+              val test =  tempList.filter {   s -> (s.id == it.id)}
                 if (test.isEmpty()){
                     tempList.add(it)
                 }
@@ -29,7 +28,6 @@ class ClassificationHierarchyPagingSource(
 
             // simulate page loading
             if (page != 0) delay(1000)
-
             LoadResult.Page(
                 data = tempList,
                 prevKey = if (page == 0) null else page - 1,

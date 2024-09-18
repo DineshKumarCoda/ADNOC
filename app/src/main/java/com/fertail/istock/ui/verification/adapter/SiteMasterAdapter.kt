@@ -5,7 +5,7 @@ import android.view.ViewGroup
 import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
-import com.fertail.istock.ItemSelectedForNoune
+import com.fertail.istock.activity.ItemSelectedForNoune
 import com.fertail.istock.databinding.ItemFunctionalBinding
 import com.fertail.istock.model.SiteMaster
 
@@ -39,7 +39,5 @@ class SiteMasterAdapter constructor(val param: ItemSelectedForNoune) :
                 param.selectedItem(item?.highLevelLocation?:"")
             }
         }
-
-
     }
 }
