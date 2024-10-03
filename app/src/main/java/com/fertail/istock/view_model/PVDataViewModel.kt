@@ -1,39 +1,18 @@
 package com.fertail.istock.view_model
 
-import android.os.Handler
-import android.os.Looper
-import android.util.Log
-import androidx.lifecycle.LiveData
+
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import androidx.paging.Pager
-import androidx.paging.PagingConfig
-import androidx.paging.cachedIn
 import com.fertail.istock.api.iStockService
 import com.fertail.istock.commonApplication.Constant
 import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.database.ProjectDeo
-import com.fertail.istock.model.AssetBuilding
-import com.fertail.istock.model.AssetCondition
-import com.fertail.istock.model.AssetImages
-import com.fertail.istock.model.GIS
 import com.fertail.istock.model.PVData
-import com.fertail.istock.model.PVuser
-import com.fertail.istock.model.UserDetailsResponse
-import com.fertail.istock.ui.verification.adapter.MyPagingSource
-import com.fertail.istock.ui.verification.adapter.MyPvDataSource
 import com.fertail.istock.util.NetworkUtils
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.debounce
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flatMapLatest
-import java.util.Random
 import javax.inject.Inject
 
 @HiltViewModel

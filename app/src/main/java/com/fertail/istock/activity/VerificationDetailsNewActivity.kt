@@ -10,6 +10,10 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -130,7 +134,9 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
                 }
 
                 getContactBitmapFromURI(iStockApplication.appController!!, data.uri)?.let { it1 ->
-                    saveBitmapIntoSDCardImage(iStockApplication.appController!!, it1).let {
+                    val companyName = "CODASOL"
+                    val modifiedBitmap = addTextToImage(iStockApplication.appController!!, it1, companyName)
+                    saveBitmapIntoSDCardImage(iStockApplication.appController!!, modifiedBitmap).let {
                         if (it != null) {
                             lifecycleScope.launch {
                                 Compressor.compress(this@VerificationDetailsNewActivity, it).let {
@@ -139,9 +145,7 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
                                         if (mAction.equals(idAddNamePlate)) {
                                             recognizeText(
                                                 InputImage.fromFilePath(
-                                                    this@VerificationDetailsNewActivity, data.uri!!
-                                                )
-                                            )
+                                                    this@VerificationDetailsNewActivity, data.uri!!))
                                         }
                                     } else {
                                         when (mAction) {
@@ -198,38 +202,6 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             caller.startActivity(intent)
         }
 
-        val headers = listOf(
-            "Item Code",
-            "Material Code",
-            "Material Description",
-            "Noun",
-            "Modifier",
-            "Attribute",
-            "Value",
-            "SAP Code",
-            "Storage Location",
-            "Storage Bin",
-            "Sys Balance",
-            "Uom",
-            "Manufacturer Name",
-            "Part Number",
-            "Model Number",
-            "Equip Name",
-            "Equip Model No",
-            "Equip Manufacture",
-            "Equip Tag No",
-            "Equip Serial No",
-            "Additional information",
-            "PHY Balance",
-            "Bin Updation/Miss Placed",
-            "Material Images",
-            "Name Plate Images",
-            "Name Plate Text",
-            "Additional info",
-            "Remark",
-            "Physical Observation",
-            "No.Of.Items"
-        )
     }
 
     @RequiresApi(Build.VERSION_CODES.N)
@@ -774,6 +746,39 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             e.printStackTrace()
         }
         return null
+    }
+
+
+    private fun addTextToImage(context: Context?, bitmap: Bitmap, companyName: String): Bitmap {
+
+        // Create a mutable bitmap from the original to allow drawing
+        val mutableBitmap = bitmap.copy(Bitmap.Config.ARGB_8888, true)
+
+        // Create a Canvas to draw on the bitmap
+        val canvas = Canvas(mutableBitmap)
+
+        // Create a Paint object for drawing the text
+        val paint = Paint()
+        paint.color = Color.DKGRAY // Set text color (you can change to suit your needs)
+        paint.textSize = 150f // Set text size
+        paint.isAntiAlias = true // Smooth the edges of the text
+        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD) // Set bold font
+
+        // Get the date in "MM/yyyy" format
+        val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
+        val currentDate = dateFormat.format(Date())
+
+        // The text to be drawn (company name + date)
+        val textToDraw = "$companyName $currentDate"
+
+        // Position: Calculate the position to draw the text in the bottom-right corner
+        val xPos = mutableBitmap.width - paint.measureText(textToDraw) - 20f // 20px padding from the right
+        val yPos = mutableBitmap.height - 50f // 50px padding from the bottom
+
+        // Draw the text onto the canvas
+        canvas.drawText(textToDraw, xPos, yPos, paint)
+
+        return mutableBitmap // Return the modified bitmap with the text
     }
 
     private fun saveBitmapIntoSDCardImage(context: Context?, finalBitmap: Bitmap): File {
