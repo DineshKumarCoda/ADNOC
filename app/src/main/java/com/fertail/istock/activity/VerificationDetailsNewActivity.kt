@@ -2,7 +2,6 @@ package com.fertail.istock.activity
 
 import android.Manifest
 import android.app.Activity
-import android.app.DatePickerDialog
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.ContextWrapper
@@ -23,7 +22,6 @@ import android.text.TextWatcher
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
-import android.widget.DatePicker
 import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
@@ -44,8 +42,10 @@ import com.fertail.istock.R
 import com.fertail.istock.databinding.ActivityVerificationDetailsNewBinding
 import com.fertail.istock.databinding.ItemPhysicslObsBinding
 import com.fertail.istock.commonApplication.iStockApplication
+import com.fertail.istock.databinding.BinLocationLayoutBinding
 import com.fertail.istock.databinding.VendorLayoutBinding
 import com.fertail.istock.model.*
+import com.fertail.istock.ui.ScannerActivity
 import com.fertail.istock.ui.bottomsheet.ChooseModifierBottomsheet
 import com.fertail.istock.ui.bottomsheet.ChooseNounBottomsheet
 import com.fertail.istock.ui.bottomsheet.ChooseSiteBottomSheetNew
@@ -54,7 +54,6 @@ import com.fertail.istock.ui.dataclass.CustomAdapter
 import com.fertail.istock.ui.dataclass.CustomBottomSheetDialogFragment
 import com.fertail.istock.ui.dataclass.ImageClass
 import com.fertail.istock.ui.dataclass.actionSelected
-import com.fertail.istock.ui.verification.FuntionalLocationFragment
 import com.fertail.istock.ui.verification.adapter.AttributesAdapter
 import com.fertail.istock.util.CommonUtils
 import com.fertail.istock.util.GenericRecyclerAdapter
@@ -116,24 +115,12 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
     private val REQUEST_RECORD_AUDIO_PERMISSION = 200
     private lateinit var speechResultLauncher: ActivityResultLauncher<Intent>
     private var targetTextView: EditText? = null
-    var lastSelectedItem: String? = null
+    var lastSelectedItem: String=""
 
-
-    private val dateSetListener = object : DatePickerDialog.OnDateSetListener {
-        override fun onDateSet(
-            view: DatePicker, year: Int, monthOfYear: Int,
-            dayOfMonth: Int) {
-            cal.set(Calendar.YEAR, year)
-            cal.set(Calendar.MONTH, monthOfYear)
-            cal.set(Calendar.DAY_OF_MONTH, dayOfMonth)
-//            updateDateInView()
-        }
-    }
 
     private val activityLauncher =
         registerForActivityResult(
-            ActivityResultContracts.StartActivityForResult()
-        ) {
+            ActivityResultContracts.StartActivityForResult()) {
             if (it.resultCode == Activity.RESULT_OK) {
                 val data = ImageClass()
                 if (cameraorgallery == GALLERYTEXT) {
@@ -148,11 +135,7 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
                             lifecycleScope.launch {
                                 Compressor.compress(this@VerificationDetailsNewActivity, it).let {
                                     if (NetworkUtils.isConnected(this@VerificationDetailsNewActivity)) {
-                                        fileUploadViewModel.uploadFile(
-                                            it.name,
-                                            it
-                                        )
-
+                                        fileUploadViewModel.uploadFile(it.name, it)
                                         if (mAction.equals(idAddNamePlate)) {
                                             recognizeText(
                                                 InputImage.fromFilePath(
@@ -167,6 +150,21 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
 //                                                mPVData.assetImages.matImgs.add(it.absolutePath)
                                                 mPVData.assetImages.assetImage.add(it.absolutePath)
                                                 loadMaterialImage()
+                                            }
+
+                                            cameraIvVendor ->{
+                                                mPVData.assetImages.matImgs.add(it.absolutePath)
+                                                loadPhysicalImage()
+                                            }
+
+                                            cameraIvBinLocation->{
+                                                mPVData.assetImages.newTagImage.add(it.absolutePath)
+                                                loadBinImage()
+                                            }
+
+                                            tagImage->{
+                                                mPVData.assetImages.oldTagImage!!.add(it.absolutePath)
+                                                loadTagImage()
                                             }
 
                                             idAddNamePlate -> {
@@ -187,7 +185,6 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
                         }
                     }
                 }
-
 
             }
 
@@ -235,12 +232,14 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
         )
     }
 
+    @RequiresApi(Build.VERSION_CODES.N)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityVerificationDetailsNewBinding.inflate(layoutInflater)
         setContentView(binding.root)
         fileUploadViewModel = ViewModelProvider(this)[FileUploadViewModel::class.java]
         viewModel = ViewModelProvider(this)[GetAllMasterViewModel::class.java]
+
         EventBus.getDefault().register(this)
         session = SessionManager(this)
         observeViewModel()
@@ -259,7 +258,7 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
         }
 
         if (iStockApplication.appPreference.KEY_All_Master.equals("")) {
-            viewModel.getAllMaster()
+//            viewModel.getAllMaster()
         } else {
             val gson = Gson()
             val jsonString =
@@ -273,6 +272,7 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             }
             updateData()
         }
+        updateData()
     }
 
 
@@ -289,13 +289,51 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
         }
     }
 
+
+
     private fun initViewClicks() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions()
         }
 
-//        binding.imageViewAudio.setOnClickListener {startSpeechRecognition(binding.idRemark) }
-//        binding.imageViewAudioAdd.setOnClickListener {startSpeechRecognition(binding.idAdditionalInfo) }
+
+        if(mPVData.lanId=="1"){
+            binding.sysTitleTxt.text="Material Code"
+            binding.sysValue.isFocusable=true
+        }else{
+            binding.sysTitleTxt.text="System Balance"
+            binding.sysValue.isFocusable=false
+        }
+
+        binding.imageViewAudio.setOnClickListener {startSpeechRecognition(binding.idRemark) }
+
+
+        binding.scanImage.setOnClickListener {
+            TedPermission.create()
+                .setPermissionListener(object : PermissionListener {
+                    override fun onPermissionGranted() {
+                        ScannerActivity.start(this@VerificationDetailsNewActivity, object : actionSelected {
+                            override fun optionChosen(action: String, from: String) {
+                                binding.oldTagId.text = action
+                                mPVData.oldTagNo = action
+                            }
+                        })
+                    }
+
+                    override fun onPermissionDenied(deniedPermissions: List<String>) {}
+                })
+                .setDeniedMessage("If you reject permission,you can not use this service\n\nPlease turn on permissions at [Setting] > [Permission]")
+                .setPermissions(
+                    Manifest.permission.CAMERA)
+                .check()
+
+        }
+
+
+        binding.idClear.setOnClickListener {
+            binding.oldTagId.text = ""
+            mPVData.oldTagNo = ""
+        }
 
 
         binding.btnSave.setOnClickListener {
@@ -306,10 +344,6 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             onBackPressed()
         }
 
-//        binding.addMaterialImage.setOnClickListener {
-//            val bottomSheetFilterDialogFragment = CustomBottomSheetDialogFragment(addMaterialImage, this)
-//            bottomSheetFilterDialogFragment.show(supportFragmentManager, "bottomSheetFrag")
-//        }
 
 
         binding.remarkTxt.setOnClickListener {
@@ -323,9 +357,9 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             var modalBottomSheet: ChooseSiteBottomSheetNew? = null
             modalBottomSheet = ChooseSiteBottomSheetNew(conditions,"remark",object : ItemSelectedForNoune {
                 override fun selectedItem(name: String) {
-                 if (name.isNotEmpty()){
-                     binding.remarkTxt.text=name
-                 }
+                    if (name.isNotEmpty()){
+                        binding.remarkTxt.text=name
+                    }
                     modalBottomSheet?.dismiss()
 
                 }
@@ -336,12 +370,22 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
                 FunctionalLocationChooseBottomsheet.TAG)
         }
 
+        binding.tagIv.setOnClickListener {
+            val bottomSheetFilterDialogFragment = CustomBottomSheetDialogFragment(tagImage, this)
+            bottomSheetFilterDialogFragment.show(supportFragmentManager, "bottomSheetFrag")
+        }
+
+
+        binding.addMaterialImage.setOnClickListener {
+            val bottomSheetFilterDialogFragment = CustomBottomSheetDialogFragment(addMaterialImage, this)
+            bottomSheetFilterDialogFragment.show(supportFragmentManager, "bottomSheetFrag")
+        }
+
         binding.idAddNamePlate.setOnClickListener {
             val bottomSheetFilterDialogFragment = CustomBottomSheetDialogFragment(idAddNamePlate, this)
             bottomSheetFilterDialogFragment.show(supportFragmentManager, "bottomSheetFrag")
 
         }
-
 
         binding.firstDropDown.setOnClickListener {
             if (binding.physicalContainer.visibility == View.VISIBLE) {
@@ -354,6 +398,8 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             }
             binding.secondConatinerParent.visibility = View.GONE
             binding.idSecondArrow.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_down_24)
+            binding.observationParent.visibility = View.GONE
+            binding.observationArrowIv.setBackgroundResource(R.drawable.ic_baseline_keyboard_arrow_down_24)
 
         }
 
@@ -369,29 +415,49 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             }
             binding.physicalContainer.visibility = View.GONE
             binding.firstArrowIv.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_down_24)
+            binding.observationParent.visibility = View.GONE
+            binding.observationArrowIv.setBackgroundResource(R.drawable.ic_baseline_keyboard_arrow_down_24)
+
+
+        }
+
+
+        binding.observationDropDown.setOnClickListener {
+            if (binding.observationParent.visibility== View.VISIBLE){
+                binding.observationParent.visibility = View.GONE
+                binding.observationArrowIv.setBackgroundResource(R.drawable.ic_baseline_keyboard_arrow_down_24)
+
+            }else {
+                binding.observationParent.visibility = View.VISIBLE
+                binding.observationArrowIv.setBackgroundResource(R.drawable.ic_baseline_keyboard_arrow_up_24)
+
+            }
+            binding.physicalContainer.visibility = View.GONE
+            binding.firstArrowIv.setBackgroundResource(com.fertail.istock.R.drawable.ic_baseline_keyboard_arrow_down_24)
+            binding.secondConatinerParent.visibility = View.GONE
+            binding.idSecondArrow.setBackgroundResource(R.drawable.ic_baseline_keyboard_arrow_down_24)
 
         }
 
 
         binding.idNoune.setOnClickListener {
-            val tempList: List<AttributesItem> = mPVData.characteristics.filter { s -> s.definition != null }
-            if (tempList.isNotEmpty()) {
-                CommonUtils.showAlertWithCancel(
-                    this,
-                    "Do you want to clear the list ?",
-                    object : CommonInterface {
-                        override fun btnPositiveSelected(dialog: DialogInterface) {
-                            dialog.dismiss()
-                            showBottomSheet()
-                        }
-                        override fun btnNegativeSelected(dialog: DialogInterface) {
-                            dialog.dismiss()
-                        }
-                    })
-            } else {
-                showBottomSheet()
-            }
+//                val tempList: List<AttributesItem> = mPVData.characteristics!!.filter { s -> s.definition != null }
+//                if (tempList.isNotEmpty()) {
+//                    CommonUtils.showAlertWithCancel(this, "Do you want to clear the list ?",
+//                        object : CommonInterface {
+//                            override fun btnPositiveSelected(dialog: DialogInterface) {
+//                                dialog.dismiss()
+//                                showBottomSheet()
+//                            }
+//                            override fun btnNegativeSelected(dialog: DialogInterface) {
+//                                dialog.dismiss()
+//                            }
+//                        })
+//                } else {
+//                    showBottomSheet()
+//                }
 
+            showBottomSheet()
         }
 
         binding.idModifier.setOnClickListener {
@@ -417,7 +483,7 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
                     ChooseModifierBottomsheet("Modifier", tempList, object : ItemSelectedForNoune {
                         override fun selectedItem(noun: String) {
                             mPVData.modifier = noun
-                            binding.idModifier.setText(noun)
+                            binding.idModifier.text = noun
                             modalBottomSheet?.dismiss()
 
                             getNounViewModel.getAttributes(
@@ -441,10 +507,13 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
         nounList.let {
             var modalBottomSheet: ChooseNounBottomsheet? = null
             modalBottomSheet = ChooseNounBottomsheet("Noun", it, object : ItemSelectedForNoune {
+                @RequiresApi(Build.VERSION_CODES.N)
                 override fun selectedItem(noun: String) {
                     mPVData.noun = noun
                     mPVData.modifier = ""
-                    mPVData.characteristics.clear()
+                    if (mPVData.characteristics!=null){
+                        mPVData.characteristics!!.clear()
+                    }
                     updateData()
                     modalBottomSheet?.dismiss()
                 }
@@ -479,56 +548,23 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
     }
 
 
+    @RequiresApi(Build.VERSION_CODES.N)
     private fun updateData() {
-        binding.uniqueid.text = "Item Code: " + mPVData.itemcode
-        binding.idPhyBal.setText(mPVData.pysbal)
+        binding.uniqueid.text = "Item Code: " + mPVData.sapcode
         binding.idNoune.text = mPVData.noun
         binding.idModifier.text = mPVData.modifier
-
-
-
-//        binding.sapCode.setText(mPVData.sapcode)
-//        binding.idStorageBin.setText(mPVData.storagebin)
-//        binding.idSysBal.setText(mPVData.sysbal)
-//        binding.idUOM.setText(mPVData.uOM)
-//        binding.idPhysicalObservation.text = mPVData.pysicalObservation
-//        binding.idNoOfItemPV.setText(mPVData.pysicalObservationQty)
-//        binding.idNoOfItemExpired.setText(mPVData.expiredQty)
-//        binding.idSelfLife.setText(mPVData.selfLife)
-//        binding.idBINUpdation.setText(mPVData.binUpdation)
-//        binding.idAdditionalInfo.setText(mPVData.additioninfo)
-//        binding.idRemark.setText(mPVData.cRemarks)
-//        binding.idDescription.setText(mPVData.materialDesc)
-//        binding.idDisc.setText(mPVData.equipmentDesc)
-//        binding.idMake.setText(mPVData.make)
-//        binding.idModelPartNo.setText(mPVData.model)
-//        binding.idStorageLocation.setText(mPVData.stockRemark)
-//        binding.idGRDate.text = mPVData.gRDate
-//        binding.idExpiredDate.text = mPVData.expiredDate
-//        binding.idQtyAsOn.text = mPVData.qtyasonDate
-//        binding.idSAPCOde.text = mPVData.sapcode
-//        binding.idStorageLocationValue.text = mPVData.stroageLocation
-//        binding.idStorageBinValue.text = mPVData.stroageBin
-//        binding.idSYSValue.text = mPVData.sysbal
-//        binding.idUOMValue.text = mPVData.uOM
-//        mPVData.vendorsuppliers?.let { vendorsuppliers ->
-//            binding.idManufacturerName.setText(vendorsuppliers.manufacture)
-//            binding.idParthNo.setText(vendorsuppliers.partNo)
-//            binding.idModelNo.setText(vendorsuppliers.modelNo)
-//        }
-//
-//        mPVData.equipment?.let { equipment ->
-//            binding.idEquipModelNo.setText(equipment.modelno)
-//            binding.idEquipManufacture.setText(equipment.manufacturer)
-//            binding.idEquipTagNo.setText(equipment.tagno)
-//            binding.idSerialNo.setText(equipment.serialno)
-//            binding.idEquipAdditionalInfo.setText(equipment.additionalinfo)
-//            binding.idEquipName.setText(equipment.name)
-//        }
-
+        binding.shortDesEditTxt.setText(mPVData.materialDesc)
+        binding.idLongDisc.setText(mPVData.longDescription)
+        binding.remarkTxt.text= mPVData.stockRemark
+        binding.idRemark.setText(mPVData.cRemarks)
+        binding.oldTagId.text= mPVData.oldTagNo
+        binding.sysValue.setText(mPVData.sysbal)
 
         loadMaterialImage()
         loadNamePlateImage()
+        loadTagImage()
+        loadPhysicalImage()
+        loadBinImage()
         updateRecyclerView()
 
         mPVData.assetImages.namePlateText!!.forEach {
@@ -539,164 +575,65 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             }
         }
 
-//        binding.sapCode.addTextChangedListener(MyTextWatcher("sapCode"))
-//        binding.idStorageBin.addTextChangedListener(MyTextWatcher("idStorageBin"))
-//        binding.idStorageLocation.addTextChangedListener(MyTextWatcher("idStorageLocation"))
-//        binding.idSysBal.addTextChangedListener(MyTextWatcher("idSysBal"))
-//        binding.idUOM.addTextChangedListener(MyTextWatcher("idUOM"))
-//        binding.idPhyBal.addTextChangedListener(MyTextWatcher("idPhyBal"))
-//        binding.idPhysicalObservation.addTextChangedListener(MyTextWatcher("idPhysicalObservation"))
-//        binding.idNoOfItemPV.addTextChangedListener(MyTextWatcher("idNoOfItemPV"))
-//        binding.idNoOfItemExpired.addTextChangedListener(MyTextWatcher("idNoOfItemExpired"))
-//        binding.idSelfLife.addTextChangedListener(MyTextWatcher("idSelfLife"))
-//        binding.idBINUpdation.addTextChangedListener(MyTextWatcher("idBINUpdation"))
-//        binding.idAdditionalInfo.addTextChangedListener(MyTextWatcher("idAdditionalInfo"))
-//        binding.idRemark.addTextChangedListener(MyTextWatcher("idRemark"))
-//        binding.idDescription.addTextChangedListener(MyTextWatcher("idDescription"))
-//        binding.idDisc.addTextChangedListener(MyTextWatcher("idDisc"))
-//        binding.idMake.addTextChangedListener(MyTextWatcher("idMake"))
-//        binding.idModelPartNo.addTextChangedListener(MyTextWatcher("idModelPartNo"))
-//        binding.idEquipModelNo.addTextChangedListener(MyTextWatcher("idEquipModelNo"))
-//        binding.idEquipManufacture.addTextChangedListener(MyTextWatcher("idEquipManufacture"))
-//        binding.idEquipTagNo.addTextChangedListener(MyTextWatcher("idEquipTagNo"))
-//        binding.idSerialNo.addTextChangedListener(MyTextWatcher("idSerialNo"))
-//        binding.idEquipAdditionalInfo.addTextChangedListener(MyTextWatcher("idEquipAdditionalInfo"))
-//        binding.idEquipName.addTextChangedListener(MyTextWatcher("idEquipName"))
-//        binding.idManufacturerName.addTextChangedListener(MyTextWatcher("idManufacturerName"))
-//        binding.idParthNo.addTextChangedListener(MyTextWatcher("idParthNo"))
-//        binding.idModelNo.addTextChangedListener(MyTextWatcher("idModelNo"))
+        binding.shortDesEditTxt.addTextChangedListener(MyTextWatcher("shortDescription"))
+        binding.idLongDisc.addTextChangedListener(MyTextWatcher("longDescription"))
+        binding.sysValue.addTextChangedListener(MyTextWatcher("sysValue"))
+        binding.remarkTxt.addTextChangedListener(MyTextWatcher("stockRemark"))
+        binding.idRemark.addTextChangedListener(MyTextWatcher("phyRemark"))
 
     }
 
 
-    class ItemTextWatcher(val eachItem: Observations, val s: String) : TextWatcher {
 
-        override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+    class VendorWatcher(private val eachItem: Vendorsuppliers, val value:String):TextWatcher{
+        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+        override fun afterTextChanged(s: Editable?) {
+            if (value.equals("vendorName")){
+                eachItem.vendorName=s.toString()
 
-
-        }
-
-        override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-
-        }
-
-        override fun afterTextChanged(p0: Editable?) {
-
-            if (s.equals("idPhysicalObservation")) {
-                eachItem.observation = p0.toString()
-            } else {
-                eachItem.qty = p0.toString()
+            }else if(value.equals("referenceNo")){
+                eachItem.referenceNo=s.toString()
             }
-
-            mPVData.observations[eachItem.id] = eachItem
-
+            mPVData.vendorsuppliers!!.set(eachItem.id, eachItem)
         }
-
     }
 
     class MyTextWatcher(val type: String) : TextWatcher {
-        override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-
-        }
+        override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {}
 
         override fun onTextChanged(txt_data: CharSequence?, p1: Int, p2: Int, p3: Int) {
-            if (type.equals("idMake")) {
-                mPVData.make = txt_data.toString()
+            if (type.equals("shortDescription")){
+                mPVData.materialDesc=txt_data.toString()
             }
 
-            if (type.equals("idModelPartNo")) {
-                mPVData.model = txt_data.toString()
+            if (type.equals("longDescription")){
+                mPVData.longDescription=txt_data.toString()
             }
 
-            if (type.equals("sapCode")) {
-                mPVData.sapcode = txt_data.toString()
-            }
-            if (type.equals("idStorageBin")) {
-                mPVData.storagebin = txt_data.toString()
+            if (type.equals("sysValue")){
+                mPVData.sysbal=txt_data.toString()
             }
 
-            if (type.equals("idSysBal")) {
-                mPVData.sysbal = txt_data.toString()
-            }
-            if (type.equals("idUOM")) {
-                mPVData.uOM = txt_data.toString()
+            if (type.equals("binLocation")){
+                mPVData.stroageBin=txt_data.toString()
             }
 
-
-            if (type.equals("idPhysicalObservation")) {
-                mPVData.pysicalObservation = txt_data.toString()
-            }
-
-            if (type.equals("idNoOfItemPV")) {
-                mPVData.pysicalObservationQty = txt_data.toString()
-            }
-
-            if (type.equals("idNoOfItemExpired")) {
-                mPVData.expiredQty = txt_data.toString()
-            }
-            if (type.equals("idSelfLife")) {
-                mPVData.selfLife = txt_data.toString()
-            }
-
-            if (type.equals("idBINUpdation")) {
-                mPVData.binUpdation = txt_data.toString()
-            }
-
-            if (type.equals("idAdditionalInfo")) {
-                mPVData.additioninfo = txt_data.toString()
-            }
-            if (type.equals("idRemark")) {
-                mPVData.cRemarks = txt_data.toString()
-            }
-            if (type.equals("idDescription")) {
-                mPVData.materialDesc = txt_data.toString()
-            }
-
-            if (type.equals("idDisc")) {
-                mPVData.materialDesc = txt_data.toString()
-            }
-
-            if (type.equals("idStorageLocation")) {
-                mPVData.stockRemark = txt_data.toString()
-            }
-
-            if (type.equals("idEquipAdditionalInfo")) {
-                mPVData.equipment.additionalinfo = txt_data.toString()
-            }
-
-            if (type.equals("idEquipName")) {
-                mPVData.equipment.name = txt_data.toString()
-            }
 
             if (type.equals("idPhyBal")) {
                 mPVData.pysbal = txt_data.toString()
             }
 
-            if (type.equals("idSerialNo")) {
-                mPVData.equipment.serialno = txt_data.toString()
+            if (type.equals("stockRemark")){
+                mPVData.stockRemark=txt_data.toString()
             }
 
-            if (type.equals("idEquipTagNo")) {
-                mPVData.equipment.tagno = txt_data.toString()
+            if (type.equals("phyRemark")){
+                mPVData.cRemarks=txt_data.toString()
             }
 
-            if (type.equals("idEquipManufacture")) {
-                mPVData.equipment.manufacturer = txt_data.toString()
-            }
-
-            if (type.equals("idEquipModelNo")) {
-                mPVData.equipment.modelno = txt_data.toString()
-            }
-
-            if (type.equals("idManufacturerName")) {
-                mPVData.vendorsuppliers.manufacture = txt_data.toString()
-            }
-            if (type.equals("idParthNo")) {
-                mPVData.vendorsuppliers.partNo = txt_data.toString()
-            }
-
-            if (type.equals("idModelNo")) {
-                mPVData.vendorsuppliers.modelNo = txt_data.toString()
+            if (type.equals("idPhysicalObservation")) {
+                mPVData.pysicalObservation = txt_data.toString()
             }
 
         }
@@ -714,6 +651,27 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
         binding.rcyMaterialImage.adapter = CustomAdapter(mPVData.assetImages.assetImage, this)
     }
 
+    fun loadPhysicalImage() {
+        if (mPVData.assetImages.matImgs.isNotEmpty()){
+            binding.addPhysicalImage.visibility=View.GONE
+        }
+        val horizontalLayoutManagaer =
+            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        binding.rcyPhysicalImage.layoutManager = horizontalLayoutManagaer
+        binding.rcyPhysicalImage.adapter = CustomAdapter(mPVData.assetImages.matImgs, this)
+    }
+
+    fun loadBinImage() {
+        if (mPVData.assetImages.newTagImage.isNotEmpty()){
+            binding.addBinImage.visibility=View.GONE
+        }
+        val horizontalLayoutManagaer =
+            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        binding.rcyBinImage.layoutManager = horizontalLayoutManagaer
+        binding.rcyBinImage.adapter = CustomAdapter(mPVData.assetImages.newTagImage, this)
+    }
+
+
     fun loadNamePlateImage() {
         val horizontalLayoutManagaer =
             LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
@@ -724,13 +682,21 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
         )
     }
 
+    fun loadTagImage() {
+        val horizontalLayoutManagaer =
+            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        binding.rcyOldTag.layoutManager = horizontalLayoutManagaer
+        binding.rcyOldTag.adapter = CustomAdapter(
+            mPVData.assetImages.oldTagImage!!,
+            this
+        )
+    }
+
 
     override fun onBackPressed() {
-
-        if (isneedtoSave) {
-            iStockApplication.saveNonCompletedItem(mPVData)
-        }
-
+//        if (isneedtoSave) {
+//            iStockApplication.saveNonCompletedItem(mPVData)
+//        }
         super.onBackPressed()
     }
 
@@ -770,7 +736,6 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
     var capturedImage: File? = null
 
     private fun capturePhoto() {
-
         val tsLong = System.currentTimeMillis() / 1000
         val ts = tsLong.toString()
 
@@ -811,18 +776,29 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
         return null
     }
 
-    private fun saveBitmapIntoSDCardImage(context: Context?, finalBitmap: Bitmap): File? {
+    private fun saveBitmapIntoSDCardImage(context: Context?, finalBitmap: Bitmap): File {
 
-        val tsLong = System.currentTimeMillis() / 1000
-        val ts = tsLong.toString()
+//        val tsLong = System.currentTimeMillis() / 1000
+//        val ts = tsLong.toString()
+        val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
+        val currentTime = Date()
+        val ts = dateFormat.format(currentTime) // "yyyyMMdd_HHmmss" format
 
         val cw = ContextWrapper(iStockApplication.appController)
         val directory = cw.getDir("imageDir", Context.MODE_PRIVATE)
         val myDir = File(directory, "iStock_images")
 
         myDir.mkdirs()
-        val fname = mPVData.assetNo + "_$ts" + ".png"
-        val file = File(myDir, fname)
+        val file:File
+        if (lastSelectedItem.isEmpty()){
+            val fname = mPVData.sapcode + "_$ts" + ".png"
+            file = File(myDir, fname)
+        }else{
+            val sanitizedItem = lastSelectedItem.replace("[^a-zA-Z0-9]".toRegex(), "_")
+            val fname = mPVData.sapcode + "_$sanitizedItem" + "_$ts" + ".png"
+            file = File(myDir, fname)
+            lastSelectedItem=""
+        }
 
         try {
             val out = FileOutputStream(file)
@@ -835,6 +811,7 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
         return file
     }
 
+    @RequiresApi(Build.VERSION_CODES.N)
     private fun observeViewModel() {
         viewModel.showSuccess.observe(this, Observer { countries ->
             countries?.let {
@@ -866,6 +843,20 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
 //                            mPVData.assetImages.matImgs.add(it)
                             mPVData.assetImages.assetImage.add(it)
                             loadMaterialImage()
+                        }
+                        cameraIvVendor->{
+                            mPVData.assetImages.matImgs.add(it)
+                            loadPhysicalImage()
+                        }
+
+                        cameraIvBinLocation->{
+                            mPVData.assetImages.newTagImage.add(it)
+                            loadBinImage()
+                        }
+
+                        tagImage->{
+                            mPVData.assetImages.oldTagImage!!.add(it)
+                            loadTagImage()
                         }
 
                         idAddNamePlate -> {
@@ -907,8 +898,8 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
         getNounViewModel.showSuccessAttributes.observe(this, Observer { idModifier ->
             idModifier?.let {
                 if (it.isNotEmpty()) {
-                    mPVData.characteristics.clear()
-                    mPVData.characteristics.addAll(it)
+                        mPVData.characteristics!!.clear()
+                        mPVData.characteristics!!.addAll(it)
                     updateRecyclerView()
                     getNounViewModel.showSuccessAttributes.postValue(ArrayList())
                 }
@@ -933,25 +924,28 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
     }
 
     var mAdapter = GenericRecyclerAdapter<Observations>()
-    var mAdapterNew = GenericRecyclerAdapter<Observations>()
+    var mAdapterNew = GenericRecyclerAdapter<Vendorsuppliers>()
+    var mAdapterBin = GenericRecyclerAdapter<DataObservations>()
 
+    @RequiresApi(Build.VERSION_CODES.N)
     private fun updateRecyclerView() {
-
         mPVData.characteristics.let {
-            binding.idAttribute.layoutManager = LinearLayoutManager(this)
-            binding.idAttribute.adapter = AttributesAdapter(it, "")
-        }
+            if (it!=null){
+                binding.idAttribute.layoutManager = LinearLayoutManager(this)
+                binding.idAttribute.adapter = AttributesAdapter(it, "")
+            }
 
+        }
         updateObseData()
-        
+        updatevendorData()
+        updateDataObservation()
+
         binding.idCharctersticContainer.isVisible = mPVData.observations.isNotEmpty()
 
 
+        // -------------------------------vendor details flow code --------------------------------------
 
-
-
-
-        mAdapterNew.listOfItems = mPVData.observations
+        mAdapterNew.listOfItems = mPVData.vendorsuppliers
         mAdapterNew.expressionViewHolderBinding={eachItem, viewBinding ->
             val view = viewBinding as VendorLayoutBinding
             if (eachItem.isLast == true) {
@@ -961,6 +955,11 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
                 view.remove.setBackgroundResource(R.drawable.ic_baseline_remove_circle_24)
             }
 
+            view.idManufacturerName.text = eachItem.vendorType
+            view.idNameEditTxt.setText(eachItem.vendorName)
+            view.idRefFlag.text = eachItem.refFlag
+            view.idRefNo.setText(eachItem.referenceNo)
+
             view.idManufacturerName.setOnClickListener {
                 val conditions = arrayListOf(
                     "MANUFACTURER",
@@ -968,23 +967,24 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
 
                 var modalBottomSheet: ChooseSiteBottomSheetNew? = null
                 modalBottomSheet = ChooseSiteBottomSheetNew(conditions,"vendorType",object : ItemSelectedForNoune {
-                    override fun selectedItem(name: String) {
-                       if (name.isNotEmpty()){
-                           view.idManufacturerName.text=name
-                       }
+                    override fun selectedItem(type: String) {
+                        if (type.isNotEmpty()){
+                            view.idManufacturerName.text=type
+                            eachItem.vendorType = type
+                            mPVData.vendorsuppliers?.set(eachItem.id, eachItem)
+
+                        }
                         modalBottomSheet?.dismiss()
                     }
                 })
 
-                modalBottomSheet.show(
-                    supportFragmentManager,
-                    FunctionalLocationChooseBottomsheet.TAG)
-
-
+                modalBottomSheet.show(supportFragmentManager, FunctionalLocationChooseBottomsheet.TAG)
             }
 
+            view.idNameEditTxt.addTextChangedListener(VendorWatcher(eachItem, "vendorName"))
+            view.idRefNo.addTextChangedListener(VendorWatcher(eachItem, "referenceNo"))
 
-            view.idParthNo.setOnClickListener {
+            view.idRefFlag.setOnClickListener {
                 val conditions = arrayListOf(
                     "PART NUMBER",
                     "DRAWING NUMBER",
@@ -1001,7 +1001,10 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
                 modalBottomSheet = ChooseSiteBottomSheetNew(conditions,"vendorFlag",object : ItemSelectedForNoune {
                     override fun selectedItem(name: String) {
                         if (name.isNotEmpty()){
-                            view.idParthNo.text=name
+                            mPVData.vendorsuppliers
+                            view.idRefFlag.text=name
+                            eachItem.refFlag = name
+                            mPVData.vendorsuppliers?.set(eachItem.id, eachItem)
                         }
                         modalBottomSheet?.dismiss()
                     }
@@ -1014,22 +1017,18 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             }
 
 
-
             view.remove.setOnClickListener {
                 if (eachItem.isLast) {
-                    mPVData.observations.add(Observations())
+                    mPVData.vendorsuppliers!!.add(Vendorsuppliers())
                     view.horizontalView1.visibility=View.VISIBLE
                 } else {
-                    mPVData.observations.remove(eachItem)
+                    mPVData.vendorsuppliers!!.remove(eachItem)
                     view.horizontalView1.visibility=View.GONE
                 }
 
-                updateObseData()
-                mAdapterNew.listOfItems = mPVData.observations
+                updatevendorData()
+                mAdapterNew.listOfItems = mPVData.vendorsuppliers
             }
-
-
-
 
         }
 
@@ -1044,74 +1043,125 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
         }
 
 
+        // --------------------physical observation flow code--------------------------------------------
+
+        val selectedObservations = mutableListOf<String>()
         mAdapter.listOfItems = mPVData.observations
+
         mAdapter.expressionViewHolderBinding = { eachItem, viewBinding ->
             val view = viewBinding as ItemPhysicslObsBinding
-
-            if (eachItem.isLast == true) {
-                view.remove.setBackgroundResource(R.drawable.add_button_icon)
+            if (eachItem.id == 0) {
+                view.remove.setBackgroundResource(R.drawable.add_button_icon) // Add button for the first static position
             } else {
+                // Show remove button for all other items
                 view.remove.setBackgroundResource(R.drawable.ic_baseline_remove_circle_24)
+                view.remove.isEnabled = true
+                view.idPhysicalObservation.isEnabled = true
             }
 
             view.idNoOfItemExpired.setText(eachItem.qty)
-
-
             view.idPhysicalObservation.text = eachItem.observation
 
             view.idPhysicalObservation.setOnClickListener {
-                val conditions = arrayListOf(
-                    "DAMAGED",
-                    "CORRODED",
-                    "NAME PLATE CLARITY",
-                    "TECHNICALLY OBSOLETE",
-                    "ALREADY USED",
-                    "BROKEN",
-                    "PASS THEIR SHELF LIFE",
-                    "NOT AVAILABLE IN SAP BUT PHY AVAILABLE",
-                    "SURPLUS",
-                    "NOT PHYSICALLY AVAILABLE")
+                    val conditions = arrayListOf(
+                        "DAMAGED",
+                        "CORRODED",
+                        "NAME PLATE CLARITY",
+                        "TECHNICALLY OBSOLETE",
+                        "ALREADY USED",
+                        "BROKEN",
+                        "PASS THEIR SHELF LIFE",
+                        "NOT AVAILABLE IN SAP BUT PHY AVAILABLE",
+                        "SURPLUS",
+                        "NOT PHYSICALLY AVAILABLE")
 
-                var modalBottomSheet: ChooseSiteBottomSheetNew? = null
-                modalBottomSheet = ChooseSiteBottomSheetNew(conditions,"physical",object : ItemSelectedForNoune {
-                    override fun selectedItem(name: String) {
-                        if (name == lastSelectedItem) {
-                            Toast.makeText(this@VerificationDetailsNewActivity, "You already selected this item", Toast.LENGTH_SHORT).show()
-                        } else {
-                            // Update the UI if a different item is selected
-                            lastSelectedItem = name // Update the last selected item
-                            mPVData.pysicalObservation = name
-                            view.idPhysicalObservation.text = name
-                            eachItem.observation = name
-                            mPVData.observations[eachItem.id] = eachItem
-                            modalBottomSheet?.dismiss()
+                    var modalBottomSheet: ChooseSiteBottomSheetNew? = null
+                    modalBottomSheet = ChooseSiteBottomSheetNew(conditions,"physical",object : ItemSelectedForNoune {
+                        override fun selectedItem(name: String) {
+                            if (selectedObservations.contains(name)) {
+                                Toast.makeText(this@VerificationDetailsNewActivity, "You already selected this item", Toast.LENGTH_SHORT).show()
+                            } else {
+                                if (eachItem.observation.isNotEmpty()) {
+                                    selectedObservations.remove(eachItem.observation)
+                                }
+                                selectedObservations.add(name)
+//                                lastSelectedItem = name // Update the last selected item
+                                view.idPhysicalObservation.text = name
+                                eachItem.observation = name
+                                mPVData.observations[eachItem.id] = eachItem
+                                modalBottomSheet?.dismiss()
+                            }
                         }
-                    }
-                })
+                    })
 
-                modalBottomSheet!!.show(
-                    supportFragmentManager,
-                    FunctionalLocationChooseBottomsheet.TAG)
-
-            }
-
-            view.idNoOfItemExpired.addTextChangedListener(ItemTextWatcher(eachItem, "idNoOfItemExpired"))
-//            view.idPhysicalObservation.addTextChangedListener(ItemTextWatcher(
-//                eachItem,
-//                "idPhysicalObse
-//                rvation"
-//            ))
-
-            view.remove.setOnClickListener {
-                if (eachItem.isLast) {
-                    mPVData.observations.add(Observations())
-
-                } else {
-                    mPVData.observations.remove(eachItem)
+                    modalBottomSheet!!.show(
+                        supportFragmentManager,
+                        FunctionalLocationChooseBottomsheet.TAG)
                 }
 
-                updateObseData()
-                mAdapter.listOfItems = mPVData.observations
+
+
+            view.remove.setOnClickListener {
+                if (eachItem.id == 0) {
+                    // The first item is static, we can only add new items from this position
+                    val newObservation = Observations().apply {
+                        isLast = true
+                        id = mPVData.observations.size // Ensure unique ID
+                        qty = "" // Initialize quantity
+                        observation = ""
+                    }
+                    mPVData.observations.add(newObservation) // Add new observation
+                    Log.d("RecyclerView", "New observation added: ID=${newObservation.id}")
+                } else {
+                    // Handle removal for all other positions
+                    val indexToRemove = mPVData.observations.indexOf(eachItem)
+                    if (indexToRemove != -1) {
+                        // Make sure we're not dealing with the first static item
+                        if (eachItem.id != 0) {
+                            val removedObservation = mPVData.observations[indexToRemove]
+                            selectedObservations.remove(removedObservation.observation) // Remove from selected observations
+                            mPVData.observations.removeAt(indexToRemove) // Remove the item from the list
+                            Log.d("RecyclerView", "Item removed at position $indexToRemove")
+                            // Check if the list becomes empty except for the first static item
+                            if (mPVData.observations.size == 1) {
+                                Log.d("RecyclerView", "Only the first static item remains")
+                            }
+                        }
+                    }
+                }
+
+                updateObseData() // Update the dataset
+                logObservationsState() // Log the state for debugging
+                mAdapter.notifyDataSetChanged() // Refresh the view
+            }
+
+
+            view.idNoOfItemExpired.setOnFocusChangeListener { v, hasFocus ->
+                if (!hasFocus) {
+                    val index = mPVData.observations.indexOfFirst { it.id == eachItem.id }
+                    if (index != -1) {
+                        val newQty = (v as EditText).text.toString()
+                        if (newQty.isNotEmpty()) {
+                            mPVData.observations[index].qty = newQty
+                            Log.d("Update Quantity", "Updating quantity for ID: ${eachItem.id} to $newQty")
+                            if (!binding.recyclerViewPhyObs.isComputingLayout) {
+                                mAdapter.notifyItemChanged(index)
+                            }
+                        }
+                    }
+                }
+            }
+
+            view.cameraIv.setOnClickListener {
+                if (eachItem.observation==null || eachItem.observation.isEmpty()) {
+                    Toast.makeText(this, "Please Select physical Observation", Toast.LENGTH_SHORT).show()
+                } else {
+                    lastSelectedItem = eachItem.observation // Set the last selected item to the current observation
+                    val bottomSheetFilterDialogFragment = CustomBottomSheetDialogFragment(cameraIvVendor, this)
+                    bottomSheetFilterDialogFragment.show(supportFragmentManager, "bottomSheetFrag")
+//                    Toast.makeText(this, lastSelectedItem, Toast.LENGTH_SHORT).show()
+
+                }
             }
 
             view.root.setOnClickListener {
@@ -1130,26 +1180,222 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
             adapter = mAdapter
         }
 
+
+        //--------------------------- Bin Location----------------------------------
+        val selectedDataCollection = mutableListOf<String>()
+        mAdapterBin.listOfItems = mPVData.dataCollection
+
+        mAdapterBin.expressionViewHolderBinding = { eachItem, viewBinding ->
+            val view = viewBinding as BinLocationLayoutBinding
+            // Ensure the first position is static
+            if (eachItem.id == 0) {
+                view.remove.setBackgroundResource(R.drawable.add_button_icon) // Static add button
+//                view.idNoOfItemExpired.isEnabled = false
+//                view.idPhysicalObservation.isEnabled = false
+            } else {
+                // Show remove button and enable fields for all other items
+                view.remove.setBackgroundResource(R.drawable.ic_baseline_remove_circle_24)
+                view.remove.isEnabled = true
+                view.idNoOfItemExpired.isEnabled = true
+                view.idPhysicalObservation.isEnabled = true
+            }
+
+            // Bind data to the EditTexts
+            view.idNoOfItemExpired.setText(eachItem.qty)
+            view.idPhysicalObservation.setText(eachItem.observation)
+
+            // Handle idNoOfItemExpired input
+            view.idNoOfItemExpired.setOnFocusChangeListener { _, hasFocus ->
+                if (!hasFocus) {
+                    val newQty = view.idNoOfItemExpired.text.toString()
+                    if (newQty.isNotEmpty()) {
+                        eachItem.qty = newQty // Update the quantity in the model
+                        if (eachItem.id < mPVData.dataCollection!!.size) {
+                            mPVData.dataCollection!![eachItem.id] = eachItem
+                        }
+                        Log.d("Update Quantity", "Quantity updated for ID: ${eachItem.id} to $newQty")
+                    }
+                }
+            }
+
+            // Handle idPhysicalObservation input
+            view.idPhysicalObservation.setOnFocusChangeListener { _, hasFocus ->
+                if (!hasFocus) {
+                    val newObservation = view.idPhysicalObservation.text.toString()
+                    if (newObservation.isNotEmpty()) {
+                        if (selectedDataCollection.contains(newObservation)) {
+                            Toast.makeText(this@VerificationDetailsNewActivity, "You already selected this observation", Toast.LENGTH_SHORT).show()
+                        } else {
+                            // Update the observation in the model
+                            if (!eachItem.observation.isNullOrEmpty()) {
+                                selectedDataCollection.remove(eachItem.observation) // Remove the old observation
+                            }
+                            selectedDataCollection.add(newObservation) // Add the new observation
+                            eachItem.observation = newObservation
+                            if (eachItem.id < mPVData.dataCollection!!.size) {
+                                mPVData.dataCollection!![eachItem.id] = eachItem
+                            } // Update the data collection
+
+                            Log.d("Update Observation", "Observation updated for ID: ${eachItem.id} to $newObservation")
+                        }
+                    }
+                }
+            }
+
+            // TextWatcher for idNoOfItemExpired (optional)
+            view.idNoOfItemExpired.addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    // Optional: Handle logic during text changes if needed
+                }
+
+                override fun afterTextChanged(s: Editable?) {
+                    // Handle actions after the text is changed
+                }
+            })
+
+            // TextWatcher for idPhysicalObservation (optional)
+            view.idPhysicalObservation.addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    // Optional: Handle logic during text changes if needed
+                }
+
+                override fun afterTextChanged(s: Editable?) {
+                    // Handle actions after the text is changed
+                }
+            })
+
+            // Handle remove button click
+            view.remove.setOnClickListener {
+                if (eachItem.id == 0) {
+                    // Add new observation for static item
+                    val newObservation = DataObservations().apply {
+                        isLast = true
+                        id = mPVData.dataCollection!!.size // Ensure unique ID
+                        qty = "" // Initialize quantity
+                        observation = ""
+                    }
+                    mPVData.dataCollection!!.add(newObservation) // Add new observation
+                    Log.d("RecyclerView", "New observation added: ID=${newObservation.id}")
+                } else {
+                    // Handle removal for all other positions
+                    val indexToRemove = mPVData.dataCollection!!.indexOf(eachItem)
+                    if (indexToRemove != -1) {
+                        if (eachItem.id != 0) {
+                            val removedObservation = mPVData.dataCollection!![indexToRemove]
+                            selectedDataCollection.remove(removedObservation.observation) // Remove from selected observations
+                            mPVData.dataCollection!!.removeAt(indexToRemove) // Remove the item from the list
+                            Log.d("RecyclerView", "Item removed at position $indexToRemove")
+                            if (mPVData.dataCollection!!.size == 1) {
+                                Log.d("RecyclerView", "Only the first static item remains")
+                            }
+                        }
+                    }
+                }
+
+                updateDataObservation() // Update the dataset
+                logObservationsState() // Log the state for debugging
+                mAdapterBin.notifyDataSetChanged() // Refresh the view
+            }
+
+            // Other onClickListeners and functionalities...
+
+
+            view.cameraIv.setOnClickListener {
+                if (eachItem.observation==null || eachItem.observation!!.isEmpty()) {
+                    Toast.makeText(this, "Please Select Bin Location", Toast.LENGTH_SHORT).show()
+                } else {
+                    val bottomSheetFilterDialogFragment = CustomBottomSheetDialogFragment(cameraIvBinLocation, this)
+                    bottomSheetFilterDialogFragment.show(supportFragmentManager, "bottomSheetFrag")
+
+                }
+            }
+
+            view.root.setOnClickListener {
+                //Click item value is eachItem
+            }
+        }
+
+        mAdapterBin.expressionOnCreateViewHolder = { viewGroup ->
+            BinLocationLayoutBinding.inflate(LayoutInflater.from(viewGroup.context), viewGroup, false)
+        }
+
+        binding.recyclerViewBinLocation.apply {
+            layoutManager = LinearLayoutManager(context)
+            adapter = mAdapterBin
+        }
     }
 
 
+    private fun logObservationsState() {
+        Log.d("Observations State", mPVData.observations.joinToString { "${it.id}: ${it.observation} (Qty: ${it.qty})" })
+    }
+
     private fun updateObseData() {
+        Log.d("Before Remove/Add", mPVData.observations.joinToString { "${it.observation} (Qty: ${it.qty})" })
         if (mPVData.observations.isEmpty()) {
-            val attributesItem = Observations()
-            attributesItem.isLast = true
-            attributesItem.id = 0
+            val attributesItem = Observations().apply {
+                isLast = true
+                id = 0
+            }
             mPVData.observations.add(attributesItem)
         } else {
             val size = mPVData.observations.size
-
             for ((index, value) in mPVData.observations.withIndex()) {
                 value.id = index
                 value.isLast = index == (size - 1)
             }
         }
+        Log.d("After Remove/Add", mPVData.observations.joinToString { "${it.observation} (Qty: ${it.qty})" })
+    }
+
+
+
+    private fun updateDataObservation() {
+        Log.d("Before Remove/Add", mPVData.dataCollection!!.joinToString { "${it.observation} (Qty: ${it.qty})" })
+        if (mPVData.dataCollection!!.isEmpty()) {
+            val attributesItem = DataObservations().apply {
+                isLast = true
+                id = 0
+            }
+            mPVData.dataCollection!!.add(attributesItem)
+        } else {
+            val size = mPVData.dataCollection!!.size
+            for ((index, value) in mPVData.dataCollection!!.withIndex()) {
+                value.id = index
+                value.isLast = index == (size - 1)
+            }
+        }
+        Log.d("After Remove/Add", mPVData.dataCollection!!.joinToString { "${it.observation} (Qty: ${it.qty})" })
+    }
+
+
+    private fun updatevendorData() {
+        if (mPVData.vendorsuppliers!=null){
+            if (mPVData.vendorsuppliers!!.isEmpty()) {
+                val attributesItem = Vendorsuppliers()
+                attributesItem.isLast = true
+                attributesItem.id = 0
+                mPVData.vendorsuppliers!!.add(attributesItem)
+            } else {
+                val size = mPVData.vendorsuppliers!!.size
+                for ((index, value) in mPVData.vendorsuppliers!!.withIndex()) {
+                    value.id = index
+                    value.isLast = index == (size - 1)
+                }
+            }
+        }
     }
 
     private fun saveDataToLocal() {
+        if (mPVData.assetImages.assetImage.isNullOrEmpty()) {
+            CommonUtils.showAlert(this, "Please add at least one Material image")
+            return
+        }
+
         CommonUtils.showAlertWithCancel(
             this,
             "Item Saved successfully in local database",
@@ -1161,7 +1407,6 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
                     val userDetailsResponse = gson.fromJson<UserDetailsResponse>(
                         iStockApplication.appPreference.KEY_USER_DETAILS, myType)
 
-
                     val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZ")
                     val currentDate = sdf.format(Date())
                     System.out.println(" C DATE is  $currentDate")
@@ -1169,25 +1414,47 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
                     mPVData.isSaved = true
                     mPVData.mVerificateionDate = currentDate
                     mPVData.mVerifiedBy = userDetailsResponse.userid
+                    mPVData.pVuser = PVuser().apply {
+                        userId = userDetailsResponse.userid
+                        name = userDetailsResponse.userName
+                        updatedOn=currentDate
+                    }
 
                     var i = 0
                     var id = -1
-                    for (x in iStockApplication.pvDataModel.data) {
-                        if (x.assetNo.equals(mPVData.assetNo)) {
-                            id = i
-                            break
+
+                    if (mPVData.statusReAssign.equals("CLF",ignoreCase = true)){
+                        for (x in iStockApplication.bOMListModel.data) {
+                            if (x.sapcode.equals(mPVData.sapcode)) {
+                                id = i
+                                break
+                            }
+
+                            i += 1
                         }
 
-                        i += 1
-                    }
+                        if (id != -1) {
+                            iStockApplication.bOMListModel.data.removeAt(id)
+                        }
+                        iStockApplication.saveReAssign(iStockApplication.bOMListModel.data)
+                        Toast.makeText(this@VerificationDetailsNewActivity,mPVData.statusReAssign,Toast.LENGTH_SHORT).show()
 
-                    if (id != -1) {
-                        iStockApplication.pvDataModel.data.removeAt(id)
-                    }
+                    }else{
+                        for (x in iStockApplication.pvDataModel.data) {
+                            if (x.sapcode.equals(mPVData.sapcode)) {
+                                id = i
+                                break
+                            }
 
-                    iStockApplication.saveData(iStockApplication.pvDataModel.data)
+                            i += 1
+                        }
+
+                        if (id != -1) {
+                            iStockApplication.pvDataModel.data.removeAt(id)
+                        }
+                        iStockApplication.saveData(iStockApplication.pvDataModel.data)
+                    }
                     iStockApplication.saveCompletedItem(mPVData)
-                    createExcelSheet(mPVData)
                     isneedtoSave = false
                     dialog.dismiss()
                     finish()
@@ -1198,178 +1465,6 @@ class VerificationDetailsNewActivity : BaseActivity(), actionSelected {
                 }
             })
 
-    }
-
-
-
-    @RequiresApi(Build.VERSION_CODES.O)
-    private fun createExcelSheet(vararg mPVData: PVData) {
-        try {
-            val today = LocalDate.now()
-            val fileName = "material${today.format(DateTimeFormatter.ofPattern("yyyyMMdd"))}.xls"
-
-            val filePath = fileName
-            val file = File(this.getExternalFilesDir(null), filePath)
-
-            val workbook: WritableWorkbook
-            val sheet: WritableSheet
-
-            if (file.exists()) {
-                workbook = Workbook.createWorkbook(file, Workbook.getWorkbook(file))
-                sheet = workbook.getSheet(0)
-            } else {
-                // Create new workbook and sheet
-                workbook = Workbook.createWorkbook(file)
-                sheet = workbook.createSheet("Material Sheet", 0)
-
-                val headerFont = WritableFont(WritableFont.ARIAL, 10, WritableFont.BOLD)
-                val headerFormat = WritableCellFormat(headerFont)
-                headerFormat.setBackground(Colour.GRAY_25)
-
-                for ((index, header) in headers.withIndex()) {
-                    sheet.addCell(Label(index, 0, header, headerFormat))
-                }
-            }
-
-            val dataFont = WritableFont(WritableFont.ARIAL, 10)
-            val dataFormat = WritableCellFormat(dataFont)
-
-
-            for (data in mPVData) {
-                var row = -1
-
-                for (rowIndex in 1 until sheet.rows) {
-                    val cell: WritableCell = sheet.getWritableCell(0, rowIndex)
-                    if (cell.contents == data.itemcode) {
-                        row = rowIndex
-                        break
-                    }
-                }
-
-                // If no matching row is found, add a new row
-                if (row == -1) {
-                    row = sheet.rows
-                }
-
-                if (data.characteristics.isNotEmpty()) {
-                    for (data1 in data.characteristics) {
-                        sheet.addCell(Label(0, row, data.itemcode, dataFormat))
-                        sheet.addCell(Label(1, row, data.assetNo, dataFormat))
-                        sheet.addCell(Label(2, row, data.equipmentDesc, dataFormat))
-                        sheet.addCell(Label(3, row, data.noun, dataFormat))
-                        sheet.addCell(Label(4, row, data.modifier, dataFormat))
-                        sheet.addCell(Label(5, row, data1.characteristic, dataFormat))
-                        sheet.addCell(Label(6, row, data1.definition, dataFormat))
-                        sheet.addCell(Label(7, row, data.sapcode, dataFormat))
-                        sheet.addCell(Label(8, row, data.stroageLocation, dataFormat))
-                        sheet.addCell(Label(9, row, data.stroageBin, dataFormat))
-                        sheet.addCell(Label(10, row, data.sysbal, dataFormat))
-                        sheet.addCell(Label(11, row, data.uOM, dataFormat))
-                        sheet.addCell(Label(12, row, data.vendorsuppliers.manufacture, dataFormat))
-                        sheet.addCell(Label(13, row, data.vendorsuppliers.partNo, dataFormat))
-                        sheet.addCell(Label(14, row, data.vendorsuppliers.modelNo, dataFormat))
-                        sheet.addCell(Label(15, row, data.equipment.name, dataFormat))
-                        sheet.addCell(Label(16, row, data.equipment.modelno, dataFormat))
-                        sheet.addCell(Label(17, row, data.equipment.manufacturer, dataFormat))
-                        sheet.addCell(Label(18, row, data.equipment.tagno, dataFormat))
-                        sheet.addCell(Label(19, row, data.equipment.serialno, dataFormat))
-                        sheet.addCell(Label(20, row, data.equipment.additionalinfo, dataFormat))
-                        sheet.addCell(Label(21, row, data.pysbal, dataFormat))
-                        sheet.addCell(Label(22, row, data.binUpdation, dataFormat))
-                        sheet.addCell(Label(23, row, data.assetImages.assetImage.toString(), dataFormat))
-                        sheet.addCell(Label(24, row, data.assetImages.nameplateImgs.toString(), dataFormat))
-                        val step1 = data.assetImages.namePlateText.toString().replace("\n", " ")
-                        val normalText = step1.replace(Regex("\\(.*?\\)|F[0-9]+|Caps Lock|Shift|Ctrd|Fn|\\["), "")
-
-                        sheet.addCell(Label(25, row, normalText.trim(), dataFormat))
-                        sheet.addCell(Label(26, row, data.additioninfo, dataFormat))
-                        sheet.addCell(Label(27, row, data.cRemarks, dataFormat))
-
-                        for (data2 in data.observations) {
-                            sheet.addCell(Label(28, row, data2.observation, dataFormat))
-                            sheet.addCell(Label(29, row, data2.qty, dataFormat))
-                        }
-                        row++
-                    }
-                } else {
-                    sheet.addCell(Label(0, row, data.itemcode, dataFormat))
-                    sheet.addCell(Label(1, row, data.assetNo, dataFormat))
-                    sheet.addCell(Label(2, row, data.equipmentDesc, dataFormat))
-                    sheet.addCell(Label(3, row, data.noun, dataFormat))
-                    sheet.addCell(Label(4, row, data.modifier, dataFormat))
-                    sheet.addCell(Label(5, row, "", dataFormat))
-                    sheet.addCell(Label(6, row, "", dataFormat))
-                    sheet.addCell(Label(7, row, data.sapcode, dataFormat))
-                    sheet.addCell(Label(8, row, data.stroageLocation, dataFormat))
-                    sheet.addCell(Label(9, row, data.stroageBin, dataFormat))
-                    sheet.addCell(Label(10, row, data.sysbal, dataFormat))
-                    sheet.addCell(Label(11, row, data.uOM, dataFormat))
-                    sheet.addCell(Label(12, row, data.vendorsuppliers.manufacture, dataFormat))
-                    sheet.addCell(Label(13, row, data.vendorsuppliers.partNo, dataFormat))
-                    sheet.addCell(Label(14, row, data.vendorsuppliers.modelNo, dataFormat))
-                    sheet.addCell(Label(15, row, data.equipment.name, dataFormat))
-                    sheet.addCell(Label(16, row, data.equipment.modelno, dataFormat))
-                    sheet.addCell(Label(17, row, data.equipment.manufacturer, dataFormat))
-                    sheet.addCell(Label(18, row, data.equipment.tagno, dataFormat))
-                    sheet.addCell(Label(19, row, data.equipment.serialno, dataFormat))
-                    sheet.addCell(Label(20, row, data.equipment.additionalinfo, dataFormat))
-                    sheet.addCell(Label(21, row, data.pysbal, dataFormat))
-                    sheet.addCell(Label(22, row, data.binUpdation, dataFormat))
-                    sheet.addCell(Label(23, row, data.assetImages.assetImage.toString(), dataFormat))
-                    sheet.addCell(Label(24, row, data.assetImages.nameplateImgs.toString(), dataFormat))
-                    val step1 = data.assetImages.namePlateText.toString().replace("\n", " ")
-                    val normalText = step1.replace(Regex("\\(.*?\\)|F[0-9]+|Caps Lock|Shift|Ctrd|Fn|\\["), "")
-
-                    sheet.addCell(Label(25, row, normalText.trim(), dataFormat))
-                    sheet.addCell(Label(26, row, data.additioninfo, dataFormat))
-                    sheet.addCell(Label(27, row, data.cRemarks, dataFormat))
-
-                    for (data2 in data.observations) {
-                        sheet.addCell(Label(28, row, data2.observation, dataFormat))
-                        sheet.addCell(Label(29, row, data2.qty, dataFormat))
-                    }
-                    row++
-                }
-            }
-
-            for (col in headers.indices) {
-                sheet.setColumnView(col, getPreferredColumnWidth(sheet, col))
-            }
-
-            val contentUri = FileProvider.getUriForFile(this, "${this.packageName}.provider", file)
-            if (!uriArrayList.contains(contentUri)) {
-                uriArrayList.add(contentUri)
-            }
-
-            val date = LocalDate.now().format(DateTimeFormatter.ISO_DATE)
-            val uris = session.getUriArrayListNew("excel_material")
-
-            if (uris != null) {
-                if (uris.none { it.uri == contentUri.toString() }) {
-                    uris.add(UriWithDate(contentUri.toString(), date))
-                    session.setUriArrayListNew("excel_material", uris)
-                }
-            }else{
-                val newList = mutableListOf(UriWithDate(contentUri.toString(), date))
-                session.setUriArrayListNew("excel_material", newList)
-            }
-
-            workbook.write()
-            workbook.close()
-
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
-    private fun getPreferredColumnWidth(sheet: jxl.Sheet, col: Int): Int {
-        var maxWidth = 0
-        val numRows = sheet.rows
-        for (row in 0 until numRows) {
-            val cell = sheet.getCell(col, row)
-            val contentWidth = cell.contents.length * 256  // 1 character = 256 units
-            maxWidth = maxOf(maxWidth, contentWidth)
-        }
-        return (maxWidth / 256) + 1  // Convert back from units to characters and add a little extra padding
     }
 
 

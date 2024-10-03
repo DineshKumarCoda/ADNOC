@@ -5,6 +5,8 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.util.concurrent.TimeUnit
+
 class iStockService {
 
 //    private val BASE_URL = "https://mdm.prosolonline.com/"
@@ -13,23 +15,15 @@ class iStockService {
 //    private val BASE_URL = "https://qcm.prosolonline.com/"
 //    private val BASE_URL = "https://acb.prosolonline.com/"
 //    private val BASE_URL = "https://admin.prosolonline.com/"
-    private var BASE_URL =  "https://adportsgroup.prosolonline.com/"
-//    private var BASE_URL =  "https://jazan.prosolonline.com/istock"
-//    private var BASE_URL = base()
+//    private var BASE_URL =  "https://adportsgroup.prosolonline.com/"
+    private var BASE_URL =  "https://jazan.prosolonline.com/"
 
 //    private val BASE_URL_WCB = "https://wcb.prosolonline.com/"
     private val BASE_URL_WCB = "https://adportsgroup.prosolonline.com/"
 //    private val BASE_URL = "https://testing.prosolonline.com/"
 
 
-    fun base():String{
-        if (iStockApplication.appPreference.KEY_ACCESS_TOKEN_TYPE==""){
-             BASE_URL =  "https://adportsgroup.prosolonline.com/"
-        }else{
-            BASE_URL = iStockApplication.appPreference.KEY_ACCESS_TOKEN_TYPE
-        }
-        return BASE_URL
-    }
+
 
     fun getUsersService(): iStockApi{
 
@@ -37,6 +31,9 @@ class iStockService {
         interceptor.setLevel(HttpLoggingInterceptor.Level.BODY)
 
         val client = OkHttpClient.Builder()
+            .connectTimeout(10, TimeUnit.MINUTES)  // Connection timeout
+            .readTimeout(10, TimeUnit.MINUTES)     // Read timeout
+            .writeTimeout(10, TimeUnit.MINUTES)    // Write timeout
             .addInterceptor(interceptor)
             .addInterceptor(OAuthInterceptor("Bearer", iStockApplication.appPreference.KEY_ACCESS_TOKEN))
             .build()

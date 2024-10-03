@@ -13,7 +13,9 @@ import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.fertail.istock.*
 import com.fertail.istock.activity.DashboardActivity
 import com.fertail.istock.activity.ItemSelectedForNoune
@@ -21,65 +23,91 @@ import com.fertail.istock.activity.VerificationDetailsMobileActivity
 import com.fertail.istock.activity.VerificationDetailsNewActivity
 import com.fertail.istock.commonApplication.CommonInterface
 import com.fertail.istock.commonApplication.iStockApplication
+
 import com.fertail.istock.databinding.FragmentVerificationBinding
 import com.fertail.istock.model.*
+import com.fertail.istock.pagingPvData.VerificationReportAdapterNew
 import com.fertail.istock.ui.BaseFragment
 import com.fertail.istock.ui.ReportClickListener
 import com.fertail.istock.ui.bottomsheet.ChooseMassterBottomsheet
 import com.fertail.istock.ui.bottomsheet.FunctionalLocationChooseBottomsheet
+import com.fertail.istock.ui.verification.adapter.MainLoadStateAdapter
+import com.fertail.istock.ui.verification.adapter.PagingAdapter
 import com.fertail.istock.util.CommonUtils
+import com.fertail.istock.util.SessionManager
 import com.fertail.istock.view_model.GetAllMasterViewModel
+import com.fertail.istock.view_model.PVDataPagingViewModel
 import com.fertail.istock.view_model.PVDataViewModel
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.gun0912.tedpermission.PermissionListener
 import com.gun0912.tedpermission.normal.TedPermission
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
 import java.text.SimpleDateFormat
 import java.util.*
+import javax.inject.Inject
 import kotlin.collections.ArrayList
 
 
 @AndroidEntryPoint
-class VerificationFragment : BaseFragment(), ReportClickListener {
+class VerificationFragment  : BaseFragment(), ReportClickListener {
     private var _binding: FragmentVerificationBinding? = null
     private val binding get() = _binding!!
-    lateinit var  viewModel: PVDataViewModel
+    lateinit var viewModel: PVDataViewModel
+    lateinit var viewModelDb: PVDataPagingViewModel
     private val masterViewModel: GetAllMasterViewModel by viewModels()
     private val data = ArrayList<PVData>()
     lateinit var adapter: VerificationReportAdapter
     private var btnClicked = false
     var isMaterialSelected = true
+    lateinit var session: SessionManager
+    private val CHUNK_SIZE = 500
+    private var currentPageNew = 0
+    private var isLoadingNew = false
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?): View {
         _binding = FragmentVerificationBinding.inflate(inflater, container, false)
 
         viewModel = ViewModelProvider(this)[PVDataViewModel::class.java]
+        viewModelDb = ViewModelProvider(this)[PVDataPagingViewModel::class.java]
+        session = SessionManager(context!!)
+
         initToolbor()
         observeViewModel()
         initViewClick()
         btnAddNew(true)
-        initRecyclerView(data)
+//        initRecyclerView(data)
+        initRecyclerView()
         return binding.root
     }
 
+
     override fun onResume() {
         super.onResume()
-        if(CommonUtils.isConnectedToInternet(requireContext())){
+        if (CommonUtils.isConnectedToInternet(requireContext())) {
             binding.toolbarVerification.selectIv!!.setImageResource(R.drawable.select_icon)
-        }else{
+        } else {
             binding.toolbarVerification.selectIv!!.setImageResource(R.drawable.non_select_icon)
         }
-        viewModel.getPVData()
     }
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         EventBus.getDefault().register(this)
+        initRecyclerView()
+
     }
 
     override fun onDestroyView() {
@@ -91,12 +119,12 @@ class VerificationFragment : BaseFragment(), ReportClickListener {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun onNetworkChangeEvent(event: String) {
-        if (event=="true") {
+        if (event == "true") {
             binding.toolbarVerification.selectIv!!.setImageResource(R.drawable.select_icon)
-            Toast.makeText(requireContext(),"You are online!",Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "You are online!", Toast.LENGTH_SHORT).show()
         } else {
             binding.toolbarVerification.selectIv!!.setImageResource(R.drawable.non_select_icon)
-            Toast.makeText(requireContext(),"You are offline!",Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "You are offline!", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -105,11 +133,9 @@ class VerificationFragment : BaseFragment(), ReportClickListener {
             if (iStockApplication.appPreference.KEY_All_Master.equals("")) {
                 masterViewModel.getAllMaster()
             } else {
-                var modalBottomSheet : ChooseMassterBottomsheet? = null
-
+                var modalBottomSheet: ChooseMassterBottomsheet? = null
                 modalBottomSheet = ChooseMassterBottomsheet(object : ItemSelectedForNoune {
                     override fun selectedItem(noun: String) {
-
                         val splittedArray = noun.split("##")
                         binding.idFarID.text = splittedArray[0]
                         binding.idRegion.text = splittedArray[1]
@@ -118,13 +144,15 @@ class VerificationFragment : BaseFragment(), ReportClickListener {
                             (s.fixedAssetNo?.contains(splittedArray[0], true) == true)
                         }
                         newItem.addAll(newItem1)
-                        initRecyclerView(newItem)
-
+//                        initRecyclerView(newItem)
                         modalBottomSheet?.dismiss()
                     }
                 })
 
-                modalBottomSheet?.show(childFragmentManager, FunctionalLocationChooseBottomsheet.TAG)
+                modalBottomSheet.show(
+                    childFragmentManager,
+                    FunctionalLocationChooseBottomsheet.TAG
+                )
             }
         }
 
@@ -139,7 +167,7 @@ class VerificationFragment : BaseFragment(), ReportClickListener {
             binding.idEqupmentListImage.setBackgroundResource(R.drawable.ic_selected_circle)
             isMaterialSelected = false
             btnAddNew(false)
-            initRecyclerView(data)
+//            initRecyclerView(data)
         }
 
         binding.idEqupmentListImage.setOnClickListener {
@@ -153,16 +181,22 @@ class VerificationFragment : BaseFragment(), ReportClickListener {
             binding.idEqupmentListImage.setBackgroundResource(R.drawable.ic_unselected_circle)
             isMaterialSelected = true
             btnAddNew(true)
-            initRecyclerView(data)
+//            initRecyclerView(data)
         }
 
         binding.idClear.setOnClickListener {
             binding.idSearch.setText("")
             binding.idSearch.clearFocus()
-            initRecyclerView(data)
+//            initRecyclerView(data)
         }
+    }
 
-        binding.idSearch.addTextChangedListener(object : TextWatcher {
+    private fun initRecyclerView() {
+        binding.helpRecyclerView.layoutManager = LinearLayoutManager(requireContext())
+        val adapter = VerificationReportAdapterNew(this)
+        binding.helpRecyclerView.adapter = adapter.withLoadStateFooter(MainLoadStateAdapter())
+
+        binding.idSearch.addTextChangedListener(object :TextWatcher {
             override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
 
             }
@@ -172,113 +206,38 @@ class VerificationFragment : BaseFragment(), ReportClickListener {
             }
 
             override fun afterTextChanged(p0: Editable?) {
-                if (p0 != null) {
-                    if (p0.length == 0){
-                        initRecyclerView(data)
-                    }else{
-                        val newItem: ArrayList<PVData> = ArrayList()
-                        val newItem1 = data.filter { s ->
-                            (s.assetNo?.contains(p0, true) == true
-                                    || s.sapcode?.contains(p0, true) == true
-                                    || s.fixedAssetNo?.contains(p0, true) == true
-                                    || s.oldTagNo?.contains(p0, true) == true
-                                    || s.equipmentDesc?.contains(p0,true)==true
-                                    || s.stroageBin?.contains(p0,true)==true
-                                    || s.stroageLocation?.contains(p0,true)==true
-                                    || s.serialNo?.contains(p0,true)==true
-                                    || s.legacyItemCode?.contains(p0,true)==true)
-                        }
-                        newItem.addAll(newItem1)
-                        initRecyclerView(newItem)
-                    }
-
-                }
-
+                viewModelDb.setQueryText(p0.toString())
+                adapter.refresh()
             }
 
         })
+
+
+        lifecycleScope.launch {
+            viewModelDb.data.collectLatest {
+                adapter.submitData(it)
+            }
+        }
     }
 
 
-    private fun btnAddNew(update:Boolean){
-        if (update){
-            binding.addnew.visibility=View.GONE
-        }else{
-            binding.addnew.visibility=View.VISIBLE
-        }
-
+    private fun btnAddNew(update: Boolean) {
         binding.addnew.setOnClickListener {
             btnClicked = true
-            viewModel.getCurrentLoc()
+//            viewModel.getCurrentLoc()
 
         }
 
     }
 
-    private fun initRecyclerView(data: ArrayList<PVData>) {
-        val newItem1 : ArrayList<PVData> = ArrayList()
-
-        newItem1.addAll(
-            if (!isMaterialSelected){
-                data.filter { s ->
-                    s.category.equals("Equipment")
-                }
-            }else{
-                data.filter { s ->
-                    !s.category.equals("Equipment")
-                }
-            })
-
-        val equipment : ArrayList<PVData> = ArrayList()
-        val material : ArrayList<PVData> = ArrayList()
-
-        equipment.addAll(data.filter { s ->
-            s.category.equals("Equipment")
-        })
-
-        material.addAll(data.filter { s ->
-            !s.category.equals("Equipment")
-        })
-
-        Log.e("TAG","data1    ${equipment.size}")
-        Log.e("TAG","data2    ${material.size}")
-
-        binding.idMaterialList.text = getString(R.string.material_list) + " ( "+material.size+" )"
-        binding.idEquipmentList.text = getString(R.string.equipment_list) + " ( "+equipment.size+" )"
-
-
-        binding.itemCount.text = "Count: " + newItem1.size + ""
-
-        binding.helpRecyclerView.layoutManager = LinearLayoutManager(requireContext())
-        binding.norecordFound.visibility = if (newItem1.isEmpty()) {
-            View.VISIBLE
-        } else {
-            View.GONE
-        }
-
-        val hasNonNullCategory=data.any {
-            it.category!=null
-        }
-
-
-        val adapter=if(!isMaterialSelected && hasNonNullCategory){
-            VerificationReportLatestAdapter(newItem1,this)
-
-        }else{
-            val sortedList = newItem1.sortedBy { it.stroageBin }
-            print("data1>>>>>>>>>>>>>>>>>>>>$sortedList")
-            VerificationReportAdapter(sortedList,this)
-        }
-        binding.helpRecyclerView.adapter=adapter
-
-    }
 
     private fun initToolbor() {
-        binding.toolbarVerification.toolbarTitle.text = resources.getText(R.string.menu_physical_verification)
+        binding.toolbarVerification.toolbarTitle.text =
+            resources.getText(R.string.menu_physical_verification)
         binding.toolbarVerification.btnMenu.visibility = View.GONE
         binding.toolbarVerification.btnBack.visibility = View.VISIBLE
         binding.toolbarVerification.btnLogout.visibility = View.GONE
-        binding.toolbarVerification.btnRefresh.visibility = View.VISIBLE
+        binding.toolbarVerification.btnRefresh.visibility = View.GONE
         binding.toolbarVerification.btnSearch.visibility = View.GONE
 
         binding.toolbarVerification.btnBack.setOnClickListener {
@@ -291,38 +250,41 @@ class VerificationFragment : BaseFragment(), ReportClickListener {
         }
 
         binding.toolbarVerification.btnRefresh.setOnClickListener {
-            viewModel.getPVDataFromServer()
+//            viewModel.getPVDataFromServer()
         }
 
     }
 
     override fun itemClicked(data: PVData) {
-        if (data.action.isNullOrEmpty()){
+        if (data.action.isNullOrEmpty()) {
             TedPermission.create()
                 .setPermissionListener(object : PermissionListener {
                     override fun onPermissionGranted() {
-                        if (!isMaterialSelected){
+                        if (!isMaterialSelected) {
                             VerificationDetailsMobileActivity.start(requireContext(), data)
-                        }else{
+                        } else {
                             VerificationDetailsNewActivity.start(requireContext(), data)
                         }
                     }
+
                     override fun onPermissionDenied(deniedPermissions: List<String>) {}
                 })
                 .setDeniedMessage("If you reject permission,you can not use this service\n\nPlease turn on permissions at [Setting] > [Permission]")
                 .setPermissions(
                     Manifest.permission.ACCESS_COARSE_LOCATION,
-                    Manifest.permission.ACCESS_FINE_LOCATION)
+                    Manifest.permission.ACCESS_FINE_LOCATION
+                )
                 .check()
 
-        }else{
+        } else {
             CommonUtils.showAlertWithCancel(requireContext(), "Item marked as completed",
                 object : CommonInterface {
                     override fun btnPositiveSelected(dialog: DialogInterface) {
                         val gson = Gson()
                         val myType = object : TypeToken<UserDetailsResponse>() {}.type
                         val userDetailsResponse = gson.fromJson<UserDetailsResponse>(
-                            iStockApplication.appPreference.KEY_USER_DETAILS, myType)
+                            iStockApplication.appPreference.KEY_USER_DETAILS, myType
+                        )
 
 
                         val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZ")
@@ -350,9 +312,9 @@ class VerificationFragment : BaseFragment(), ReportClickListener {
 
                         iStockApplication.saveData(iStockApplication.pvDataModel.data)
                         iStockApplication.saveCompletedItem(data)
-
                         dialog.dismiss()
-                        viewModel.getPVData()
+//                        viewModel.getPVData()
+
                     }
 
                     override fun btnNegativeSelected(dialog: DialogInterface) {
@@ -364,65 +326,50 @@ class VerificationFragment : BaseFragment(), ReportClickListener {
 
     }
 
+
     private fun observeViewModel() {
+
+
         viewModel.showSuccess.observe(viewLifecycleOwner, Observer { countries ->
-            countries?.let {
-                data.clear()
-                data.addAll(it)
-                initRecyclerView(data)
-                print("data>>>>>>>>>>>>>>$data")
-            }
-        })
+                countries?.let {
+                    // Check if already loading
+                    if (!isLoadingNew) {
+                        isLoadingNew = true // Prevent duplicate loads
+                        // Fetch the next chunk
+                        val nextChunk = it.drop(currentPageNew * CHUNK_SIZE).take(CHUNK_SIZE)
+                        // Update the data list
+                        if (nextChunk.isNotEmpty()) {
+                            data.addAll(nextChunk)
+//                            initRecyclerView(data) // Notify the adapter with new data
+                            print("data>>>>>>>>>>>>>>$data")
+                            // Update the current page
+                            currentPageNew++
+                        }
+                        isLoadingNew = false // Allow further loads
 
-        viewModel.getCurrentLocSuccess.observe(viewLifecycleOwner, Observer { countries ->
-            countries?.let {
-                if (btnClicked) {
-                    val gson = Gson()
-                    val myType = object : TypeToken<UserDetailsResponse>() {}.type
-                    val userDetailsResponse = gson.fromJson<UserDetailsResponse>(
-                        iStockApplication.appPreference.KEY_USER_DETAILS,
-                        myType)
-
-
-                    val tempData = ArrayList<PVData>()
-                    it.assetNo = System.currentTimeMillis().toString()
-                    it.isNewOne = true
-                    it.itemType = "New"
-                    it.pVuser = PVuser()
-                    it.pVuser!!.userId = userDetailsResponse.userid
-                    it.pVuser!!.name = userDetailsResponse.userName
-                    it.assetImages = AssetImages()
-                    it.assetCondition = AssetCondition()
-                    it.gIS = GIS()
-                    it.assetBuilding = AssetBuilding()
-
-                    tempData.add(it)
-
-                    iStockApplication.updatePVData(tempData).let {
-                        data.clear()
-                        data.addAll(it)
-                        initRecyclerView(data)
                     }
-
-                    btnClicked = false
                 }
+            })
 
-            }
-        })
-
-        viewModel.showError.observe(viewLifecycleOwner, Observer { isError ->
-            Toast.makeText(requireContext(), isError, Toast.LENGTH_SHORT).show()
-        })
-
-        viewModel.showLoading.observe(viewLifecycleOwner, Observer { isLoading ->
-            isLoading?.let {
-                binding.progressbar.visibility = if (it) {
-                    View.VISIBLE
-                } else {
-                    View.GONE
+            lifecycleScope.launch {
+                viewModelDb.getAllPvData().collectLatest {
+                    initRecyclerView()
                 }
             }
-        })
+
+            viewModel.showError.observe(viewLifecycleOwner, Observer { isError ->
+                Toast.makeText(requireContext(), isError, Toast.LENGTH_SHORT).show()
+            })
+
+            viewModel.showLoading.observe(viewLifecycleOwner, Observer { isLoading ->
+                isLoading?.let {
+                    binding.progressbar.visibility = if (it) {
+                        View.VISIBLE
+                    } else {
+                        View.GONE
+                    }
+                }
+            })
+        }
+
     }
-
-}

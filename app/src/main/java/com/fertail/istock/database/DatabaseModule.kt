@@ -19,6 +19,8 @@ class DatabaseModule {
         return appDatabase.getDictionary()
     }
 
+
+
     @Provides
     @Singleton
     fun provideAppDatabase(@ApplicationContext appContext: Context): AppDatabase {
@@ -26,6 +28,7 @@ class DatabaseModule {
             appContext,
             AppDatabase::class.java,
             "dictionary"
-        ).fallbackToDestructiveMigration().allowMainThreadQueries().build()
+        ).fallbackToDestructiveMigration()
+            .allowMainThreadQueries().build()
     }
 }

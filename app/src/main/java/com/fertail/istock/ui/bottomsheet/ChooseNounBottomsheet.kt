@@ -30,8 +30,6 @@ class ChooseNounBottomsheet(
     var param: ItemSelectedForNoune
 ) : BottomSheetDialogFragment(), Constant {
 
-    lateinit var buisnessAdapter: GetNouneAdapter
-
     private var _binding: BottomSheetFunctionalBinding? = null
     private val binding get() = _binding!!
 

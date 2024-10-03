@@ -47,7 +47,7 @@ class LoginActivity : BaseActivity() {
         if (iStockApplication.appPreference.KEY_IS_LOGGED_IN) {
             DashboardActivity.start(this)
         } else {
-            iStockApplication.appPreference.clearAppPreference()
+//            iStockApplication.appPreference.clearAppPreference()
         }
 
     }
@@ -68,6 +68,9 @@ class LoginActivity : BaseActivity() {
 
     private fun initViewClick() {
         binding.btnLogin.setOnClickListener {
+
+
+
 
             val username = binding.idUserName.text.toString().trim()
             val password = binding.idPassword.text.toString().trim()
@@ -94,35 +97,28 @@ class LoginActivity : BaseActivity() {
     private fun observeViewModel() {
         viewModel.loginResponse.observe(this, Observer { countries ->
             countries?.let {
-
                 if (it.accessToken == null) {
                     it.error?.let { it1 -> CommonUtils.showAlert(this, it1) }
                 } else {
-
                     val username = binding.idUserName.text.toString().trim()
                     val password = binding.idPassword.text.toString().trim()
                     iStockApplication.appPreference.KEY_USER_NAME = username
                     iStockApplication.appPreference.KEY_USER_PASSWORD = password
                     iStockApplication.appPreference.KEY_IS_LOGGED_IN = true
                     iStockApplication.appPreference.KEY_ACCESS_TOKEN = it.accessToken
-
                     viewModel.getUserInfo(username)
-//                DashboardActivity.start(this)
 
                 }
             }
         })
 
         viewModel.userDetailsResponse.observe(this) {
-
             it.let {
 
                 val gson = Gson()
                 val json = gson.toJson(it)
-
                 iStockApplication.appPreference.KEY_USER_DETAILS = json
                 iStockApplication.appPreference.KEY_USER_ID = it.userid!!
-
                 DashboardActivity.start(this)
             }
 
@@ -131,6 +127,8 @@ class LoginActivity : BaseActivity() {
         viewModel.loginError.observe(this, Observer { isError ->
             Toast.makeText(this, isError, Toast.LENGTH_SHORT).show()
         })
+
+
         viewModel.loading.observe(this, Observer { isLoading ->
             isLoading?.let {
                 binding.progressbar.visibility = if (it) {

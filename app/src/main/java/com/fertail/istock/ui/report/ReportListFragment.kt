@@ -238,20 +238,23 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
                 if (newItem.isNotEmpty()) {
                     increase += 1
                     progressDialog!!.progress = increase
-
                     for (i in 0 until newItem.size) {
                         iStockApplication.removeCompletedItem(newItem[i])
                     }
-
                     progressDialog!!.progress = 100
                     progressDialog!!.dismiss()
                     CommonUtils.showAlert(requireContext(), "Uploaded successfully!!")
                     newItem.clear()
+                    data = iStockApplication.pvDataCompletedModel.data
                     initRecyclerView(data)
+                    adapter.notifyDataSetChanged()
                 }
-
             }
         })
+
+
+
+
         viewModel.showError.observe(viewLifecycleOwner, Observer { isError ->
             Toast.makeText(requireContext(), isError, Toast.LENGTH_SHORT).show()
             progressDialog!!.dismiss()
@@ -268,8 +271,7 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
         })
 
 
-        fileUploadViewModel.showSuccessImageClass.observe(viewLifecycleOwner,
-            Observer { countries ->
+        fileUploadViewModel.showSuccessImageClass.observe(viewLifecycleOwner, Observer { countries ->
                 countries?.let {
                     increase += 1
 
@@ -316,25 +318,25 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
                         }
 
                         if (it.text.equals("corrosionImage")) {
-                            projectData.assetCondition.corrosionImage[it.index!!] = it.url!!
+                            projectData.assetCondition!!.corrosionImage[it.index!!] = it.url!!
                         }
                         if (it.text.equals("damageImage")) {
-                            projectData.assetCondition.damageImage[it.index!!] = it.url!!
+                            projectData.assetCondition!!.damageImage[it.index!!] = it.url!!
                         }
 
                         if (it.text.equals("leakageImage")) {
 
-                            projectData.assetCondition.leakageImage[it.index!!] = it.url!!
+                            projectData.assetCondition!!.leakageImage[it.index!!] = it.url!!
                         }
 
                         if (it.text.equals("temparatureImage")) {
-                            projectData.assetCondition.temparatureImage[it.index!!] = it.url!!
+                            projectData.assetCondition!!.temparatureImage[it.index!!] = it.url!!
                         }
 
 
                         if (it.text.equals("bom_oldTagImg")) {
 
-                            val bomData = projectData.bomModel[it.bomIndex!!]
+                            val bomData = projectData.bomModel!![it.bomIndex!!]
                             bomData.oldTagImg = it.url!!
 
                             projectData.bomModel[it.bomIndex!!] = bomData
@@ -342,7 +344,7 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
 
                         if (it.text.equals("bom_namePlateImg")) {
 
-                            val bomData = projectData.bomModel[it.bomIndex!!]
+                            val bomData = projectData.bomModel!![it.bomIndex!!]
                             bomData.namePlateImg = it.url!!
 
                             projectData.bomModel[it.bomIndex!!] = bomData
@@ -351,14 +353,14 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
 
                         if (it.text.equals("bom_barCodeImg")) {
 
-                            val bomData = projectData.bomModel[it.bomIndex!!]
+                            val bomData = projectData.bomModel!![it.bomIndex!!]
                             bomData.barCodeImg = it.url!!
 
                             projectData.bomModel[it.bomIndex!!] = bomData
                         }
                         if (it.text.equals("bom_bOMImg")) {
 
-                            val bomData = projectData.bomModel[it.bomIndex!!]
+                            val bomData = projectData.bomModel!![it.bomIndex!!]
                             bomData.bOMImg = it.url!!
 
                             projectData.bomModel[it.bomIndex!!] = bomData
@@ -385,16 +387,17 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
                         }
                     }
 
-//                    val imagedata = ImageClass()
-//                    imagedata.isNeedUpload = "No"
-//                    fileUploadViewModel.showSuccessImageClass.value = imagedata
-
                 }
             })
+
+
+
         fileUploadViewModel.showError.observe(viewLifecycleOwner, Observer { isError ->
             Toast.makeText(requireContext(), isError, Toast.LENGTH_SHORT).show()
             progressDialog!!.dismiss()
         })
+
+
         fileUploadViewModel.showLoading.observe(viewLifecycleOwner, Observer { isLoading ->
             isLoading?.let {
 
@@ -414,7 +417,6 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
 
 
     private fun initToolbor() {
-
         binding.toolbarReportList.toolbarTitle.text = resources.getText(R.string.menu_stock_report)
         binding.toolbarReportList.btnMenu.visibility = View.GONE
         binding.toolbarReportList.btnBack.visibility = View.VISIBLE
@@ -559,10 +561,10 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
                 }
             }
 
-            for (i in 0 until newItem[j].assetCondition.corrosionImage.size) {
-                if (!newItem[j].assetCondition.corrosionImage[i].contains("http")) {
+            for (i in 0 until newItem[j].assetCondition!!.corrosionImage.size) {
+                if (!newItem[j].assetCondition!!.corrosionImage[i].contains("http")) {
                     val imageData = ImageClass()
-                    imageData.url = newItem[j].assetCondition.corrosionImage[i]
+                    imageData.url = newItem[j].assetCondition!!.corrosionImage[i]
                     imageData.index = i
                     imageData.projectIndex = j
                     imageData.text = "corrosionImage"
@@ -570,10 +572,10 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
                 }
             }
 
-            for (i in 0 until newItem[j].assetCondition.damageImage.size) {
-                if (!newItem[j].assetCondition.damageImage[i].contains("http")) {
+            for (i in 0 until newItem[j].assetCondition!!.damageImage.size) {
+                if (!newItem[j].assetCondition!!.damageImage[i].contains("http")) {
                     val imageData = ImageClass()
-                    imageData.url = newItem[j].assetCondition.damageImage[i]
+                    imageData.url = newItem[j].assetCondition!!.damageImage[i]
                     imageData.index = i
                     imageData.projectIndex = j
                     imageData.text = "damageImage"
@@ -582,10 +584,10 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
             }
 
 
-            for (i in 0 until newItem[j].assetCondition.leakageImage.size) {
-                if (!newItem[j].assetCondition.leakageImage[i].contains("http")) {
+            for (i in 0 until newItem[j].assetCondition!!.leakageImage.size) {
+                if (!newItem[j].assetCondition!!.leakageImage[i].contains("http")) {
                     val imageData = ImageClass()
-                    imageData.url = newItem[j].assetCondition.leakageImage[i]
+                    imageData.url = newItem[j].assetCondition!!.leakageImage[i]
                     imageData.index = i
                     imageData.projectIndex = j
                     imageData.text = "leakageImage"
@@ -593,11 +595,11 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
                 }
             }
 
-            for (i in 0 until newItem[j].assetCondition.temparatureImage.size) {
-                if (!newItem[j].assetCondition.temparatureImage[i].contains("http")) {
+            for (i in 0 until newItem[j].assetCondition!!.temparatureImage.size) {
+                if (!newItem[j].assetCondition!!.temparatureImage[i].contains("http")) {
                     val imageData = ImageClass()
                     imageData.url =
-                        newItem[j].assetCondition.temparatureImage[i]
+                        newItem[j].assetCondition!!.temparatureImage[i]
                     imageData.index = i
                     imageData.projectIndex = j
                     imageData.text = "temparatureImage"
@@ -605,10 +607,10 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
                 }
             }
 
-            for (bm in 0 until newItem[j].bomModel.size) {
-                if (newItem[j].bomModel[bm].bOMImg?.contains("http") == false) {
+            for (bm in 0 until newItem[j].bomModel!!.size) {
+                if (newItem[j].bomModel!![bm].bOMImg?.contains("http") == false) {
                     val imageData = ImageClass()
-                    imageData.url = newItem[j].bomModel[bm].bOMImg
+                    imageData.url = newItem[j].bomModel!![bm].bOMImg
                     imageData.index = bm
                     imageData.bomIndex = bm
                     imageData.projectIndex = j
@@ -617,9 +619,9 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
                     uploadImage.add(imageData)
                 }
 
-                if (newItem[j].bomModel[bm].barCodeImg?.contains("http") == false) {
+                if (newItem[j].bomModel!![bm].barCodeImg?.contains("http") == false) {
                     val imageData = ImageClass()
-                    imageData.url = newItem[j].bomModel[bm].barCodeImg
+                    imageData.url = newItem[j].bomModel!![bm].barCodeImg
                     imageData.index = bm
                     imageData.bomIndex = bm
                     imageData.projectIndex = j
@@ -628,9 +630,9 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
                     uploadImage.add(imageData)
                 }
 
-                if (newItem[j].bomModel[bm].namePlateImg?.contains("http") == false) {
+                if (newItem[j].bomModel!![bm].namePlateImg?.contains("http") == false) {
                     val imageData = ImageClass()
-                    imageData.url = newItem[j].bomModel[bm].namePlateImg
+                    imageData.url = newItem[j].bomModel!![bm].namePlateImg
                     imageData.index = bm
                     imageData.bomIndex = bm
                     imageData.projectIndex = j
@@ -639,9 +641,9 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
                     uploadImage.add(imageData)
                 }
 
-                if (newItem[j].bomModel[bm].oldTagImg?.contains("http") == false) {
+                if (newItem[j].bomModel!![bm].oldTagImg?.contains("http") == false) {
                     val imageData = ImageClass()
-                    imageData.url = newItem[j].bomModel[bm].oldTagImg
+                    imageData.url = newItem[j].bomModel!![bm].oldTagImg
                     imageData.index = bm
                     imageData.bomIndex = bm
                     imageData.projectIndex = j

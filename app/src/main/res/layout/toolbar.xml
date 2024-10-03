@@ -111,6 +111,25 @@
                 app:layout_constraintTop_toTopOf="parent"
                 android:text="@string/select" />
 
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/idDownLoad"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins"
+                android:textColor="@color/text_red"
+                android:textSize="14sp"
+                android:visibility="gone"
+                android:textStyle="bold"
+                android:padding="@dimen/_8sdp"
+                android:layout_marginEnd="10dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/select_iv"
+                app:layout_constraintTop_toTopOf="parent"
+                android:text="Download Data" />
+
+
+
             <ImageView
                 android:id="@+id/select_iv"
                 android:layout_width="@dimen/_30sdp"

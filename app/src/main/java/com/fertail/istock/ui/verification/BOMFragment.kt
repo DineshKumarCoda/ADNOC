@@ -54,15 +54,15 @@ class BOMFragment : BaseFragment(), itemClicked {
 
             if (resources.getBoolean(R.bool.isTablet)){
                 bomModel.equipmentId = VerificationDetailsActivity.mPVData.uniqueId
-                VerificationDetailsActivity.mPVData.bomModel.add(bomModel)
+                VerificationDetailsActivity.mPVData.bomModel!!.add(bomModel)
             }else{
                 bomModel.equipmentId = VerificationDetailsMobileActivity.mPVData.uniqueId
-                VerificationDetailsMobileActivity.mPVData.bomModel.add(bomModel)
+                VerificationDetailsMobileActivity.mPVData.bomModel!!.add(bomModel)
             }
 
             initRecyclerView()
-            bomPageAdapter.updateAdapter(VerificationDetailsActivity.mPVData.bomModel.size)
-            binding.viewPager.currentItem = VerificationDetailsActivity.mPVData.bomModel.size - 1
+            bomPageAdapter.updateAdapter(VerificationDetailsActivity.mPVData.bomModel!!.size)
+            binding.viewPager.currentItem = VerificationDetailsActivity.mPVData.bomModel!!.size - 1
         }
 
         binding.oldTagText.text = VerificationDetailsActivity.mPVData.uniqueId
@@ -77,9 +77,9 @@ class BOMFragment : BaseFragment(), itemClicked {
     private fun initRecyclerView() {
         numberArray.clear()
 
-        val lastPos = VerificationDetailsActivity.mPVData.bomModel.size - 1
+        val lastPos = VerificationDetailsActivity.mPVData.bomModel!!.size - 1
         var itrater: Int = 0
-        VerificationDetailsActivity.mPVData.bomModel.forEach {
+        VerificationDetailsActivity.mPVData.bomModel!!.forEach {
             var data = NumberData()
             data.number = (itrater + 1).toString()
             data.isSelected = itrater == lastPos
@@ -106,17 +106,17 @@ class BOMFragment : BaseFragment(), itemClicked {
 
     private fun initViewPager() {
 
-        if (VerificationDetailsActivity.mPVData.bomModel.size == 0) {
+        if (VerificationDetailsActivity.mPVData.bomModel!!.size == 0) {
 
             val bomModel = BOMModel()
             bomModel.uniqueId = System.currentTimeMillis().toString()
 
             if (resources.getBoolean(R.bool.isTablet)){
                 bomModel.equipmentId = VerificationDetailsActivity.mPVData.uniqueId
-                VerificationDetailsActivity.mPVData.bomModel.add(bomModel)
+                VerificationDetailsActivity.mPVData.bomModel!!.add(bomModel)
             }else{
                 bomModel.equipmentId = VerificationDetailsMobileActivity.mPVData.uniqueId
-                VerificationDetailsMobileActivity.mPVData.bomModel.add(bomModel)
+                VerificationDetailsMobileActivity.mPVData.bomModel!!.add(bomModel)
             }
 
 
@@ -124,7 +124,7 @@ class BOMFragment : BaseFragment(), itemClicked {
 //            VerificationDetailsActivity.mPVData.bomModel.add(BOMModel())
         }
         bomPageAdapter =
-            BOMPageAdapter(childFragmentManager, VerificationDetailsActivity.mPVData.bomModel.size)
+            BOMPageAdapter(childFragmentManager, VerificationDetailsActivity.mPVData.bomModel!!.size)
 
         binding.viewPager.adapter = bomPageAdapter
     }

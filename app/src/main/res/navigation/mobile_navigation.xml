@@ -79,7 +79,28 @@
             app:popUpToInclusive="true"
             />
 
+        <action
+            android:id="@+id/action_nav_new"
+            app:destination="@+id/nav_new_latest"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            />
+
+
+        <action
+            android:id="@+id/action_nav_re_new"
+            app:destination="@+id/nav_renew_latest"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            />
+
     </fragment>
+
+
 
     <fragment
         android:id="@+id/nav_profile"
@@ -136,6 +157,9 @@
             app:popExitAnim="@anim/slide_out_right"
            />
 
+
+
+
         <action
             android:id="@+id/action_nav_download"
             app:destination="@+id/nav_download"
@@ -146,6 +170,22 @@
            />
 
     </fragment>
+
+
+
+    <fragment
+        android:id="@+id/nav_new_latest"
+        android:name="com.fertail.istock.ui.verification.NewCreationFragment"
+        android:label="nav_nwe"
+        tools:layout="@layout/fragment_newcreation" />
+
+
+    <fragment
+        android:id="@+id/nav_renew_latest"
+        android:name="com.fertail.istock.ui.verification.ReCreationFragment"
+        android:label="nav_reNew"
+        tools:layout="@layout/fragment_recreation" />
+
 
     <fragment
         android:id="@+id/nav_stock_help"
@@ -180,6 +220,7 @@
         android:name="com.fertail.istock.ui.verification.VerificationFragment"
         android:label="nav_lattest"
         tools:layout="@layout/fragment_verification" />
+
 
     <fragment
         android:id="@+id/nav_download"

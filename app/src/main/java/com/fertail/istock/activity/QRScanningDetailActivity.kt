@@ -135,12 +135,12 @@ class QRScanningDetailActivity : BaseActivity(){
         binding.maintainedTxt.text= mPVData.mMaintainer?: ""
         binding.idRemarkCondtion.text= mPVData.assetConditionRemarks?: ""
         binding.idRemark.text= mPVData.cRemarks?: ""
-        binding.longitudeValue.text= mPVData.gIS.lattitudeStart?: ""
-        binding.latitudeValue.text= mPVData.gIS.longitudeStart?: ""
+        binding.longitudeValue.text= mPVData.gIS!!.lattitudeStart?: ""
+        binding.latitudeValue.text= mPVData.gIS!!.longitudeStart?: ""
         binding.oldTagId.text= mPVData.oldTagNo?: ""
         binding.newTagId.text= mPVData.newTagNo?: ""
 
-        val rankData= mPVData.assetCondition.rank ?: ""
+        val rankData= mPVData.assetCondition!!.rank ?: ""
         binding.txtAssetCondiHeading.text= "ASSET CONDITION -> Ranking ( $rankData ) "
 
         if(mPVData.assetImages.namePlateText!=null){
@@ -171,8 +171,8 @@ class QRScanningDetailActivity : BaseActivity(){
         binding.locationIcon.setOnClickListener {
             val startLat = currentLatitude // San Francisco latitude
             val startLong = currentLongitude// San Francisco longitude
-            val destLat = mPVData.gIS.lattitudeStart?: ""// Los Angeles latitude
-            val destLong = mPVData.gIS.longitudeStart?: "" // Los Angeles longitude
+            val destLat = mPVData.gIS!!.lattitudeStart?: ""// Los Angeles latitude
+            val destLong = mPVData.gIS!!.longitudeStart?: "" // Los Angeles longitude
 
             val uri = Uri.parse("https://www.google.com/maps/dir/?api=1&origin=$startLat,$startLong&destination=$destLat,$destLong&travelmode=transit")
 
@@ -298,10 +298,10 @@ class QRScanningDetailActivity : BaseActivity(){
             }
 
             captureCorrosion->{
-                if (mPVData.assetCondition.corrosionImage.isNotEmpty()){
+                if (mPVData.assetCondition!!.corrosionImage.isNotEmpty()){
                     binding.rcyAssetsCondtion.layoutManager = horizontalLayoutManagaer
                     binding.rcyAssetsCondtion.adapter = CustomAdapter(
-                        mPVData.assetCondition.corrosionImage,
+                        mPVData.assetCondition!!.corrosionImage,
                         this)
                 }else{
                     binding.rcyAssetsCondtion.visibility=View.GONE
@@ -312,10 +312,10 @@ class QRScanningDetailActivity : BaseActivity(){
 
             captureDamage->{
 
-                if(mPVData.assetCondition.damageImage.isNotEmpty()){
+                if(mPVData.assetCondition!!.damageImage.isNotEmpty()){
                     binding.rcyAssetsCondtionDamage.layoutManager = horizontalLayoutManagaer
                     binding.rcyAssetsCondtionDamage.adapter = CustomAdapter(
-                        mPVData.assetCondition.damageImage,
+                        mPVData.assetCondition!!.damageImage,
                         this)
                 }else{
                     binding.rcyAssetsCondtionDamage.visibility=View.GONE
@@ -325,10 +325,10 @@ class QRScanningDetailActivity : BaseActivity(){
             }
 
             captureLeakage->{
-                if (mPVData.assetCondition.leakageImage.isNotEmpty()){
+                if (mPVData.assetCondition!!.leakageImage.isNotEmpty()){
                     binding.rcyAssetsCondtionLeakage.layoutManager = horizontalLayoutManagaer
                     binding.rcyAssetsCondtionLeakage.adapter = CustomAdapter(
-                        mPVData.assetCondition.leakageImage,
+                        mPVData.assetCondition!!.leakageImage,
                         this)
                 }else{
                     binding.rcyAssetsCondtionLeakage.visibility=View.GONE

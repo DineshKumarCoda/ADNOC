@@ -34,21 +34,22 @@ class AttributesAdapter(
         with(holder) {
             with(mList[position]) {
                 binding.lefttext.text = this.characteristic
-                binding.rigttext.setText(this.definition)
+                binding.rigttext.text = this.definition
+                binding.rigttextvalue.setText(this.newValues)
 
                 holder.binding.parentLayout.setBackgroundColor(colors[position % colors.size])
 
 
-                binding.rigttext.addTextChangedListener(object : TextWatcher {
+                binding.rigttextvalue.addTextChangedListener(object : TextWatcher {
                     override fun afterTextChanged(s: Editable?) {
                     }
                     override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
                     }
                     override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                         if (action.equals("mobile")){
-                            VerificationDetailsMobileActivity.mPVData.characteristics.get(position).definition =  s.toString()
+                            VerificationDetailsMobileActivity.mPVData.characteristics!![position].newValues =  s.toString()
                         }else{
-                            VerificationDetailsNewActivity.mPVData.characteristics.get(position).definition =  s.toString()
+                            VerificationDetailsNewActivity.mPVData.characteristics!![position].newValues =  s.toString()
                         }
                     }
                 })

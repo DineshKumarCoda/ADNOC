@@ -86,22 +86,22 @@ class PhotosFragment : BaseFragment(), ReportClickListener, actionSelected {
                                     }else {
                                         when (mAction) {
                                             captureCorrosion -> {
-                                                VerificationDetailsActivity.mPVData.assetCondition.corrosionImage.add(it!!.absolutePath)
+                                                VerificationDetailsActivity.mPVData.assetCondition!!.corrosionImage.add(it!!.absolutePath)
                                                 loadCaptureCorrosion()
                                             }
 
                                             captureDamage -> {
-                                                VerificationDetailsActivity.mPVData.assetCondition.damageImage.add(it!!.absolutePath)
+                                                VerificationDetailsActivity.mPVData.assetCondition!!.damageImage.add(it!!.absolutePath)
                                                 loadCaptureDamage()
                                             }
 
                                             captureLeakage -> {
-                                                VerificationDetailsActivity.mPVData.assetCondition.leakageImage.add(it!!.absolutePath)
+                                                VerificationDetailsActivity.mPVData.assetCondition!!.leakageImage.add(it!!.absolutePath)
                                                 loadCaptureLeakage()
                                             }
 
                                             captureTemprature -> {
-                                                VerificationDetailsActivity.mPVData.assetCondition.temparatureImage.add(it!!.absolutePath)
+                                                VerificationDetailsActivity.mPVData.assetCondition!!.temparatureImage.add(it!!.absolutePath)
                                                 loadTemperatureList()
                                             }
                                         }
@@ -123,28 +123,28 @@ class PhotosFragment : BaseFragment(), ReportClickListener, actionSelected {
         val horizontalLayoutManagaer =
             LinearLayoutManager(requireActivity(), LinearLayoutManager.HORIZONTAL, false)
         binding.rcyCorrosion.layoutManager = horizontalLayoutManagaer
-        binding.rcyCorrosion.adapter = CustomAdapter(VerificationDetailsActivity.mPVData.assetCondition.corrosionImage, requireActivity())
+        binding.rcyCorrosion.adapter = CustomAdapter(VerificationDetailsActivity.mPVData.assetCondition!!.corrosionImage, requireActivity())
     }
 
     fun loadTemperatureList() {
         val horizontalLayoutManagaer =
             LinearLayoutManager(requireActivity(), LinearLayoutManager.HORIZONTAL, false)
         binding.rcyTemparature.layoutManager = horizontalLayoutManagaer
-        binding.rcyTemparature.adapter = CustomAdapter(VerificationDetailsActivity.mPVData.assetCondition.temparatureImage, requireActivity())
+        binding.rcyTemparature.adapter = CustomAdapter(VerificationDetailsActivity.mPVData.assetCondition!!.temparatureImage, requireActivity())
     }
 
     fun loadCaptureLeakage() {
         val horizontalLayoutManagaer =
             LinearLayoutManager(requireActivity(), LinearLayoutManager.HORIZONTAL, false)
         binding.rcyLeakage.layoutManager = horizontalLayoutManagaer
-        binding.rcyLeakage.adapter = CustomAdapter(VerificationDetailsActivity.mPVData.assetCondition.leakageImage, requireActivity())
+        binding.rcyLeakage.adapter = CustomAdapter(VerificationDetailsActivity.mPVData.assetCondition!!.leakageImage, requireActivity())
     }
 
     fun loadCaptureDamage() {
         val horizontalLayoutManagaer =
             LinearLayoutManager(requireActivity(), LinearLayoutManager.HORIZONTAL, false)
         binding.rcyDamage.layoutManager = horizontalLayoutManagaer
-        binding.rcyDamage.adapter = CustomAdapter(VerificationDetailsActivity.mPVData.assetCondition.damageImage, requireActivity())
+        binding.rcyDamage.adapter = CustomAdapter(VerificationDetailsActivity.mPVData.assetCondition!!.damageImage, requireActivity())
     }
 
     var mFunctional = ObservableBoolean(true)
@@ -319,7 +319,7 @@ class PhotosFragment : BaseFragment(), ReportClickListener, actionSelected {
             mStandBy.set(false)
         }
 
-        if (VerificationDetailsActivity.mPVData.assetCondition.rank.isNullOrEmpty()) {
+        if (VerificationDetailsActivity.mPVData.assetCondition!!.rank.isNullOrEmpty()) {
             calculateRank()
         }else{
             binding.rank.setText(VerificationDetailsActivity.mPVData.assetCondition?.rank)
@@ -648,13 +648,13 @@ class PhotosFragment : BaseFragment(), ReportClickListener, actionSelected {
 
     private fun continueClicked() {
 
-        if ((mCorrosionHigh.get() || mCorrosionMedium.get()) &&  VerificationDetailsActivity.mPVData.assetCondition.corrosionImage.size == 0) {
+        if ((mCorrosionHigh.get() || mCorrosionMedium.get()) &&  VerificationDetailsActivity.mPVData.assetCondition!!.corrosionImage.size == 0) {
             CommonUtils.showAlert(requireContext(),
                 "Please add at least one Corrosion image")
             return
         }
 
-        if ((mTemperatureHigh.get() || mTemperatureMedium.get()) && VerificationDetailsActivity.mPVData.assetCondition.temparatureImage.size == 0) {
+        if ((mTemperatureHigh.get() || mTemperatureMedium.get()) && VerificationDetailsActivity.mPVData.assetCondition!!.temparatureImage.size == 0) {
 
             CommonUtils.showAlert(requireContext(),
                 "Please add at least one temperature image")
@@ -663,14 +663,14 @@ class PhotosFragment : BaseFragment(), ReportClickListener, actionSelected {
         }
 
 
-        if ((mDamageMedium.get() || mDamageHigh.get()) && VerificationDetailsActivity.mPVData.assetCondition.damageImage.size == 0) {
+        if ((mDamageMedium.get() || mDamageHigh.get()) && VerificationDetailsActivity.mPVData.assetCondition!!.damageImage.size == 0) {
             CommonUtils.showAlert(requireContext(),
                 "Please add at least one damage image")
             return
         }
 
 
-        if ((mLeakageHigh.get() || mLeakageMedium.get()) && VerificationDetailsActivity.mPVData.assetCondition.leakageImage.size == 0) {
+        if ((mLeakageHigh.get() || mLeakageMedium.get()) && VerificationDetailsActivity.mPVData.assetCondition!!.leakageImage.size == 0) {
 
             CommonUtils.showAlert(requireContext(),
                 "Please add at least one leakage image")
@@ -738,22 +738,22 @@ class PhotosFragment : BaseFragment(), ReportClickListener, actionSelected {
         }
 
         if (mTemperatureHigh.get()) {
-            VerificationDetailsActivity.mPVData.assetCondition.temparature = "High"
+            VerificationDetailsActivity.mPVData.assetCondition!!.temparature = "High"
         } else if (mTemperatureMedium.get()) {
-            VerificationDetailsActivity.mPVData.assetCondition.temparature = "Medium"
+            VerificationDetailsActivity.mPVData.assetCondition!!.temparature = "Medium"
         } else {
-            VerificationDetailsActivity.mPVData.assetCondition.temparature = "No"
+            VerificationDetailsActivity.mPVData.assetCondition!!.temparature = "No"
         }
 
         if (mFunctional.get()) {
-            VerificationDetailsActivity.mPVData.assetCondition.assetCondition = "Functional"
+            VerificationDetailsActivity.mPVData.assetCondition!!.assetCondition = "Functional"
         }else if (mStandBy.get()) {
-            VerificationDetailsActivity.mPVData.assetCondition.assetCondition = "standby"
+            VerificationDetailsActivity.mPVData.assetCondition!!.assetCondition = "standby"
         }else{
-            VerificationDetailsActivity.mPVData.assetCondition.assetCondition = "Non Functional"
+            VerificationDetailsActivity.mPVData.assetCondition!!.assetCondition = "Non Functional"
         }
 
-        VerificationDetailsActivity.mPVData.assetCondition.rank = binding.rank.text.toString().trim()
+        VerificationDetailsActivity.mPVData.assetCondition!!.rank = binding.rank.text.toString().trim()
 
     }
 
@@ -894,22 +894,22 @@ class PhotosFragment : BaseFragment(), ReportClickListener, actionSelected {
                 if (it.isNotEmpty()) {
                     when (mAction) {
                         captureCorrosion -> {
-                            VerificationDetailsActivity.mPVData.assetCondition.corrosionImage.add(it)
+                            VerificationDetailsActivity.mPVData.assetCondition!!.corrosionImage.add(it)
                             loadCaptureCorrosion()
                         }
 
                         captureDamage -> {
-                            VerificationDetailsActivity.mPVData.assetCondition.damageImage.add(it)
+                            VerificationDetailsActivity.mPVData.assetCondition!!.damageImage.add(it)
                             loadCaptureDamage()
                         }
 
                         captureLeakage -> {
-                            VerificationDetailsActivity.mPVData.assetCondition.leakageImage.add(it)
+                            VerificationDetailsActivity.mPVData.assetCondition!!.leakageImage.add(it)
                             loadCaptureLeakage()
                         }
 
                         captureTemprature -> {
-                            VerificationDetailsActivity.mPVData.assetCondition.temparatureImage.add(it)
+                            VerificationDetailsActivity.mPVData.assetCondition!!.temparatureImage.add(it)
                             loadTemperatureList()
                         }
                     }

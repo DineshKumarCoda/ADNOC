@@ -30,7 +30,7 @@ class BOMListViewModel : ViewModel(), Constant {
                     if (response.isSuccessful) {
                         response.body()?.let {
                             showSuccess.value = it
-                            iStockApplication.updateBOMList(it)
+//                            iStockApplication.updateBOMList(it)
                         }
                     } else {
                         onError("Error : ${response.message()} ")
@@ -51,7 +51,7 @@ class BOMListViewModel : ViewModel(), Constant {
             if (it.isEmpty()) {
                 getBOMListFromServer()
             }else {
-                showSuccess.value = it
+//                showSuccess.value = it
             }
         }
     }

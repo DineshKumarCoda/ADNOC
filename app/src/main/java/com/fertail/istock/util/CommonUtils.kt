@@ -90,7 +90,7 @@ object CommonUtils {
         builder.setMessage("Are you sure to want logout ?")
             .setCancelable(false)
             .setPositiveButton("Yes") { dialog, id ->
-                iStockApplication.appPreference.clearAppPreference()
+                iStockApplication.appPreference.clearLoginId()
                 LoginActivity.start(context)
             }
             .setNegativeButton("No") { dialog, id -> //  Action for 'NO' Button
@@ -110,7 +110,7 @@ object CommonUtils {
         builder.setMessage("Are you sure you want to select this URL? If yes, the app will refresh to use the selected base URL.")
             .setCancelable(false)
             .setPositiveButton("Yes") { dialog, id ->
-                iStockApplication.appPreference.clearAppPreference()
+//                iStockApplication.appPreference.clearAppPreference()
                 LoginActivity.start(context)
                 iStockApplication.appPreference.KEY_ACCESS_TOKEN_TYPE=url
             }

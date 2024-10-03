@@ -44,7 +44,6 @@ class GetQRViewModel @Inject constructor(private val database : ProjectDeo) : Vi
                 } else {
                     onError("Error : ${response.message()} ")
                 }
-
                 showLoading.value = false
 
             }

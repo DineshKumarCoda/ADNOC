@@ -13,6 +13,9 @@ data class AttributesItem(
 	@field:SerializedName("Definition")
 	var definition: String? = null,
 
+	@field:SerializedName("pValue")
+	var newValues: String? = null,
+
 	@field:SerializedName("Value")
 	var value: String? = null,
 //

@@ -35,7 +35,6 @@ class CustomBottomSheetDialogFragment (val assets: String,val actionListener: ac
             binding.tvSubtitle.text="Choose Gallery Video"
         }
 
-
         binding.tvTitle.setOnClickListener {
             if (assets=="captureLeakageVideo" || assets=="captureTempratureVideo"){
                 actionListener.optionChosen(CAPTUREVIDEO, assets)

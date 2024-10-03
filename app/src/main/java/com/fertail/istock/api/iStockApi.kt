@@ -1,7 +1,6 @@
 package com.fertail.istock.api
 
 import com.fertail.istock.model.*
-import com.google.gson.JsonObject
 import retrofit2.Response
 import retrofit2.http.*
 
@@ -19,16 +18,19 @@ interface iStockApi {
     suspend fun getLocalMaster(): Response<ArrayList<LoginResponse>>
 
     @GET("istock/api/GetPVdata")
-    suspend fun getPVData(@Query("UserName") userID: String): Response<ArrayList<PVData>>
+    suspend fun getPVData(@Query("currentPage") page: Int,@Query("maxRows") limit: Int): Response<ArrayList<PVData>>
 
     @GET("istock/api/GetUserInfo")
     suspend fun getUserInfo(@Query("UserName") username: String): Response<UserDetailsResponse>
 
-    @GET("istock/api/getCurrentLoc")
-    suspend fun getCurrentLoc(@Query("UserID") userID: String): Response<PVData>
+    @GET("istock/api/getNewItem")
+    suspend fun getCurrentLoc(@Query("UserName") username: String): Response<ArrayList<PVData>>
 
     @GET("istock/api/GetAllMaster")
     suspend fun getAllMaster(): Response<ArrayList<AllMasterItem>>
+
+    @GET("istock/api/getCLFdata")
+    suspend fun getReAssignData(@Query("UserName") username: String): Response<ArrayList<PVData>>
 
     @GET("istock/api/getSiteMaster")
     suspend fun getSiteMaster(): Response<ArrayList<SiteMaster>>

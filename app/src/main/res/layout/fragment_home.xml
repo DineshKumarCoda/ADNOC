@@ -32,6 +32,7 @@
         android:orientation="horizontal"
         app:layout_constraintGuide_percent="0.10" />
 
+
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/title"
         android:layout_width="wrap_content"
@@ -135,7 +136,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="@string/completed_item"
+                    android:text="@string/re_assigned_item"
                     android:textColor="@color/side_menu_text_color"
                     android:textSize="14sp" />
 
@@ -512,13 +513,12 @@
         android:id="@+id/progressbar"
         android:layout_width="wrap_content"
         android:visibility="gone"
-        tools:visibility="visible"
+        tools:visibility="gone"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         android:layout_gravity="center"
         android:layout_height="wrap_content"/>
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

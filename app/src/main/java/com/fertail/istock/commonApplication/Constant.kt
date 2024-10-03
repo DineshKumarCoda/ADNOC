@@ -2,6 +2,7 @@ package com.fertail.istock.commonApplication
 
 interface Constant {
 
+
     val CAMERATEXT: String
         get() = "CAMERA"
 
@@ -17,8 +18,17 @@ interface Constant {
     val UPLOADVIDEO: String
         get() = "UPLOADVIDEO"
 
+    val tagImage: String
+        get() = "tagImage"
+
     val addMaterialImage: String
         get() = "addMaterialImage"
+
+    val cameraIvVendor: String
+        get() = "cameraIvVendor"
+
+    val cameraIvBinLocation: String
+        get() = "cameraIvBinLocation"
 
     val idAddNamePlate: String
         get() = "idAddNamePlate"

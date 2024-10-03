@@ -280,37 +280,37 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
             }
 
             captureCorrosion -> {
-                mPVData.assetCondition.corrosionImage.add(
+                mPVData.assetCondition!!.corrosionImage.add(
                     absolutePath
                 )
             }
 
             captureDamage -> {
-                mPVData.assetCondition.damageImage.add(
+                mPVData.assetCondition!!.damageImage.add(
                     absolutePath
                 )
             }
 
             captureLeakage -> {
-                mPVData.assetCondition.leakageImage.add(
+                mPVData.assetCondition!!.leakageImage.add(
                     absolutePath
                 )
             }
 
             captureLeakageVideo->{
-                mPVData.assetCondition.leakageImage.add(
+                mPVData.assetCondition!!.leakageImage.add(
                     absolutePath
                 )
             }
 
             captureTemprature -> {
-                mPVData.assetCondition.temparatureImage.add(
+                mPVData.assetCondition!!.temparatureImage.add(
                     absolutePath
                 )
             }
 
             captureTempratureVideo -> {
-                mPVData.assetCondition.temparatureImage.add(
+                mPVData.assetCondition!!.temparatureImage.add(
                     absolutePath
                 )
             }
@@ -715,9 +715,7 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
         binding.idNoune.text = mPVData.noun
         binding.idModifier.text = mPVData.modifier
 
-        binding.idManufacturerName.setText(mPVData.vendorsuppliers.manufacture)
-        binding.idParthNo.setText(mPVData.vendorsuppliers.partNo)
-        binding.idModelNo.setText(mPVData.vendorsuppliers.modelNo)
+
 
         binding.latitudeValue.addTextChangedListener(MyTextWatcher("lat1"))
         binding.longitudeValue.addTextChangedListener(MyTextWatcher("lan1"))
@@ -780,7 +778,7 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
 
         var itrater: Int = 0
 
-        mPVData.bomModel.forEach {
+        mPVData.bomModel!!.forEach {
             val data = NumberData()
             data.number = (itrater + 1).toString()
 
@@ -862,7 +860,7 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
 
         binding.idFarID.setOnClickListener {
             if (iStockApplication.appPreference.KEY_All_Master == "") {
-                masterViewModel.getAllMaster()
+//                masterViewModel.getAllMaster()
             } else {
                 var modalBottomSheet: ChooseMassterBottomsheet? = null
                 modalBottomSheet = ChooseMassterBottomsheet(object : ItemSelectedForNoune {
@@ -885,7 +883,7 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
         binding.idLocationHierarchy.setOnClickListener {
             if (iStockApplication.appPreference.LocationHierarchy == "") {
                 binding.progressbar.visibility = View.VISIBLE
-                locationViewModel.getAllLocationHierarchy()
+//                locationViewModel.getAllLocationHierarchy()
             } else {
                 var modalBottomSheet: LocationHierarchyBottomsheet? = null
                 modalBottomSheet = LocationHierarchyBottomsheet(object : ItemSelectedForNoune {
@@ -908,7 +906,7 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
         binding.idClasificationHierarchyDes.setOnClickListener {
             if (iStockApplication.appPreference.AssetTypeMaster == "") {
                 binding.progressbar.visibility = View.VISIBLE
-                classificationViewModel.getAllLocationHierarchy()
+//                classificationViewModel.getAllLocationHierarchy()
             } else {
                 var modalBottomSheet: ClassificationHierarchyBottomsheet? = null
                 modalBottomSheet =
@@ -932,7 +930,7 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
         binding.IdStatus.setOnClickListener {
             if (iStockApplication.appPreference.KEY_SITE_MAster == "") {
                 binding.progressbar.visibility = View.VISIBLE
-                siteViewModel.getAllSiteMaster()
+//                siteViewModel.getAllSiteMaster()
             } else {
                 var modalBottomSheet: ChooseSiteBottomsheet? = null
                 modalBottomSheet = ChooseSiteBottomsheet(object : ItemSelectedForNoune {
@@ -954,10 +952,10 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
             val bomModel = BOMModel()
             bomModel.uniqueId = System.currentTimeMillis().toString()
             bomModel.equipmentId = mPVData.uniqueId
-            mPVData.bomModel.add(bomModel)
+            mPVData.bomModel!!.add(bomModel)
             initRecyclerView()
-            bomPageAdapter.updateAdapter(mPVData.bomModel.size)
-            binding.viewPager.currentItem = mPVData.bomModel.size - 1
+            bomPageAdapter.updateAdapter(mPVData.bomModel!!.size)
+            binding.viewPager.currentItem = mPVData.bomModel!!.size - 1
         }
 
 
@@ -1111,7 +1109,7 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
 
         binding.idNoune.setOnClickListener {
             val tempList: List<AttributesItem> =
-                mPVData.characteristics.filter { s -> s.definition != null }
+                mPVData.characteristics!!.filter { s -> s.definition != null }
             if (tempList.isNotEmpty()) {
                 CommonUtils.showAlertWithCancel(
                     this,
@@ -1185,7 +1183,7 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
                 override fun selectedItem(noun: String) {
                     mPVData.noun = noun
                     mPVData.modifier = ""
-                    mPVData.characteristics.clear()
+                    mPVData.characteristics!!.clear()
                     updateData()
                     modalBottomSheet?.dismiss()
                 }
@@ -1299,7 +1297,7 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
 
                         iStockApplication.saveData(iStockApplication.pvDataModel.data)
                         iStockApplication.saveCompletedItem(mPVData)
-                        createExcelSheetEquipment(mPVData)
+//                        createExcelSheetEquipment(mPVData)
                         isneedtoSave = false
                         dialog.dismiss()
                         finish()
@@ -1309,51 +1307,6 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
                         dialog.dismiss()
                     }
                 })
-
-
-//        if (mPVData.assetImages.assetImage.isNullOrEmpty()) {
-//            CommonUtils.showAlert(this, "Please add at least one asset image")
-//            return
-//        }
-
-
-//        if (!observableCorrosion.get()
-//                .equals('n') && mPVData.assetCondition.corrosionImage.size == 0) {
-//            CommonUtils.showAlert(
-//                this,
-//                "Please add at least one Corrosion image")
-//            return
-//        }
-//
-//        if ((!observableTemperature.get()
-//                .equals('n')) && mPVData.assetCondition.temparatureImage.size == 0
-//        ) {
-//
-//            CommonUtils.showAlert(
-//                this,
-//                "Please add at least one temperature image"
-//            )
-//
-//            return
-//        }
-//
-//
-//        if ((!observableDamage.get().equals('n')) && mPVData.assetCondition.damageImage.size == 0) {
-//            CommonUtils.showAlert(
-//                this,
-//                "Please add at least one damage image")
-//            return
-//        }
-//
-//
-//        if ((!observableLeakage.get().equals('n')) && mPVData.assetCondition.leakageImage.size == 0) {
-//            CommonUtils.showAlert(
-//                this,
-//                "Please add at least one leakage image")
-//
-//            return
-//        }
-
 
     }
 
@@ -1406,7 +1359,7 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
                     row = sheet.rows
                 }
 
-                if (data.characteristics.isNotEmpty()) {
+                if (data.characteristics!!.isNotEmpty()) {
                     for (data1 in data.characteristics) {
                         sheet.addCell(Label(0, row, data.equipmentDesc, dataFormat))
                         sheet.addCell(Label(1, row, data.fixedAssetNo, dataFormat))
@@ -1437,8 +1390,8 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
                         sheet.addCell(Label(22, row, normalText2, dataFormat))
                         sheet.addCell(Label(23, row, data.remarks, dataFormat))
                         sheet.addCell(Label(24, row, data.mReworkRemarks, dataFormat))
-                        sheet.addCell(Label(25, row, data.gIS.longitudeStart, dataFormat))
-                        sheet.addCell(Label(26, row, data.gIS.lattitudeStart, dataFormat))
+                        sheet.addCell(Label(25, row, data.gIS!!.longitudeStart, dataFormat))
+                        sheet.addCell(Label(26, row, data.gIS!!.lattitudeStart, dataFormat))
                         sheet.addCell(Label(27, row, data.assetImages.oldTagImage.toString(), dataFormat))
                         sheet.addCell(Label(28, row, data.oldTagNo, dataFormat))
                         sheet.addCell(Label(29, row, data.assetImages.newTagImage.toString(), dataFormat))
@@ -1451,18 +1404,18 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
                         sheet.addCell(Label(36, row, data.mOwnedBy, dataFormat))
                         sheet.addCell(Label(37, row, data.mOperatedBy, dataFormat))
                         sheet.addCell(Label(38, row, data.mMaintainer, dataFormat))
-                        sheet.addCell(Label(39, row, data.assetCondition.corrosion, dataFormat))
-                        sheet.addCell(Label(40, row, data.assetCondition.damage, dataFormat))
-                        sheet.addCell(Label(41, row, data.assetCondition.leakage, dataFormat))
-                        sheet.addCell(Label(42, row, data.assetCondition.vibration, dataFormat))
-                        sheet.addCell(Label(43, row, data.assetCondition.temparature, dataFormat))
-                        sheet.addCell(Label(44, row, data.assetCondition.smell, dataFormat))
-                        sheet.addCell(Label(45, row, data.assetCondition.noise, dataFormat))
+                        sheet.addCell(Label(39, row, data.assetCondition!!.corrosion, dataFormat))
+                        sheet.addCell(Label(40, row, data.assetCondition!!.damage, dataFormat))
+                        sheet.addCell(Label(41, row, data.assetCondition!!.leakage, dataFormat))
+                        sheet.addCell(Label(42, row, data.assetCondition!!.vibration, dataFormat))
+                        sheet.addCell(Label(43, row, data.assetCondition!!.temparature, dataFormat))
+                        sheet.addCell(Label(44, row, data.assetCondition!!.smell, dataFormat))
+                        sheet.addCell(Label(45, row, data.assetCondition!!.noise, dataFormat))
                         sheet.addCell(Label(46, row, data.assetConditionRemarks, dataFormat))
-                        sheet.addCell(Label(47, row, data.assetCondition.corrosionImage.toString(), dataFormat))
-                        sheet.addCell(Label(48, row, data.assetCondition.damageImage.toString(), dataFormat))
-                        sheet.addCell(Label(49, row, data.assetCondition.leakageImage.toString(), dataFormat))
-                        sheet.addCell(Label(50, row, data.assetCondition.temparatureImage.toString(), dataFormat))
+                        sheet.addCell(Label(47, row, data.assetCondition!!.corrosionImage.toString(), dataFormat))
+                        sheet.addCell(Label(48, row, data.assetCondition!!.damageImage.toString(), dataFormat))
+                        sheet.addCell(Label(49, row, data.assetCondition!!.leakageImage.toString(), dataFormat))
+                        sheet.addCell(Label(50, row, data.assetCondition!!.temparatureImage.toString(), dataFormat))
                         row++
                     }
                 }else{
@@ -1495,8 +1448,8 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
                     sheet.addCell(Label(22, row, normalText2, dataFormat))
                     sheet.addCell(Label(23, row, data.remarks, dataFormat))
                     sheet.addCell(Label(24, row, data.mReworkRemarks, dataFormat))
-                    sheet.addCell(Label(25, row, data.gIS.longitudeStart, dataFormat))
-                    sheet.addCell(Label(26, row, data.gIS.lattitudeStart, dataFormat))
+                    sheet.addCell(Label(25, row, data.gIS!!.longitudeStart, dataFormat))
+                    sheet.addCell(Label(26, row, data.gIS!!.lattitudeStart, dataFormat))
                     sheet.addCell(Label(27, row, data.assetImages.oldTagImage.toString(), dataFormat))
                     sheet.addCell(Label(28, row, data.oldTagNo, dataFormat))
                     sheet.addCell(Label(29, row, data.assetImages.newTagImage.toString(), dataFormat))
@@ -1509,18 +1462,18 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
                     sheet.addCell(Label(36, row, data.mOwnedBy, dataFormat))
                     sheet.addCell(Label(37, row, data.mOperatedBy, dataFormat))
                     sheet.addCell(Label(38, row, data.mMaintainer, dataFormat))
-                    sheet.addCell(Label(39, row, data.assetCondition.corrosion, dataFormat))
-                    sheet.addCell(Label(40, row, data.assetCondition.damage, dataFormat))
-                    sheet.addCell(Label(41, row, data.assetCondition.leakage, dataFormat))
-                    sheet.addCell(Label(42, row, data.assetCondition.vibration, dataFormat))
-                    sheet.addCell(Label(43, row, data.assetCondition.temparature, dataFormat))
-                    sheet.addCell(Label(44, row, data.assetCondition.smell, dataFormat))
-                    sheet.addCell(Label(45, row, data.assetCondition.noise, dataFormat))
+                    sheet.addCell(Label(39, row, data.assetCondition!!.corrosion, dataFormat))
+                    sheet.addCell(Label(40, row, data.assetCondition!!.damage, dataFormat))
+                    sheet.addCell(Label(41, row, data.assetCondition!!.leakage, dataFormat))
+                    sheet.addCell(Label(42, row, data.assetCondition!!.vibration, dataFormat))
+                    sheet.addCell(Label(43, row, data.assetCondition!!.temparature, dataFormat))
+                    sheet.addCell(Label(44, row, data.assetCondition!!.smell, dataFormat))
+                    sheet.addCell(Label(45, row, data.assetCondition!!.noise, dataFormat))
                     sheet.addCell(Label(46, row, data.assetConditionRemarks, dataFormat))
-                    sheet.addCell(Label(47, row, data.assetCondition.corrosionImage.toString(), dataFormat))
-                    sheet.addCell(Label(48, row, data.assetCondition.damageImage.toString(), dataFormat))
-                    sheet.addCell(Label(49, row, data.assetCondition.leakageImage.toString(), dataFormat))
-                    sheet.addCell(Label(50, row, data.assetCondition.temparatureImage.toString(), dataFormat))
+                    sheet.addCell(Label(47, row, data.assetCondition!!.corrosionImage.toString(), dataFormat))
+                    sheet.addCell(Label(48, row, data.assetCondition!!.damageImage.toString(), dataFormat))
+                    sheet.addCell(Label(49, row, data.assetCondition!!.leakageImage.toString(), dataFormat))
+                    sheet.addCell(Label(50, row, data.assetCondition!!.temparatureImage.toString(), dataFormat))
                     row++
                 }
             }
@@ -1738,12 +1691,9 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
 
 
     override fun onBackPressed() {
-
         if (isneedtoSave) {
-
             iStockApplication.saveNonCompletedItem(mPVData)
         }
-
         super.onBackPressed()
     }
 
@@ -1793,7 +1743,7 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
             }
 
             if (type.equals("idEquipName")) {
-                mPVData.equipment.name = p0.toString()
+                mPVData.equipment!!.name = p0.toString()
             }
 
             if (type.equals("idSiteId")) {
@@ -1888,33 +1838,22 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
             }
 
             if (type.equals("idEquipModelNo")) {
-                mPVData.equipment.modelno = p0.toString()
+                mPVData.equipment!!.modelno = p0.toString()
             }
             if (type.equals("idEquipManufacture")) {
-                mPVData.equipment.manufacturer = p0.toString()
+                mPVData.equipment!!.manufacturer = p0.toString()
             }
 
             if (type.equals("idEquipTagNo")) {
-                mPVData.equipment.tagno = p0.toString()
+                mPVData.equipment!!.tagno = p0.toString()
             }
 
             if (type.equals("idSerialNo")) {
-                mPVData.equipment.serialno = p0.toString()
+                mPVData.equipment!!.serialno = p0.toString()
             }
 
             if (type.equals("idEquipAdditionalInfo")) {
-                mPVData.equipment.additionalinfo = p0.toString()
-            }
-
-            if (type.equals("idManufacturerName")) {
-                mPVData.vendorsuppliers.manufacture = p0.toString()
-            }
-            if (type.equals("idParthNo")) {
-                mPVData.vendorsuppliers.partNo = p0.toString()
-            }
-
-            if (type.equals("idModelNo")) {
-                mPVData.vendorsuppliers.modelNo = p0.toString()
+                mPVData.equipment!!.additionalinfo = p0.toString()
             }
 
         }
@@ -2075,19 +2014,19 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
         }
 
         if (observableSmell.get().equals('h')) {
-            mPVData.assetCondition.smell = "High"
+            mPVData.assetCondition!!.smell = "High"
         } else if (observableSmell.get().equals('m')) {
-            mPVData.assetCondition.smell = "Medium"
+            mPVData.assetCondition!!.smell = "Medium"
         } else {
-            mPVData.assetCondition.smell = "No"
+            mPVData.assetCondition!!.smell = "No"
         }
 
         if (observableTemperature.get().equals('h')) {
-            mPVData.assetCondition.temparature = "High"
+            mPVData.assetCondition!!.temparature = "High"
         } else if (observableTemperature.get().equals('m')) {
-            mPVData.assetCondition.temparature = "Medium"
+            mPVData.assetCondition!!.temparature = "Medium"
         } else {
-            mPVData.assetCondition.temparature = "No"
+            mPVData.assetCondition!!.temparature = "No"
         }
 
         if (mFunctional.get().equals('f')) {
@@ -2105,7 +2044,7 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
             || observableSmell.get().equals('h') || observableSmell.get().equals('h')
         ) {
 
-            mPVData.assetCondition.rank = "5"
+            mPVData.assetCondition!!.rank = "5"
             setData()
             return
         }
@@ -2115,7 +2054,7 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
             && observableTemperature.get().equals('n') && observableSmell.get().equals('n')
             && observableSmell.get().equals('n')
         ) {
-            mPVData.assetCondition.rank = "1"
+            mPVData.assetCondition!!.rank = "1"
             setData()
             return
         }
@@ -2148,11 +2087,11 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
         }
 
         if (i == 1) {
-            mPVData.assetCondition.rank = "2"
+            mPVData.assetCondition!!.rank = "2"
         } else if (i in 2..3) {
-            mPVData.assetCondition.rank = "3"
+            mPVData.assetCondition!!.rank = "3"
         } else if (i > 3) {
-            mPVData.assetCondition.rank = "4"
+            mPVData.assetCondition!!.rank = "4"
         }
 
         setData()
@@ -2551,15 +2490,15 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
 
     private fun initViewPager() {
 
-        if (mPVData.bomModel.size == 0) {
+        if (mPVData.bomModel!!.size == 0) {
             val bomModel = BOMModel()
             bomModel.uniqueId = System.currentTimeMillis().toString()
             bomModel.equipmentId = mPVData.uniqueId
-            mPVData.bomModel.add(bomModel)
+            mPVData.bomModel!!.add(bomModel)
         }
 
         bomPageAdapter =
-            BOMPageAdapter(supportFragmentManager, mPVData.bomModel.size)
+            BOMPageAdapter(supportFragmentManager, mPVData.bomModel!!.size)
 
         binding.viewPager.adapter = bomPageAdapter
     }
@@ -2649,8 +2588,8 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
         getNounViewModel.showSuccessAttributes.observe(this, Observer { idModifier ->
             idModifier?.let {
                 if (it.isNotEmpty()) {
-                    mPVData.characteristics.clear()
-                    mPVData.characteristics.addAll(it)
+                    mPVData.characteristics!!.clear()
+                    mPVData.characteristics!!.addAll(it)
                     updateRecyclerView()
                     getNounViewModel.showSuccessAttributes.postValue(ArrayList())
                 }
@@ -2668,11 +2607,11 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
             }else{
 
                 if (iStockApplication.appPreference.LocationHierarchy.equals("")) {
-                    getNounViewModel.getAllLocationHierarchy()
+//                    getNounViewModel.getAllLocationHierarchy()
                 }else if (iStockApplication.appPreference.AssetTypeMaster.equals("")) {
-                    getNounViewModel.getAllClasificationHierarchy()
+//                    getNounViewModel.getAllClasificationHierarchy()
                 }else if (iStockApplication.appPreference.KEY_All_Master.equals("")) {
-                    getNounViewModel.getAllMasterDetail()
+//                    getNounViewModel.getAllMasterDetail()
                 }else{
                     binding.progressbar.visibility = View.GONE
                 }
@@ -2755,7 +2694,7 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
             captureCorrosion -> {
                 binding.rcyCorrosion.layoutManager = horizontalLayoutManagaer
                 binding.rcyCorrosion.adapter = CustomAdapter(
-                    mPVData.assetCondition.corrosionImage,
+                    mPVData.assetCondition!!.corrosionImage,
                     this
                 )
 
@@ -2764,7 +2703,7 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
             captureDamage -> {
                 binding.rcyDamage.layoutManager = horizontalLayoutManagaer
                 binding.rcyDamage.adapter = CustomAdapter(
-                    mPVData.assetCondition.damageImage,
+                    mPVData.assetCondition!!.damageImage,
                     this
                 )
 
@@ -2773,7 +2712,7 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
             captureLeakage -> {
                 binding.rcyLeakage.layoutManager = horizontalLayoutManagaer
                 binding.rcyLeakage.adapter = CustomAdapter(
-                    mPVData.assetCondition.leakageImage,
+                    mPVData.assetCondition!!.leakageImage,
                     this)
 
             }
@@ -2781,14 +2720,14 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
             captureLeakageVideo->{
                 binding.rcyLeakage.layoutManager = horizontalLayoutManagaer
                 binding.rcyLeakage.adapter = CustomAdapter(
-                    mPVData.assetCondition.leakageImage,
+                    mPVData.assetCondition!!.leakageImage,
                     this)
             }
 
             captureTemprature -> {
                 binding.rcyTemparature.layoutManager = horizontalLayoutManagaer
                 binding.rcyTemparature.adapter = CustomAdapter(
-                    mPVData.assetCondition.temparatureImage,
+                    mPVData.assetCondition!!.temparatureImage,
                     this
                 )
 
@@ -2797,7 +2736,7 @@ class VerificationDetailsMobileActivity : BaseActivity(), actionSelected, itemCl
             captureTempratureVideo -> {
                 binding.rcyTemparature.layoutManager = horizontalLayoutManagaer
                 binding.rcyTemparature.adapter = CustomAdapter(
-                    mPVData.assetCondition.temparatureImage,
+                    mPVData.assetCondition!!.temparatureImage,
                     this
                 )
 

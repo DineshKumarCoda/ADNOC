@@ -3,6 +3,7 @@ package com.fertail.istock.util
 import android.content.Context
 import android.content.SharedPreferences
 import android.net.Uri
+import com.fertail.istock.model.PVData
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.TypeAdapter
@@ -16,6 +17,30 @@ class SessionManager(context: Context) {
 
     private val sharedPreferences: SharedPreferences =
         context.getSharedPreferences("MySession", Context.MODE_PRIVATE)
+
+    fun saveListToSharedPreferences(list: List<PVData>, key: String) {
+        val editor = sharedPreferences.edit()
+        val gson = Gson()
+        val jsonString = gson.toJson(list)
+        editor.putString(key, jsonString)
+        editor.apply()
+    }
+
+    fun saveIntValue(key: String, value: Int) {
+        val editor = sharedPreferences.edit()
+        editor.putInt(key, value)
+        editor.apply()
+    }
+
+    fun getIntValue(context: Context, key: String, defaultValue: Int = 0): Int {
+        return sharedPreferences.getInt(key, defaultValue)
+    }
+
+    fun getIntegerFromSharedPreferences(context: Context, key: String, defaultValue: Int = 0): Int {
+        val sharedPreferences = context.getSharedPreferences("currentPage", Context.MODE_PRIVATE)
+        return sharedPreferences.getInt(key, defaultValue)
+    }
+
 
 
     fun setUriArrayListEquipmentNew(key: String, arrayList: List<UriWithDate>) {

@@ -1,8 +1,14 @@
 package com.fertail.istock.model
 
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+import androidx.room.TypeConverters
+import com.fertail.istock.database.Converters
 import com.google.gson.annotations.SerializedName
 
+@Entity
 data class PVData(
+    @PrimaryKey(autoGenerate = true) val idNew: Long = 0,
 
     @field:SerializedName("Manufacture")
     var manufacture: String? = null,
@@ -52,28 +58,39 @@ data class PVData(
     @field:SerializedName("FixedAssetNo")
     var fixedAssetNo: String? = null,
 
+    @field:SerializedName("LongDesc")
+    var longDescription: String? = null,
+
+    @field:SerializedName("LaneID")
+    var lanId: String? = null,
+
+    @field:SerializedName("Itempick")
+    var statusReAssign: String? = null,
+
+    @TypeConverters(Converters::class)
     @field:SerializedName("Vendorsuppliers")
-    val vendorsuppliers: Vendorsuppliers = Vendorsuppliers(),
+    val vendorsuppliers: MutableList<Vendorsuppliers>? = ArrayList(),
 
 
+    @TypeConverters(Converters::class)
     @field:SerializedName("Observations")
-    val observations: ArrayList<Observations> =ArrayList(),
+    val observations: ArrayList<Observations> = arrayListOf(),
 
     @field:SerializedName("MainWork_Center")
-    val mainWorkCenter: Any? = null,
-    
+    val mainWorkCenter: String? = null,
+
     @field:SerializedName("VerificateionDate")
     var mVerificateionDate: String? = null,
 
-    
+
     @field:SerializedName("VerifiedBy")
     var mVerifiedBy: String? = null,
 
-    
+
     @field:SerializedName("FuncLocDesc")
     val funcLocDesc: String? = null,
 
-    
+
     @field:SerializedName("Description")
     var equipmentDesc: String? = null,
 
@@ -93,54 +110,54 @@ data class PVData(
     var classificationHierarchyDesc: String? = null,
 
 
-    
+
     @field:SerializedName("ItemStatus")
     val itemStatus: Int? = null,
 
-    
+
     @field:SerializedName("SiteName")
     val siteName: String? = null,
 
-    
+
     @field:SerializedName("AssetNo")
     var assetNo: String? = null,
 
     @field:SerializedName("pvassetNo")
     var pvassetNo: String? = null,
 
-    
+
     @field:SerializedName("EquipmentType")
     var equipmentType: String? = null,
 
-    
+
     @field:SerializedName("EquipmentTypeID")
     var equipmentTypeID: String? = null,
 
-    
+
     @field:SerializedName("EquipmentTypeCode")
     var equipmentTypeCode: String? = null,
 
-    
+
     @field:SerializedName("Depreciation_Year")
-    val depreciationYear: Any? = null,
+    val depreciationYear: String? = null,
 
-    
+
     @field:SerializedName("Department")
-    val department: Any? = null,
+    val department: String? = null,
 
-    
+
     @field:SerializedName("Identifier")
     var identifier: String? = null,
 
-    
+
     @field:SerializedName("IdentifierID")
     var identifierID: String? = null,
 
-    
+
     @field:SerializedName("IdentifierCode")
     var identifierCode: String? = null,
 
-    
+
     @field:SerializedName("NewTagNo")
     var newTagNo: String? = null,
 
@@ -154,244 +171,244 @@ data class PVData(
     @field:SerializedName("assetConditionRemarks")
     var assetConditionRemarks: String? = null,
 
-    
+
     @field:SerializedName("UpdatedOn")
     val updatedOn: String? = null,
 
-    
-    @field:SerializedName("PlannerGroup")
-    val plannerGroup: Any? = null,
 
-    
+    @field:SerializedName("PlannerGroup")
+    val plannerGroup: String? = null,
+
+
     @field:SerializedName("Transaction_date")
     val transactionDate: String? = null,
 
-    
+
     @field:SerializedName("ABC_Indicator")
-    val aBCIndicator: Any? = null,
+    val aBCIndicator: String? = null,
 
-    
+
     @field:SerializedName("MaintanancePlant")
-    val maintanancePlant: Any? = null,
+    val maintanancePlant: String? = null,
 
-    
+
     @field:SerializedName("SubArea")
     var subArea: String? = null,
 
-    
+
     @field:SerializedName("SubAreaID")
     var subAreaID: String? = null,
 
-    
+
     @field:SerializedName("SubAreaCode")
     var subAreaCode: String? = null,
 
-    
+
     @field:SerializedName("Business")
     var business: String? = null,
 
-    
+
     @field:SerializedName("businessCode")
     var businessCode: String? = null,
 
-    
+
     @field:SerializedName("businessID")
     var businessID: String? = null,
 
-    
+
     @field:SerializedName("UniqueId")
     var uniqueId: String? = null,
 
-    
+
     @field:SerializedName("BOM")
     val bOM: String? = null,
 
-    
+
     @field:SerializedName("SerialNo")
     var serialNo: String? = null,
 
-    
+
     @field:SerializedName("Salvage_ResidualValue")
-    val salvageResidualValue: Any? = null,
+    val salvageResidualValue: String? = null,
 
-    
+
     @field:SerializedName("Addition")
-    val addition: Any? = null,
+    val addition: String? = null,
 
-    
+
+    @TypeConverters(Converters::class)
     @field:SerializedName("PVuser")
     var pVuser: PVuser? = null,
 
-    
-    @field:SerializedName("YearOfMfr")
-    val yearOfMfr: Any? = null,
 
-    
+    @field:SerializedName("YearOfMfr")
+    val yearOfMfr: String? = null,
+
+
     @field:SerializedName("AssetSubNo")
     val assetSubNo: String? = null,
 
-    
+
     @field:SerializedName("City")
     var city: String? = null,
 
 
-    
+
     @field:SerializedName("CityID")
     var cityID: String? = null,
 
-    
+
     @field:SerializedName("CityICode")
     var cityCode: String? = null,
 
-    
+
     @field:SerializedName("Warranty_ExpiryDate")
     val warrantyExpiryDate: String? = null,
 
-    
+    @TypeConverters(Converters::class)
     @field:SerializedName("GIS")
-    var gIS: GIS = GIS(),
+    var gIS: GIS? = GIS(),
 
-    
+
     @field:SerializedName("Area")
     var area: String? = null,
 
-    
+
     @field:SerializedName("AreaID")
     var areaID: String? = null,
 
-    
+
     @field:SerializedName("AreaCode")
     var areaCode: String? = null,
 
-    
+
     @field:SerializedName("Barcode")
-    val barcode: String? = null,
+    var barcode: String? = null,
 
-    
+
     @field:SerializedName("Equipment_Long")
-    val equipmentLong: Any? = null,
+    val equipmentLong: String? = null,
 
-    
+
     @field:SerializedName("Region")
     var region: String? = null,
 
-    
+
     @field:SerializedName("regionID")
     var regionID: String? = null,
 
-    
+
     @field:SerializedName("regionCode")
     var regionCode: String? = null,
 
-    
     @field:SerializedName("_id")
     var id: String? = null,
 
-    
+
     @field:SerializedName("OldTagNo")
     var oldTagNo: String? = null,
 
-    
+    @TypeConverters(Converters::class)
     @field:SerializedName("AssetCondition")
-    var assetCondition: AssetCondition = AssetCondition(),
+    var assetCondition: AssetCondition? = AssetCondition(),
 
-    
+
     @field:SerializedName("SiteId")
     var siteId: String? = null,
 
-    
+
     @field:SerializedName("Depreciation_Startdate")
     val depreciationStartdate: String? = null,
 
-    
+
     @field:SerializedName("OpeningBalance")
-    val openingBalance: Any? = null,
+    val openingBalance: String? = null,
 
-    
+
     @field:SerializedName("Equipment_Short")
-    val equipmentShort: Any? = null,
+    val equipmentShort: String? = null,
 
-    
+
     @field:SerializedName("Idle_Operational")
     var idleOperational: String? = null,
 
-    
+
     @field:SerializedName("Accumulated_Depreciation")
-    val accumulatedDepreciation: Any? = null,
+    val accumulatedDepreciation: String? = null,
 
-    
+
     @field:SerializedName("PlanningPlant")
-    val planningPlant: Any? = null,
+    val planningPlant: String? = null,
 
-    
+
     @field:SerializedName("MinorClass")
     var minorClass: String? = null,
 
-    
+
     @field:SerializedName("MinorClassID")
     var minorClassID: String? = null,
 
-    
+
     @field:SerializedName("MinorClassCode")
     var minorClassCode: String? = null,
 
-    
+
     @field:SerializedName("ObjectType")
     val objectType: String? = null,
 
-    
+
     @field:SerializedName("Function")
     val function: String? = null,
 
-    
+
     @field:SerializedName("EquipmentClass")
     var equipmentClass: String? = null,
 
-    
+
     @field:SerializedName("EquipmentClassID")
     var equipmentClassID: String? = null,
 
-    
+
     @field:SerializedName("EquipmentClassCode")
     var equipmentClassCode: String? = null,
 
-    
+
     @field:SerializedName("Plant")
-    val plant: Any? = null,
+    val plant: String? = null,
 
-    
+
     @field:SerializedName("CostCenter")
-    val costCenter: Any? = null,
+    val costCenter: String? = null,
 
-    
+
     @field:SerializedName("SiteType")
     val siteType: String? = null,
 
-    
+
     @field:SerializedName("SAP_Equipment")
     val sAPEquipment: String? = null,
 
-    
+
     @field:SerializedName("FLOC_Code")
     val fLOCCode: String? = null,
 
-    
+
     @field:SerializedName("YearOfInstall")
     val yearOfInstall: String? = null,
 
-    
+
     @field:SerializedName("CreatedOn")
     val createdOn: String? = null,
 
-    
+
     @field:SerializedName("Functional_Loc")
     var functionalLoc: String? = null,
 
-    
+
     @field:SerializedName("Functional_LocID")
     var functionalLocID: String? = null,
 
-    
+
     @field:SerializedName("Functional_LocCode")
     var functionalLocCode: String? = null,
 
@@ -400,35 +417,40 @@ data class PVData(
 
     @field:SerializedName("Storage_Location1")
     var stroageLocation: String? = null,
-    
+
+    @field:SerializedName("StroageLoc")
+    var storageLocationNew: String? = null,
+
+
+    @TypeConverters(Converters::class)
     @field:SerializedName("AssetImages")
     var assetImages: AssetImages = AssetImages(),
 
-    
-    @field:SerializedName("Retirement")
-    val retirement: Any? = null,
 
-    
+    @field:SerializedName("Retirement")
+    val retirement: String? = null,
+
+
     @field:SerializedName("MajorClass")
     var majorClass: String? = null,
 
-    
+
     @field:SerializedName("majorID")
     var majorID: String? = null,
 
-    
+
     @field:SerializedName("majorCode")
     var majorCode: String? = null,
 
-    
+
     @field:SerializedName("ObjectId")
     val objectId: String? = null,
 
-    
+
     @field:SerializedName("Quantity")
     val quantity: String? = null,
 
-    
+
     @field:SerializedName("ModelNo")
     var modelNo: String? = null,
 
@@ -439,32 +461,32 @@ data class PVData(
     @field:SerializedName("AssCondition")
     var assCondition: String? = null,
 
-
+    @TypeConverters(Converters::class)
     @field:SerializedName("Catalogue")
     val catalogue: Catalogue? = null,
 
-    
+
     @field:SerializedName("PlantSection")
-    val plantSection: Any? = null,
+    val plantSection: String? = null,
 
 
-    
+
     @field:SerializedName("NetBook_Value")
-    val netBookValue: Any? = null,
+    val netBookValue: String? = null,
 
-    
+    @TypeConverters(Converters::class)
     @field:SerializedName("AssetBuilding")
-    var assetBuilding: AssetBuilding = AssetBuilding(),
+    var assetBuilding: AssetBuilding? = AssetBuilding(),
 
-    
+
     @field:SerializedName("CompanyCode")
     val companyCode: String? = null,
 
-    
+
     @field:SerializedName("itemType")
     var itemType: String = "Existing",
 
-    
+
     @field:SerializedName("isNewOne")
     var isNewOne: Boolean = false,
 
@@ -474,9 +496,9 @@ data class PVData(
     @field:SerializedName("isSaved")
     var isSaved: Boolean = false,
 
-    
+    @TypeConverters(Converters::class)
     @field:SerializedName("tempbomModel")
-    val bomModel: ArrayList<BOMModel> = ArrayList(),
+    val bomModel: ArrayList<BOMModel>? = arrayListOf(),
 
 
     @field:SerializedName("Sysbal") // yes
@@ -510,13 +532,13 @@ data class PVData(
     var additioninfo: String? = null,
 
 
-
+    @TypeConverters(Converters::class)
     @field:SerializedName("Characteristics")
-    val characteristics: ArrayList<AttributesItem> = ArrayList(),
-
+    val characteristics: ArrayList<AttributesItem>? = arrayListOf(),
 
     @field:SerializedName("BinUpdation")
     var binUpdation: String? = null,
+
 
     @field:SerializedName("Noun")
     var noun: String? = null,
@@ -556,8 +578,10 @@ data class PVData(
     @field:SerializedName("Username") // yes
     val username: String? = null,
 
+
+    @TypeConverters(Converters::class)
     @field:SerializedName("DataCollection")
-    val dataCollection: String? = null,
+    val dataCollection: ArrayList<DataObservations>? = arrayListOf(),
 
     @field:SerializedName("Model")
     var model: String? = null,
@@ -575,29 +599,45 @@ data class PVData(
     @field:SerializedName("category")
     val category: String? = null,
 
+    @TypeConverters(Converters::class)
     @field:SerializedName("Equipment")
-    var equipment: EquipmentItem = EquipmentItem(),
-    var action : String? = null
+    var equipment: EquipmentItem? = EquipmentItem(),
+    var action: String? = null
 )
-
 data class Vendorsuppliers(
-    @field:SerializedName("Manufacture")
-    var manufacture: String? = null,
 
-    @field:SerializedName("PartNo")
-    var partNo: String? = null,
+    @field:SerializedName("Name")
+    var vendorName: String? = null,
 
-    @field:SerializedName("ModelNo")
-    var modelNo: String? = null,
+    @field:SerializedName("Type")
+    var vendorType: String? = null,
 
-    @field:SerializedName("SerialNo")
-    var serialNo: String? = null,
+    @field:SerializedName("RefNo")
+    var referenceNo: String? = null,
 
-    @field:SerializedName("TagNo")
-    var tagNo: String? = null,
+    @field:SerializedName("Refflag")
+    var refFlag: String? = null,
+
+    var isLast: Boolean = false,
+
+    var id : Int = 0
+
 )
 
 data class Observations (
+    @field:SerializedName("Observation")
+    var observation: String="",
+
+    @field:SerializedName("Qty")
+    var qty: String="",
+
+    var isLast: Boolean = false,
+
+    var id : Int = -1
+)
+
+
+data class DataObservations (
     @field:SerializedName("Observation")
     var observation: String? = null,
 
@@ -606,7 +646,7 @@ data class Observations (
 
     var isLast: Boolean = false,
 
-    var id : Int = 0
+    var id : Int = -1
 )
 
 
@@ -616,7 +656,7 @@ data class PVuser(
     var userId: String? = null,
 
     @field:SerializedName("UpdatedOn")
-    val updatedOn: String? = null,
+    var updatedOn: String? = null,
 
     @field:SerializedName("Name")
     var name: String? = null

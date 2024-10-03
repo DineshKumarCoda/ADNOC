@@ -60,6 +60,7 @@ dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.5.0'
     implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.5.0'
     implementation 'androidx.navigation:navigation-fragment-ktx:2.5.0'
     implementation 'androidx.navigation:navigation-ui-ktx:2.5.0'
     implementation 'nl.psdcompany:duo-navigation-drawer:3.0.0'
@@ -80,6 +81,8 @@ dependencies {
 
     // Kotlin Extensions and Coroutine support for Room
     implementation "androidx.room:room-ktx:2.4.2"
+
+    implementation "androidx.sqlite:sqlite:2.1.0"
 
     implementation 'android.arch.persistence.room:runtime:1.0.0'
     annotationProcessor 'android.arch.persistence.room:compiler:1.0.0'
@@ -166,4 +169,5 @@ dependencies {
 
 
     implementation 'de.hdodenhof:circleimageview:3.1.0'
+
 }

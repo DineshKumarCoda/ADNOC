@@ -57,9 +57,12 @@ class CompletedReportAdapter(
                     binding.idDescription.text="Material Dec :"
                     binding.oldTagNoDiscription.text="S.Location :"
 
-                    binding.oldTagText.text = this.assetNo
-                    binding.ideqpno.text = this.stroageBin
-                    binding.idDescriptionContent.text = this.equipmentDesc
+                    binding.oldTagText.text = this.sapcode
+//                    binding.ideqpno.text = this.stroageBin
+                    if (this.dataCollection!!.isNotEmpty()){
+                        binding.ideqpno.text = this.dataCollection[0].observation
+                    }
+                    binding.idDescriptionContent.text = this.materialDesc
                     binding.oldTagNoValue.text = this.stroageLocation
                 }
 
@@ -89,7 +92,6 @@ class CompletedReportAdapter(
                         mList.set(pos, selectedData)
                         notifyItemChanged(pos)
                     } else {
-
                         val selectedData = mList[pos]
                         if (selectedData.isSelected) {
                             selectedData.isSelected = false

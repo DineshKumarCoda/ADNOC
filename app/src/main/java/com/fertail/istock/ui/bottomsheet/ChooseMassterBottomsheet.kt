@@ -41,8 +41,7 @@ class ChooseMassterBottomsheet(
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
+        savedInstanceState: Bundle?): View {
         _binding = BottomSheetFunctionalBinding.inflate(inflater, container, false)
 
         binding.progressbar.visibility = View.VISIBLE

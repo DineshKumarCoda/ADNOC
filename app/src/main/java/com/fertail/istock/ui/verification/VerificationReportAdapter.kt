@@ -11,7 +11,7 @@ import com.fertail.istock.ui.ReportClickListener
 
 
 class VerificationReportAdapter(
-    private val mList: List<PVData>,
+    private val mList: ArrayList<PVData>,
     private val listener: ReportClickListener, ) :
     RecyclerView.Adapter<VerificationReportAdapter.ViewHolder>(), Constant {
 
@@ -23,11 +23,13 @@ class VerificationReportAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         with(holder) {
             with(mList[position]) {
-                binding.oldTagText.text = this.assetNo
-                binding.ideqpno.text = this.stroageBin
-                binding.oldTagNoValue.text = this.stroageLocation
-                binding.idDescriptionContent.text = this.equipmentDesc
-                binding.legacyCodeValue.text=this.legacyItemCode
+                binding.oldTagText.text = this.sapcode
+                if (this.dataCollection!!.isNotEmpty()){
+                    binding.oldTagNoValue.text = this.dataCollection[0].observation
+                }
+                binding.legacyCodeValue.text = this.storageLocationNew
+                binding.idDescriptionContent.text = this.materialDesc
+//                binding.legacyCodeValue.text=this.legacyItemCode
 
                 binding.baseCardview.setOnClickListener {
                     val itemselected = mList[position]

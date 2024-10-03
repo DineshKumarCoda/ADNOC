@@ -40,8 +40,7 @@ class GetAllMasterViewModel @Inject constructor(private val database : ProjectDe
             pageSize = 100,
             enablePlaceholders = false,
             initialLoadSize = 100
-        ),
-    ) {
+        ),) {
         MasterPagingSource(database, queryTxt)
     }.flow.cachedIn(viewModelScope)
 
@@ -62,7 +61,6 @@ class GetAllMasterViewModel @Inject constructor(private val database : ProjectDe
                 } else {
                     onError("Error : ${response.message()} ")
                 }
-
             }
         }
     }

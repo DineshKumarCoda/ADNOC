@@ -21,6 +21,6 @@ class GenericRecyclerAdapter <T> : RecyclerView.Adapter<BaseViewHolder<T>>(){
     }
 
     override fun getItemCount(): Int {
-        return listOfItems!!.size
+        return listOfItems?.size ?: 0
     }
 }

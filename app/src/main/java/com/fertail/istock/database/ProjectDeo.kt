@@ -10,6 +10,13 @@ import kotlinx.coroutines.flow.Flow
 public interface ProjectDeo {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAllPvData(data: List<PVData>)
+
+
+    @Query("SELECT * FROM PVData WHERE id = :id")
+    suspend fun getPvDataById(id: Int): PVData?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertDictionary(dictionary: List<AttributesItem>)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
@@ -37,6 +44,12 @@ public interface ProjectDeo {
     fun observeAllDictionary(): Flow<List<NounTable>>
 
 
+    @Query("SELECT * FROM PVData ORDER BY id DESC LIMIT 100")
+    fun getAllPvData(): Flow<List<PVData>>
+
+    @Query("SELECT COUNT(*) FROM PVData")
+    suspend fun getPVDataCount(): Int
+
     @Query("SELECT * from AttributesItem WHERE Noun = :noune ORDER BY modifier ASC" )
     fun getModifier(noune : String): List<AttributesItem>
 
@@ -50,6 +63,11 @@ public interface ProjectDeo {
 
     @Query("SELECT * FROM NounTable WHERE noun LIKE '%' || :noun || '%' ORDER BY noun ASC LIMIT :limit OFFSET :offset")
     suspend fun getNoun(limit: Int, offset: Int, noun: String): List<NounTable>
+
+
+    @Query("SELECT * FROM PVData WHERE itemcode LIKE '%' || :query || '%' OR sapcode LIKE '%' || :query || '%' OR materialDesc LIKE '%' || :query || '%' OR stroageBin LIKE '%' || :query || '%' OR storageLocationNew LIKE '%' || :query || '%' OR legacyItemCode LIKE '%' || :query || '%' LIMIT :limit OFFSET :offset")
+    suspend fun getNewPvData(limit: Int, offset: Int, query: String): List<PVData>
+
 
 
     @Query("SELECT * FROM AllMasterItem WHERE fARId LIKE '%' || :noun || '%' ORDER BY fARId ASC LIMIT :limit OFFSET :offset")

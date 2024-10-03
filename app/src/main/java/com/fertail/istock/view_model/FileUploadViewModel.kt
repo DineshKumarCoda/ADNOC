@@ -37,10 +37,16 @@ class FileUploadViewModel : ViewModel(), Constant {
 //    val newKey = "bmRZIxWEIWWahPAMF1TC416ghciZc3f3hBf3Rlj0"
 //    val newDownloadableURL = "https://d1tmzlpsck2wsh.cloudfront.net/"
 //
-    val newurl = "https://w6z8s5dwce.execute-api.me-south-1.amazonaws.com/dev/upload"
-    val newKey = "Pw3IgcUkno9xGTf3VtUBn2Gmi9rKA3Sb7Fh8liIH"
-    val newDownloadableURL = "https://d30f70hjt97rz5.cloudfront.net/"
+//    val newurl = "https://w6z8s5dwce.execute-api.me-south-1.amazonaws.com/dev/upload"
+//    val newKey = "Pw3IgcUkno9xGTf3VtUBn2Gmi9rKA3Sb7Fh8liIH"
+//    val newDownloadableURL = "https://d30f70hjt97rz5.cloudfront.net/"
 
+
+    // -------------------------- new update for(30.09.2024) -------------------------------
+
+    val newurl="https://58oj0tbv14.execute-api.ap-south-1.amazonaws.com/dev/upload"
+    val newKey="hoIyS18C0E4X72fgS9u6S6ErJs6Y5Rnx4IXrDC3c"
+    val newDownloadableURL = "https://d1rxli0128c69k.cloudfront.net/"
 
     val newurl_wcb = "https://i0fxakkk4e.execute-api.ap-south-1.amazonaws.com/dev/upload"
     val newKey_wcb = "2ojFIeiOcG3sZq8jpAPvw5t4IzH7yqtG4Ili126W"

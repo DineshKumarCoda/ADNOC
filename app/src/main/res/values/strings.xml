@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Jig</string>
+    <string name="app_name">JIGPC</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="nav_header_title">Android Studio</string>
@@ -13,6 +13,8 @@
     <string name="menu_Profile">My Profile</string>
     <string name="menu_verification">Verification</string>
     <string name="menu_physical_verification">Physical Verification</string>
+    <string name="menu_New_verification">New Verification</string>
+    <string name="menu_re_verification">ReAssigned Verification</string>
     <string name="menu_report">Report</string>
     <string name="menu_help">Help</string>
     <string name="menu_stock_take">Stock Take</string>
@@ -59,6 +61,7 @@
     <string name="select">Select</string>
     <string name="specification">Specification</string>
     <string name="type_here">Type here</string>
+    <string name="select_here">Select here</string>
     <string name="done">Done</string>
     <string name="upload_photo">Upload Photos</string>
     <string name="upload">Upload</string>
@@ -115,6 +118,7 @@
 
     <string name="assigned_item">Assigned Items</string>
     <string name="completed_item">Completed Items</string>
+    <string name="re_assigned_item">ReAssigned Items</string>
     <string name="pending_item">Pending Items</string>
     <string name="new_item">Newly Created</string>
     <string name="my_account">My Account</string>

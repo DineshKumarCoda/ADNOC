@@ -29,7 +29,7 @@
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/idPhysicalObservation"
                 style="@style/edittext_style"
-                android:hint="@string/type_here"
+                android:hint="@string/select_here"
                 android:textColor="@color/text_photo_color"
                 android:textSize="@dimen/_11ssp" />
 
@@ -59,7 +59,7 @@
                 android:id="@+id/idNoOfItemExpired"
                 style="@style/edittext_style_without_drawable"
                 android:hint="@string/type_here"
-                android:inputType="textCapCharacters|textNoSuggestions"
+                android:inputType="number"
                 android:textColor="@color/text_photo_color"
                 android:textSize="@dimen/_11ssp" />
 

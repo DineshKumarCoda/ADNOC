@@ -508,11 +508,11 @@ class LocationFragment : BaseFragment(), actionSelected {
 
     private fun continueClicked() {
 
-        VerificationDetailsActivity.mPVData.gIS.lattitudeStart = binding.lat1.text.toString()
-        VerificationDetailsActivity.mPVData.gIS.longitudeStart = binding.lan1.text.toString()
+        VerificationDetailsActivity.mPVData.gIS!!.lattitudeStart = binding.lat1.text.toString()
+        VerificationDetailsActivity.mPVData.gIS!!.longitudeStart = binding.lan1.text.toString()
 
-        VerificationDetailsActivity.mPVData.gIS.lattitudeEnd = binding.lat2.text.toString()
-        VerificationDetailsActivity.mPVData.gIS.longitudeEnd = binding.lan2.text.toString()
+        VerificationDetailsActivity.mPVData.gIS!!.lattitudeEnd = binding.lat2.text.toString()
+        VerificationDetailsActivity.mPVData.gIS!!.longitudeEnd = binding.lan2.text.toString()
 
         findNavController().navigate(R.id.action_nav_bom)
 

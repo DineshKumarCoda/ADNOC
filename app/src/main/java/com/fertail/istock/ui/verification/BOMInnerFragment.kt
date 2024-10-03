@@ -104,10 +104,10 @@ class BOMInnerFragment(val position: Int) : BaseFragment(), actionSelected {
                                             addBOMImage -> {
 
                                                 if (resources.getBoolean(R.bool.isTablet)) {
-                                                    VerificationDetailsActivity.mPVData.bomModel[position].bOMImg =
+                                                    VerificationDetailsActivity.mPVData.bomModel!![position].bOMImg =
                                                         it!!.absolutePath
                                                 } else {
-                                                    VerificationDetailsMobileActivity.mPVData.bomModel[position].bOMImg =
+                                                    VerificationDetailsMobileActivity.mPVData.bomModel!![position].bOMImg =
                                                         it!!.absolutePath
                                                 }
 
@@ -118,10 +118,10 @@ class BOMInnerFragment(val position: Int) : BaseFragment(), actionSelected {
                                             addOldTagImage -> {
 
                                                 if (resources.getBoolean(R.bool.isTablet)) {
-                                                    VerificationDetailsActivity.mPVData.bomModel[position].oldTagImg =
+                                                    VerificationDetailsActivity.mPVData.bomModel!![position].oldTagImg =
                                                         it!!.absolutePath
                                                 } else {
-                                                    VerificationDetailsMobileActivity.mPVData.bomModel[position].oldTagImg =
+                                                    VerificationDetailsMobileActivity.mPVData.bomModel!![position].oldTagImg =
                                                         it!!.absolutePath
                                                 }
 
@@ -130,10 +130,10 @@ class BOMInnerFragment(val position: Int) : BaseFragment(), actionSelected {
 
                                             addNewBarcodeImage -> {
                                                 if (resources.getBoolean(R.bool.isTablet)) {
-                                                    VerificationDetailsActivity.mPVData.bomModel[position].barCodeImg =
+                                                    VerificationDetailsActivity.mPVData.bomModel!![position].barCodeImg =
                                                         it!!.absolutePath
                                                 } else {
-                                                    VerificationDetailsMobileActivity.mPVData.bomModel[position].barCodeImg =
+                                                    VerificationDetailsMobileActivity.mPVData.bomModel!![position].barCodeImg =
                                                         it!!.absolutePath
                                                 }
 
@@ -144,10 +144,10 @@ class BOMInnerFragment(val position: Int) : BaseFragment(), actionSelected {
                                             addnameplateImage -> {
 
                                                 if (resources.getBoolean(R.bool.isTablet)) {
-                                                    VerificationDetailsActivity.mPVData.bomModel[position].namePlateImg =
+                                                    VerificationDetailsActivity.mPVData.bomModel!![position].namePlateImg =
                                                         it!!.absolutePath
                                                 } else {
-                                                    VerificationDetailsMobileActivity.mPVData.bomModel[position].namePlateImg =
+                                                    VerificationDetailsMobileActivity.mPVData.bomModel!![position].namePlateImg =
                                                         it!!.absolutePath
                                                 }
                                                 loadnamePlateImage()
@@ -179,9 +179,9 @@ class BOMInnerFragment(val position: Int) : BaseFragment(), actionSelected {
         val tempArray: ArrayList<String> = ArrayList()
 
         if (resources.getBoolean(R.bool.isTablet)) {
-            VerificationDetailsActivity.mPVData.bomModel[position].bOMImg?.let { tempArray.add(it) }
+            VerificationDetailsActivity.mPVData.bomModel!![position].bOMImg?.let { tempArray.add(it) }
         } else {
-            VerificationDetailsMobileActivity.mPVData.bomModel[position].bOMImg?.let {
+            VerificationDetailsMobileActivity.mPVData.bomModel!![position].bOMImg?.let {
                 tempArray.add(
                     it
                 )
@@ -196,11 +196,11 @@ class BOMInnerFragment(val position: Int) : BaseFragment(), actionSelected {
         val tempArray: ArrayList<String> = ArrayList()
 
         if (resources.getBoolean(R.bool.isTablet)) {
-            VerificationDetailsActivity.mPVData.bomModel[position].namePlateImg?.let {
+            VerificationDetailsActivity.mPVData.bomModel!![position].namePlateImg?.let {
                 tempArray.add(it)
             }
         } else {
-            VerificationDetailsMobileActivity.mPVData.bomModel[position].namePlateImg?.let {
+            VerificationDetailsMobileActivity.mPVData.bomModel!![position].namePlateImg?.let {
                 tempArray.add(it)
             }
         }
@@ -216,11 +216,11 @@ class BOMInnerFragment(val position: Int) : BaseFragment(), actionSelected {
         val tempArray: ArrayList<String> = ArrayList()
 
         if (resources.getBoolean(R.bool.isTablet)) {
-            VerificationDetailsActivity.mPVData.bomModel[position].oldTagImg?.let {
+            VerificationDetailsActivity.mPVData.bomModel!![position].oldTagImg?.let {
                 tempArray.add(it)
             }
         } else {
-            VerificationDetailsMobileActivity.mPVData.bomModel[position].oldTagImg?.let {
+            VerificationDetailsMobileActivity.mPVData.bomModel!![position].oldTagImg?.let {
                 tempArray.add(it)
             }
         }
@@ -239,11 +239,11 @@ class BOMInnerFragment(val position: Int) : BaseFragment(), actionSelected {
         val tempArray: ArrayList<String> = ArrayList()
 
         if (resources.getBoolean(R.bool.isTablet)) {
-            VerificationDetailsActivity.mPVData.bomModel[position].barCodeImg?.let {
+            VerificationDetailsActivity.mPVData.bomModel!![position].barCodeImg?.let {
                 tempArray.add(it)
             }
         } else {
-            VerificationDetailsMobileActivity.mPVData.bomModel[position].barCodeImg?.let {
+            VerificationDetailsMobileActivity.mPVData.bomModel!![position].barCodeImg?.let {
                 tempArray.add(it)
             }
         }
@@ -275,9 +275,9 @@ class BOMInnerFragment(val position: Int) : BaseFragment(), actionSelected {
     private fun updateData() {
 
         val temData = if (resources.getBoolean(R.bool.isTablet)) {
-            VerificationDetailsActivity.mPVData.bomModel[position]
+            VerificationDetailsActivity.mPVData.bomModel!![position]
         } else {
-            VerificationDetailsMobileActivity.mPVData.bomModel[position]
+            VerificationDetailsMobileActivity.mPVData.bomModel!![position]
         }
         binding.edtNewTagNo.setText(temData.tagNo)
         binding.bomuniqueValuetwoTv.setText(temData.bOMName)
@@ -339,9 +339,9 @@ class BOMInnerFragment(val position: Int) : BaseFragment(), actionSelected {
                                 binding.newTagText.text = action
 
                                 if (resources.getBoolean(R.bool.isTablet)) {
-                                    VerificationDetailsActivity.mPVData.bomModel[position].barcode = action
+                                    VerificationDetailsActivity.mPVData.bomModel!![position].barcode = action
                                 } else {
-                                    VerificationDetailsMobileActivity.mPVData.bomModel[position].barcode = action
+                                    VerificationDetailsMobileActivity.mPVData.bomModel!![position].barcode = action
                                 }
                             }
 
@@ -366,9 +366,9 @@ class BOMInnerFragment(val position: Int) : BaseFragment(), actionSelected {
                                 binding.oldTagNoValue.text = action
 
                                 if (resources.getBoolean(R.bool.isTablet)) {
-                                    VerificationDetailsActivity.mPVData.bomModel[position].oldTag = action
+                                    VerificationDetailsActivity.mPVData.bomModel!![position].oldTag = action
                                 } else {
-                                    VerificationDetailsMobileActivity.mPVData.bomModel[position].oldTag = action
+                                    VerificationDetailsMobileActivity.mPVData.bomModel!![position].oldTag = action
                                 }
                             }
 
@@ -528,9 +528,9 @@ class BOMInnerFragment(val position: Int) : BaseFragment(), actionSelected {
             if (type.equals("edtNewTagNo")) {
 
                 if (boolean) {
-                    VerificationDetailsActivity.mPVData.bomModel[position].tagNo = p0.toString()
+                    VerificationDetailsActivity.mPVData.bomModel!![position].tagNo = p0.toString()
                 } else {
-                    VerificationDetailsMobileActivity.mPVData.bomModel[position].tagNo =
+                    VerificationDetailsMobileActivity.mPVData.bomModel!![position].tagNo =
                         p0.toString()
                 }
             }
@@ -538,26 +538,26 @@ class BOMInnerFragment(val position: Int) : BaseFragment(), actionSelected {
             if (type.equals("bomuniqueValuetwoTv")) {
 
                 if (boolean) {
-                    VerificationDetailsActivity.mPVData.bomModel[position].bOMName = p0.toString()
+                    VerificationDetailsActivity.mPVData.bomModel!![position].bOMName = p0.toString()
                 } else {
-                    VerificationDetailsMobileActivity.mPVData.bomModel[position].bOMName =
+                    VerificationDetailsMobileActivity.mPVData.bomModel!![position].bOMName =
                         p0.toString()
                 }
             }
 
             if (type.equals("qtyValue")) {
                 if (boolean) {
-                    VerificationDetailsActivity.mPVData.bomModel[position].qty = p0.toString()
+                    VerificationDetailsActivity.mPVData.bomModel!![position].qty = p0.toString()
                 } else {
-                    VerificationDetailsMobileActivity.mPVData.bomModel[position].qty = p0.toString()
+                    VerificationDetailsMobileActivity.mPVData.bomModel!![position].qty = p0.toString()
                 }
             }
 
             if (type.equals("uomValue")) {
                 if (boolean) {
-                    VerificationDetailsActivity.mPVData.bomModel[position].uOM = p0.toString()
+                    VerificationDetailsActivity.mPVData.bomModel!![position].uOM = p0.toString()
                 } else {
-                    VerificationDetailsMobileActivity.mPVData.bomModel[position].uOM = p0.toString()
+                    VerificationDetailsMobileActivity.mPVData.bomModel!![position].uOM = p0.toString()
                 }
             }
 
@@ -574,9 +574,9 @@ class BOMInnerFragment(val position: Int) : BaseFragment(), actionSelected {
                         addBOMImage -> {
 
                             if (resources.getBoolean(R.bool.isTablet)) {
-                                VerificationDetailsActivity.mPVData.bomModel[position].bOMImg = it
+                                VerificationDetailsActivity.mPVData.bomModel!![position].bOMImg = it
                             } else {
-                                VerificationDetailsMobileActivity.mPVData.bomModel[position].bOMImg =
+                                VerificationDetailsMobileActivity.mPVData.bomModel!![position].bOMImg =
                                     it
                             }
 
@@ -587,10 +587,10 @@ class BOMInnerFragment(val position: Int) : BaseFragment(), actionSelected {
                         addOldTagImage -> {
 
                             if (resources.getBoolean(R.bool.isTablet)) {
-                                VerificationDetailsActivity.mPVData.bomModel[position].oldTagImg =
+                                VerificationDetailsActivity.mPVData.bomModel!![position].oldTagImg =
                                     it
                             } else {
-                                VerificationDetailsMobileActivity.mPVData.bomModel[position].oldTagImg =
+                                VerificationDetailsMobileActivity.mPVData.bomModel!![position].oldTagImg =
                                     it
                             }
 
@@ -599,10 +599,10 @@ class BOMInnerFragment(val position: Int) : BaseFragment(), actionSelected {
 
                         addNewBarcodeImage -> {
                             if (resources.getBoolean(R.bool.isTablet)) {
-                                VerificationDetailsActivity.mPVData.bomModel[position].barCodeImg =
+                                VerificationDetailsActivity.mPVData.bomModel!![position].barCodeImg =
                                     it
                             } else {
-                                VerificationDetailsMobileActivity.mPVData.bomModel[position].barCodeImg =
+                                VerificationDetailsMobileActivity.mPVData.bomModel!![position].barCodeImg =
                                     it
                             }
 
@@ -613,10 +613,10 @@ class BOMInnerFragment(val position: Int) : BaseFragment(), actionSelected {
                         addnameplateImage -> {
 
                             if (resources.getBoolean(R.bool.isTablet)) {
-                                VerificationDetailsActivity.mPVData.bomModel[position].namePlateImg =
+                                VerificationDetailsActivity.mPVData.bomModel!![position].namePlateImg =
                                     it
                             } else {
-                                VerificationDetailsMobileActivity.mPVData.bomModel[position].namePlateImg =
+                                VerificationDetailsMobileActivity.mPVData.bomModel!![position].namePlateImg =
                                     it
                             }
                             loadnamePlateImage()
@@ -698,9 +698,9 @@ class BOMInnerFragment(val position: Int) : BaseFragment(), actionSelected {
         if (mAction.equals(addnameplateImage)) {
 
             if (resources.getBoolean(R.bool.isTablet)) {
-                VerificationDetailsActivity.mPVData.bomModel[position].namePlateText = tempText
+                VerificationDetailsActivity.mPVData.bomModel!![position].namePlateText = tempText
             } else {
-                VerificationDetailsMobileActivity.mPVData.bomModel[position].namePlateText =
+                VerificationDetailsMobileActivity.mPVData.bomModel!![position].namePlateText =
                     tempText
             }
 

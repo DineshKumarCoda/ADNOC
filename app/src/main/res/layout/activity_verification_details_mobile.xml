@@ -242,7 +242,7 @@
                         app:layout_constraintLeft_toLeftOf="parent"
                         app:layout_constraintRight_toRightOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/tarDropDown"
-                        tools:visibility="visible.">
+                        tools:visibility="gone">
 
 
                         <LinearLayout
@@ -3261,7 +3261,7 @@
                         app:layout_constraintLeft_toLeftOf="parent"
                         app:layout_constraintRight_toRightOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/fourth_drop_down"
-                        tools:visibility="gone">
+                        tools:visibility="visible.">
 
                         <View
                             android:id="@+id/splitline3"

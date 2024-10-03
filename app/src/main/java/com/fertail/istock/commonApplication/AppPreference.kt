@@ -19,8 +19,10 @@ class AppPreference @Inject constructor(context: Context) {
         private val _KEY_USER_PASSWORD = "_KEY_USER_PASSWORD"
         private val _KEY_USER_ID = "_KEY_USER_ID"
         private val _KEY_All_Master = "KEY_All_Master"
+        private val _KEY_All_PvData = "KEY_All_PvData"
         private val _KEY_USER_DETAILS = "_KEY_USER_DETAILS"
         private val _KEY_PVData_master = "_KEY_PVData_master"
+        private val _KEY_PVData_count = "_KEY_PVData_count"
         private val _KEY_BOM_List = "_KEY_BOM_List"
         private val _KEY_SITE_MAster = "_KEY_SITE_MAster"
         private val _LocationHierarchy = "LocationHierarchy"
@@ -54,6 +56,10 @@ class AppPreference @Inject constructor(context: Context) {
 
         preference.edit().clear().apply()
         preference.edit().commit()
+    }
+
+    fun clearLoginId(){
+        preference.edit().putBoolean(_KEY_IS_LOGGED_IN, false).apply()
     }
 
     var KEY_ACCESS_TOKEN: String
@@ -111,13 +117,6 @@ class AppPreference @Inject constructor(context: Context) {
         }
 
 
-    var KEY_PVData: String
-        set(value) {
-            preference.edit().putString(_KEY_PVData, value).apply()
-        }
-        get() {
-            return preference.getString(_KEY_PVData, "")!!
-        }
 
     var KEY_PVData_Completed_Item: String
         set(value) {
@@ -144,12 +143,38 @@ class AppPreference @Inject constructor(context: Context) {
             return preference.getString(_KEY_All_Master, "")!!
         }
 
+
+    var KEY_All_PVData: String
+        set(value) {
+            preference.edit().putString(_KEY_All_PvData, value).apply()
+        }
+        get() {
+            return preference.getString(_KEY_All_PvData, "")!!
+        }
+
     var KEY_PVData_master: String
         set(value) {
             preference.edit().putString(_KEY_PVData_master, value).apply()
         }
         get() {
             return preference.getString(_KEY_PVData_master, "")!!
+        }
+
+    var KEY_PVData_Count: Int
+        set(value) {
+            preference.edit().putInt(_KEY_PVData_count, value).apply()
+        }
+        get() {
+            return preference.getInt(_KEY_PVData_count, 0)
+        }
+
+
+    var KEY_PVData: String
+        set(value) {
+            preference.edit().putString(_KEY_PVData, value).apply()
+        }
+        get() {
+            return preference.getString(_KEY_PVData, "")!!
         }
 
     var KEY_BOM_List: String

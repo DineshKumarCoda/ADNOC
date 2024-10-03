@@ -81,7 +81,6 @@ class GetNounViewModel @Inject constructor(private val database : ProjectDeo) : 
             item.addAll(it)
         }
         showLoading.postValue(false)
-
         return item
     }
 

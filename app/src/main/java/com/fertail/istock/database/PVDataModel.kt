@@ -19,14 +19,10 @@ class PVDataModel @Inject constructor(context: Context) {
 
     init {
         mJSon = iStockApplication.appPreference.KEY_PVData
-
         if (!mJSon.equals("")) {
-
             val gson = Gson()
             val myType = object : TypeToken<ArrayList<PVData>>() {}.type
             data = gson.fromJson<ArrayList<PVData>>(mJSon, myType)
-
         }
-
     }
 }
