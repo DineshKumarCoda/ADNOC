@@ -83,9 +83,7 @@ class CompletedReportAdapter(
                 }
                 binding.selectItem.tag = position
                 binding.selectItem.setOnClickListener {
-
                     val pos = binding.selectItem.tag as Int
-
                     if (mList.filter { s -> (s.isSelected) }.size < 10) {
                         val selectedData = mList[pos]
                         selectedData.isSelected = !selectedData.isSelected

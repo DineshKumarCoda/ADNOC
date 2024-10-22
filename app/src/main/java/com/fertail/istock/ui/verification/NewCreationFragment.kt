@@ -3,56 +3,37 @@ package com.fertail.istock.ui.verification
 import android.Manifest
 import android.content.DialogInterface
 import android.os.Bundle
-import android.text.Editable
-import android.text.TextWatcher
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.fertail.istock.*
 import com.fertail.istock.activity.DashboardActivity
-import com.fertail.istock.activity.ItemSelectedForNoune
 import com.fertail.istock.activity.VerificationDetailsMobileActivity
 import com.fertail.istock.activity.VerificationDetailsNewActivity
 import com.fertail.istock.commonApplication.CommonInterface
 import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.databinding.FragmentNewcreationBinding
 
-import com.fertail.istock.databinding.FragmentVerificationBinding
 import com.fertail.istock.model.*
-import com.fertail.istock.pagingPvData.VerificationReportAdapterNew
 import com.fertail.istock.ui.BaseFragment
 import com.fertail.istock.ui.ReportClickListener
-import com.fertail.istock.ui.bottomsheet.ChooseMassterBottomsheet
-import com.fertail.istock.ui.bottomsheet.FunctionalLocationChooseBottomsheet
-import com.fertail.istock.ui.verification.adapter.MainLoadStateAdapter
-import com.fertail.istock.ui.verification.adapter.PagingAdapter
 import com.fertail.istock.util.CommonUtils
 import com.fertail.istock.util.SessionManager
-import com.fertail.istock.view_model.GetAllMasterViewModel
 import com.fertail.istock.view_model.PVDataViewModel
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.gun0912.tedpermission.PermissionListener
 import com.gun0912.tedpermission.normal.TedPermission
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
 import java.text.SimpleDateFormat
 import java.util.*
-import javax.inject.Inject
 import kotlin.collections.ArrayList
 
 
@@ -74,7 +55,6 @@ class NewCreationFragment  : BaseFragment(), ReportClickListener {
         container: ViewGroup?,
         savedInstanceState: Bundle?): View {
         _binding = FragmentNewcreationBinding.inflate(inflater, container, false)
-
         viewModel = ViewModelProvider(this)[PVDataViewModel::class.java]
         session = SessionManager(context!!)
         data=iStockApplication.pvDataModel.data
@@ -92,7 +72,7 @@ class NewCreationFragment  : BaseFragment(), ReportClickListener {
         } else {
             binding.toolbarVerification.selectIv!!.setImageResource(R.drawable.non_select_icon)
         }
-        refreshData()
+        initRecyclerView(data)
     }
 
 
@@ -104,10 +84,6 @@ class NewCreationFragment  : BaseFragment(), ReportClickListener {
     override fun onDestroyView() {
         super.onDestroyView()
         EventBus.getDefault().unregister(this)
-    }
-
-    private fun refreshData() {
-        adapter.notifyDataSetChanged()
     }
 
 
@@ -166,7 +142,7 @@ class NewCreationFragment  : BaseFragment(), ReportClickListener {
                         if (!isMaterialSelected) {
                             VerificationDetailsMobileActivity.start(requireContext(), data)
                         } else {
-                            VerificationDetailsNewActivity.start(requireContext(), data)
+                            VerificationDetailsNewActivity.start(requireContext(), data,"New")
                         }
                     }
 
@@ -175,8 +151,7 @@ class NewCreationFragment  : BaseFragment(), ReportClickListener {
                 .setDeniedMessage("If you reject permission,you can not use this service\n\nPlease turn on permissions at [Setting] > [Permission]")
                 .setPermissions(
                     Manifest.permission.ACCESS_COARSE_LOCATION,
-                    Manifest.permission.ACCESS_FINE_LOCATION
-                )
+                    Manifest.permission.ACCESS_FINE_LOCATION)
                 .check()
 
         } else {
@@ -186,15 +161,13 @@ class NewCreationFragment  : BaseFragment(), ReportClickListener {
                         val gson = Gson()
                         val myType = object : TypeToken<UserDetailsResponse>() {}.type
                         val userDetailsResponse = gson.fromJson<UserDetailsResponse>(
-                            iStockApplication.appPreference.KEY_USER_DETAILS, myType
-                        )
+                            iStockApplication.appPreference.KEY_USER_DETAILS, myType)
 
 
                         val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZ")
                         val currentDate = sdf.format(Date())
                         System.out.println(" C DATE is  $currentDate")
 
-//                        data.remarks = "Asset Not Available"
                         data.isSaved = true
                         data.mVerificateionDate = currentDate
                         data.mVerifiedBy = userDetailsResponse.userid
@@ -236,14 +209,12 @@ class NewCreationFragment  : BaseFragment(), ReportClickListener {
                         val gson = Gson()
                         val myType = object : TypeToken<UserDetailsResponse>() {}.type
                         val userDetailsResponse = gson.fromJson<UserDetailsResponse>(
-                            iStockApplication.appPreference.KEY_USER_DETAILS,
-                            myType
-                        )
+                            iStockApplication.appPreference.KEY_USER_DETAILS, myType)
 
                         val updatedCountries = it.map { country ->
                             country.apply {
-                                lanId = "1" // Set lanId = 1 for new items
-                                sapcode =generateRandomItemCode()
+                                lanId = "NEW" // Set lanId = New for new items
+                                itemcode =generateRandomItemCode()
                                 assetNo = System.currentTimeMillis().toString()
                                 pVuser = PVuser().apply {
                                     userId = userDetailsResponse.userid
@@ -268,7 +239,7 @@ class NewCreationFragment  : BaseFragment(), ReportClickListener {
             })
 
             viewModel.showError.observe(viewLifecycleOwner, Observer { isError ->
-                Toast.makeText(requireContext(), isError, Toast.LENGTH_SHORT).show()
+//                Toast.makeText(requireContext(), isError, Toast.LENGTH_SHORT).show()
             })
 
             viewModel.showLoading.observe(viewLifecycleOwner, Observer { isLoading ->
@@ -285,7 +256,7 @@ class NewCreationFragment  : BaseFragment(), ReportClickListener {
     private fun generateRandomItemCode(): String {
         val random = Random()
         val randomNumber = random.nextInt(90000) + 10000 // Generate a random number between 10000 and 99999
-        return "New$randomNumber" // Return the item code with the "New" prefix
+        return "NEW$randomNumber" // Return the item code with the "New" prefix
     }
 
 }

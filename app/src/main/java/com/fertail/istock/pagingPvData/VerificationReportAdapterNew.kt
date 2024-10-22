@@ -1,11 +1,15 @@
 package com.fertail.istock.pagingPvData
 
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
 import androidx.paging.PagingDataAdapter
-
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
+import com.fertail.istock.R
 import com.fertail.istock.commonApplication.Constant
 import com.fertail.istock.databinding.ItemReportNewBinding
 import com.fertail.istock.model.PVData
@@ -30,8 +34,26 @@ class VerificationReportAdapterNew(
         fun bind(data: PVData) {
             binding.oldTagText.text = data.sapcode
             val observation = data.dataCollection?.firstOrNull()?.observation
-            binding.oldTagNoValue.text = observation ?: "No observations available"
-            binding.legacyCodeValue.text = data.storageLocationNew
+            binding.oldTagNoValue.text = observation ?: ""
+
+            val statusText = "Status : ${data.pvStatus}"
+            val spannable = SpannableString(statusText)
+            if (data.pvStatus!!.isNotEmpty()) {
+                val startIndex = statusText.indexOf(data.pvStatus!!)
+                val endIndex = startIndex + data.pvStatus!!.length
+
+                val color = when (data.pvStatus) {
+                    "Completed" -> ContextCompat.getColor(binding.root.context, R.color.dark_green)  // Red for Completed
+                    "Pending" -> ContextCompat.getColor(binding.root.context, R.color.text_red)  // Green for Pending
+                    else -> ContextCompat.getColor(binding.root.context, R.color.black_color)  // Default color if needed
+                }
+
+                val colorSpan = ForegroundColorSpan(color)
+                spannable.setSpan(colorSpan, startIndex, endIndex, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+
+//            binding.oldTagNoDiscription.text ="Status : "+ data.pvStatus
+            binding.oldTagNoDiscription.text = spannable
             binding.idDescriptionContent.text = data.materialDesc
 
             // Set click listeners
@@ -44,6 +66,8 @@ class VerificationReportAdapterNew(
             }
         }
     }
+
+
 
     // DiffUtil callback for efficient updates
     class PVDataDiffCallback : DiffUtil.ItemCallback<PVData>() {

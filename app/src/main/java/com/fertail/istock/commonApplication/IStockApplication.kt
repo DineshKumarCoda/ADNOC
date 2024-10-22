@@ -20,7 +20,6 @@ import java.io.File
 
 @HiltAndroidApp
 class iStockApplication : Application() {
-
     private lateinit var mBroadcastReceiver: BroadcastReceiver
     companion object {
         var appController: iStockApplication? = null
@@ -66,7 +65,7 @@ class iStockApplication : Application() {
             }
 
             for (item in data) {
-                val newItem: List<PVData> = tempList.filter { s -> s.sapcode == item.sapcode }
+                val newItem: List<PVData> = tempList.filter { s -> s.itemcode == item.itemcode }
                 if (newItem.isEmpty()) {
                     pvDataModel.data.add(item)
                 }
@@ -100,7 +99,7 @@ class iStockApplication : Application() {
         fun saveNonCompletedItem(data: PVData){
             var pos = -1
             for (i in 0 until pvDataModel.data.size) {
-                if (pvDataModel.data[i].sapcode == data.sapcode) {
+                if (pvDataModel.data[i].itemcode == data.itemcode) {
                     pos = i
                     break
                 }
@@ -117,7 +116,7 @@ class iStockApplication : Application() {
         fun saveCompletedItem(data: PVData) {
             var pos = -1
             for (i in 0 until pvDataCompletedModel.data.size) {
-                if (pvDataCompletedModel.data[i].sapcode == data.sapcode) {
+                if (pvDataCompletedModel.data[i].itemcode == data.itemcode) {
                     pos = i
                     break
                 }
@@ -138,7 +137,7 @@ class iStockApplication : Application() {
 
         fun removeCompletedItem(data: PVData) {
             for (i in 0 until pvDataCompletedModel.data.size) {
-                if (pvDataCompletedModel.data[i].sapcode == data.sapcode) {
+                if (pvDataCompletedModel.data[i].itemcode == data.itemcode) {
                     pvDataCompletedModel.data.removeAt(i)
                     break
                 }

@@ -31,6 +31,9 @@
     <string name="login">Login</string>
     <string name="username">Username</string>
     <string name="password">Password</string>
+    <string name="condition_check">4 .Mat. &amp; Storage Condition Check</string>
+    <string name="material_images">Material &amp; Storage Condition Images.</string>
+
 
     <array name="menuOptions">
         <item>Home</item>

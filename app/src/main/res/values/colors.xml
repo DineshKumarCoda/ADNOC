@@ -28,9 +28,12 @@
     <color name="box_gray_box">#3BA6A6A6</color>
     <color name="box_gray_box_light">#1EA6A6A6</color>
     <color name="blue">#2196F3</color>
+    <color name="green">#6DF17A</color>
+    <color name="dark_green">#039C12</color>
     <color name="light_blue">#477DA8</color>
     <color name="black_color">#000000</color>
     <color name="internet_alert_color">#F8CECC</color>
     <color name="light_sky_blue">#C7DDDC</color>
+    <color name="yellow">#FFFF00</color>
 
 </resources>

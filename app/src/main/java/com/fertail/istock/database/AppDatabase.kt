@@ -7,7 +7,7 @@ import com.fertail.istock.database.table.*
 import com.fertail.istock.model.*
 
 @Database(
-    version = 17,
+    version = 23,
     entities = [AttributesItem::class, NounTable::class, PoMainTable::class ,
         AllMasterItem::class,
         PVData::class,

@@ -24,7 +24,7 @@ class ReportFragment  : BaseFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?): View? {
+        savedInstanceState: Bundle?): View {
         _binding = FragmentReportBinding.inflate(inflater, container, false)
         initToolbor()
         initViewClicks()
@@ -94,7 +94,6 @@ class ReportFragment  : BaseFragment() {
         }
 
         binding.toolbarReport.btnLogout.setOnClickListener {
-
             CommonUtils.showLogotPopup(requireContext())
         }
 

@@ -6,7 +6,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
-
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
@@ -105,7 +104,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins_medium"
-                    android:text="Material Description :"
+                    android:text="1 .Material Description CHECK :"
                     android:textColor="@color/black"
                     android:textSize="@dimen/_11sdp"
                     android:textStyle="bold"
@@ -162,11 +161,100 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="13dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginRight="13dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_2sdp"
+                        android:layout_weight="1"
+                        style="@style/edittext_style_without_drawable"
+                        android:orientation="vertical">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/nav_header_desc"
+                            android:fontFamily="@font/poppins_medium"
+                            android:text="Desc.Status"
+                            android:padding="@dimen/_1sdp"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/_11sdp"
+                            android:textStyle="bold" />
+
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_2sdp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/dec_remark_txt"
+                            style="@style/edittext_style"
+                            android:layout_height="wrap_content"
+                            android:gravity="top|start"
+                            android:hint="@string/select_here"
+                            android:padding="@dimen/_8sdp"
+                            android:textColor="@color/text_photo_color"
+                            android:textSize="@dimen/_11sdp" />
+
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_2sdp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+
+
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/dec_remark_edit_txt"
+                            style="@style/edittext_style_without_drawable"
+                            android:layout_height="wrap_content"
+                            android:gravity="top|start"
+                            android:hint="@string/type_here"
+                            android:inputType="textCapCharacters|textNoSuggestions|textMultiLine"
+                            android:padding="@dimen/_8sdp"
+                            android:textColor="@color/text_photo_color"
+                            android:textSize="@dimen/_11sdp" />
+
+                    </LinearLayout>
+
+
+                </LinearLayout>
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="13dp"
                 android:layout_marginTop="@dimen/_5sdp"
+                android:visibility="gone"
                 android:layout_marginRight="13dp"
                 android:orientation="horizontal">
 
@@ -189,6 +277,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="--"
+                    android:inputType="textCapCharacters|textNoSuggestions|textMultiLine"
                     android:background="@drawable/box_bg_rect"
                     android:fontFamily="@font/poppins_medium"
                     android:textColor="@color/black"
@@ -197,7 +286,6 @@
 
 
             </LinearLayout>
-
 
             <View
                 android:id="@+id/horizontalView2"
@@ -235,14 +323,184 @@
 
 
                         <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/fifth_drop_down"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:background="@drawable/main_title_drop_down_bg"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="@dimen/_8sdp"
+                                android:fontFamily="@font/poppins_medium"
+                                android:text="2 .Technical Data Collection"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/_11ssp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                            <ImageButton
+                                android:id="@+id/idFifthArrow"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="@dimen/_12sdp"
+                                android:background="@drawable/ic_baseline_keyboard_arrow_down_24"
+                                android:clickable="false"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <LinearLayout
+                            android:id="@+id/fifthConatiner_parent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="@dimen/_5sdp"
+                            android:orientation="vertical"
+                            android:visibility="gone"
+                            app:layout_constraintTop_toBottomOf="@+id/fifth_drop_down">
+
+
+                            <LinearLayout
+                                android:id="@+id/fifthConatiner"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal">
+
+
+                                    <com.google.android.material.textview.MaterialTextView
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight=".6"
+                                        android:background="@drawable/box_bg_rect"
+                                        android:padding="@dimen/_4sdp"
+                                        android:text="Dimensions"
+                                        android:fontFamily="@font/poppins_medium"
+                                        android:textStyle="bold"
+                                        android:textColor="@color/black"
+                                        android:textSize="@dimen/_11sdp" />
+
+                                    <androidx.appcompat.widget.AppCompatEditText
+                                        android:id="@+id/diemention_txt"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:layout_marginStart="@dimen/_5sdp"
+                                        android:fontFamily="@font/poppins_medium"
+                                        android:inputType="textCapCharacters|textNoSuggestions|textMultiLine"
+                                        android:textColor="@color/black"
+                                        android:background="@drawable/box_bg_rect"
+                                        android:padding="@dimen/_4sdp"
+                                        android:textSize="@dimen/_10ssp" />
+
+
+                                </LinearLayout>
+
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_marginTop="@dimen/_5sdp"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal">
+
+
+                                    <com.google.android.material.textview.MaterialTextView
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight=".6"
+                                        android:background="@drawable/box_bg_rect"
+                                        android:padding="@dimen/_4sdp"
+                                        android:text="Specifications"
+                                        android:fontFamily="@font/poppins_medium"
+                                        android:textStyle="bold"
+                                        android:textColor="@color/black"
+                                        android:textSize="@dimen/_11sdp" />
+
+                                    <androidx.appcompat.widget.AppCompatEditText
+                                        android:id="@+id/tech_data_txt"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:layout_marginStart="@dimen/_5sdp"
+                                        android:fontFamily="@font/poppins_medium"
+                                        android:inputType="textCapCharacters|textNoSuggestions|textMultiLine"
+                                        android:textColor="@color/black"
+                                        android:background="@drawable/box_bg_rect"
+                                        android:padding="@dimen/_4sdp"
+                                        android:textSize="@dimen/_10ssp" />
+
+
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_marginTop="@dimen/_5sdp"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal">
+
+
+                                    <com.google.android.material.textview.MaterialTextView
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight=".6"
+                                        android:background="@drawable/box_bg_rect"
+                                        android:padding="@dimen/_4sdp"
+                                        android:text="Vendor Details"
+                                        android:fontFamily="@font/poppins_medium"
+                                        android:textStyle="bold"
+                                        android:textColor="@color/black"
+                                        android:textSize="@dimen/_11sdp" />
+
+                                    <androidx.appcompat.widget.AppCompatEditText
+                                        android:id="@+id/vendor_txt"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:layout_marginStart="@dimen/_5sdp"
+                                        android:fontFamily="@font/poppins_medium"
+                                        android:textColor="@color/black"
+                                        android:inputType="textCapCharacters|textNoSuggestions|textMultiLine"
+                                        android:background="@drawable/box_bg_rect"
+                                        android:padding="@dimen/_4sdp"
+                                        android:textSize="@dimen/_10ssp" />
+
+
+                                </LinearLayout>
+
+                            </LinearLayout>
+
+
+
+
+                        </LinearLayout>
+
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/first_drop_down"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginHorizontal="@dimen/_5sdp"
                             android:layout_marginTop="@dimen/_5sdp"
                             android:background="@drawable/main_title_drop_down_bg"
-                            app:layout_constraintLeft_toLeftOf="parent"
-                            app:layout_constraintTop_toTopOf="parent">
+                            app:layout_constraintTop_toBottomOf="@+id/fifthConatiner_parent">
 
                             <TextView
                                 android:id="@+id/title_one"
@@ -250,7 +508,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_margin="@dimen/_8sdp"
                                 android:fontFamily="@font/poppins_medium"
-                                android:text="Stock Verification"
+                                android:text="3 .Quantity Check"
                                 android:textColor="@color/black"
                                 android:textSize="@dimen/_11ssp"
                                 android:textStyle="bold"
@@ -273,13 +531,12 @@
 
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
-
                         <LinearLayout
                             android:id="@+id/physicalContainer"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_margin="@dimen/_5sdp"
-                            android:visibility="visible"
+                            android:visibility="gone"
                             app:layout_constraintTop_toBottomOf="@+id/first_drop_down">
 
 
@@ -303,7 +560,7 @@
                                             android:id="@+id/recyclerViewBinLocation"
                                             android:layout_width="match_parent"
                                             android:layout_height="wrap_content"
-                                            android:nestedScrollingEnabled="false"
+                                            android:nestedScrollingEnabled="true"
                                             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                                             tools:itemCount="1"
                                             tools:listitem="@layout/bin_location_layout" />
@@ -382,6 +639,7 @@
                                 <LinearLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
+                                    android:layout_weight="2"
                                     android:layout_marginTop="@dimen/_5sdp"
                                     android:orientation="horizontal">
 
@@ -397,7 +655,7 @@
                                             android:layout_height="wrap_content"
                                             android:contentDescription="@string/nav_header_desc"
                                             android:fontFamily="@font/poppins_medium"
-                                            android:text="Stock Remark"
+                                            android:text="Quantity Status"
                                             android:textColor="@color/black"
                                             android:textSize="@dimen/_11sdp"
                                             android:textStyle="bold" />
@@ -409,6 +667,38 @@
                                             android:layout_height="wrap_content"
                                             android:gravity="top|start"
                                             android:hint="@string/select_here"
+                                            android:padding="@dimen/_8sdp"
+                                            android:textColor="@color/text_photo_color"
+                                            android:textSize="@dimen/_11sdp" />
+
+                                    </LinearLayout>
+
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginEnd="@dimen/_2sdp"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <com.google.android.material.textview.MaterialTextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:contentDescription="@string/nav_header_desc"
+                                            android:fontFamily="@font/poppins_medium"
+                                            android:text="Remarks"
+                                            android:textColor="@color/black"
+                                            android:textSize="@dimen/_11sdp"
+                                            android:textStyle="bold" />
+
+
+                                        <androidx.appcompat.widget.AppCompatEditText
+                                            android:id="@+id/remark_edit_txt"
+                                            style="@style/edittext_style_without_drawable"
+                                            android:layout_height="wrap_content"
+                                            android:gravity="top|start"
+                                            android:hint="@string/type_here"
+                                            android:inputType="textCapCharacters|textNoSuggestions"
                                             android:padding="@dimen/_8sdp"
                                             android:textColor="@color/text_photo_color"
                                             android:textSize="@dimen/_11sdp" />
@@ -441,7 +731,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_margin="@dimen/_8sdp"
                                 android:fontFamily="@font/poppins_medium"
-                                android:text="Physical Observation"
+                                android:text="@string/condition_check"
                                 android:textColor="@color/black"
                                 android:textSize="@dimen/_11ssp"
                                 android:textStyle="bold"
@@ -515,7 +805,7 @@
                                         android:fontFamily="@font/poppins_medium"
                                         android:paddingTop="5dp"
                                         android:paddingBottom="5dp"
-                                        android:text="Physical Observation Images"
+                                        android:text="@string/material_images"
                                         android:textColor="@color/black"
                                         android:textSize="@dimen/_11ssp"
                                         android:textStyle="bold"
@@ -564,6 +854,238 @@
 
                                 </androidx.constraintlayout.widget.ConstraintLayout>
 
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="3"
+                                    android:layout_marginTop="@dimen/_5sdp"
+                                    android:orientation="horizontal">
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginEnd="@dimen/_2sdp"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <com.google.android.material.textview.MaterialTextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:contentDescription="@string/nav_header_desc"
+                                            android:fontFamily="@font/poppins_medium"
+                                            android:text="Packaging Condition"
+                                            android:textColor="@color/black"
+                                            android:textSize="@dimen/_11sdp"
+                                            android:textStyle="bold" />
+
+
+                                        <com.google.android.material.textview.MaterialTextView
+                                            android:id="@+id/packing_condition_txt"
+                                            style="@style/edittext_style"
+                                            android:layout_height="wrap_content"
+                                            android:gravity="top|start"
+                                            android:hint="@string/select_here"
+                                            android:padding="@dimen/_8sdp"
+                                            android:textColor="@color/text_photo_color"
+                                            android:textSize="@dimen/_11sdp" />
+
+                                    </LinearLayout>
+
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginEnd="@dimen/_2sdp"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <com.google.android.material.textview.MaterialTextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:contentDescription="@string/nav_header_desc"
+                                            android:fontFamily="@font/poppins_medium"
+                                            android:text="Cur. Storage Location"
+                                            android:textColor="@color/black"
+                                            android:textSize="@dimen/_11sdp"
+                                            android:textStyle="bold" />
+
+
+                                        <com.google.android.material.textview.MaterialTextView
+                                            android:id="@+id/current_storage_loc_txt"
+                                            style="@style/edittext_style"
+                                            android:layout_height="wrap_content"
+                                            android:gravity="top|start"
+                                            android:hint="@string/select_here"
+                                            android:inputType="textCapCharacters|textNoSuggestions"
+                                            android:padding="@dimen/_8sdp"
+                                            android:textColor="@color/text_photo_color"
+                                            android:textSize="@dimen/_11sdp" />
+
+                                    </LinearLayout>
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginEnd="@dimen/_2sdp"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <com.google.android.material.textview.MaterialTextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:contentDescription="@string/nav_header_desc"
+                                            android:fontFamily="@font/poppins_medium"
+                                            android:text="Rec. Storage Location"
+                                            android:textColor="@color/black"
+                                            android:textSize="@dimen/_11sdp"
+                                            android:textStyle="bold" />
+
+
+                                        <com.google.android.material.textview.MaterialTextView
+                                            android:id="@+id/rec_storage_loc_txt"
+                                            style="@style/edittext_style"
+                                            android:layout_height="wrap_content"
+                                            android:gravity="top|start"
+                                            android:hint="@string/select_here"
+                                            android:inputType="textCapCharacters|textNoSuggestions"
+                                            android:padding="@dimen/_8sdp"
+                                            android:textColor="@color/text_photo_color"
+                                            android:textSize="@dimen/_11sdp" />
+
+                                    </LinearLayout>
+
+
+                                </LinearLayout>
+
+
+                            </LinearLayout>
+
+
+                        </LinearLayout>
+
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/fourth_drop_down"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:background="@drawable/main_title_drop_down_bg"
+                            app:layout_constraintTop_toBottomOf="@+id/observation_parent">
+
+
+
+                            <TextView
+                                android:id="@+id/digital_txt_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="@dimen/_8sdp"
+                                android:fontFamily="@font/poppins_medium"
+                                android:text="5 .Digital Images"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/_11ssp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                            <ImageButton
+                                android:id="@+id/idFourthArrow"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="@dimen/_12sdp"
+                                android:background="@drawable/ic_baseline_keyboard_arrow_down_24"
+                                android:clickable="false"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <LinearLayout
+                            android:id="@+id/fourthConatiner_parent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="@dimen/_5sdp"
+                            android:orientation="vertical"
+                            android:visibility="gone"
+                            app:layout_constraintTop_toBottomOf="@+id/fourth_drop_down">
+
+
+                            <LinearLayout
+                                android:id="@+id/fourthConatiner"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+
+                                <androidx.constraintlayout.widget.ConstraintLayout
+                                    android:id="@+id/asset_cons_images"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:background="@drawable/assets_bg_new"
+                                    app:layout_constraintLeft_toLeftOf="parent"
+                                    app:layout_constraintTop_toBottomOf="@+id/fourthConatiner">
+
+                                    <TextView
+                                        android:id="@+id/asset_txt"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginLeft="10dp"
+                                        android:fontFamily="@font/poppins_medium"
+                                        android:paddingTop="5dp"
+                                        android:paddingBottom="5dp"
+                                        android:text="Material Images"
+                                        android:textColor="@color/black"
+                                        android:textSize="@dimen/_11ssp"
+                                        android:textStyle="bold"
+                                        app:layout_constraintLeft_toLeftOf="parent"
+                                        app:layout_constraintTop_toTopOf="parent" />
+
+                                    <View
+                                        android:id="@+id/asset_iv_view"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="1dp"
+                                        android:layout_marginTop="5dp"
+                                        android:background="#40000000"
+                                        app:layout_constraintTop_toBottomOf="@+id/asset_txt" />
+
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="10dp"
+                                        android:layout_marginBottom="10dp"
+                                        android:gravity="center"
+                                        app:layout_constraintBottom_toBottomOf="parent"
+                                        app:layout_constraintLeft_toLeftOf="parent"
+                                        app:layout_constraintTop_toBottomOf="@+id/asset_iv_view">
+
+                                        <ImageView
+                                            android:id="@+id/addMaterialImage"
+                                            android:layout_width="20dp"
+                                            android:layout_height="20dp"
+                                            android:layout_margin="10dp"
+                                            android:src="@drawable/add_icon" />
+
+                                        <androidx.recyclerview.widget.RecyclerView
+                                            android:id="@+id/rcyMaterialImage"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_weight="1"
+                                            android:scrollbars="horizontal"
+                                            tools:itemCount="1"
+                                            tools:listitem="@layout/image_item" />
+
+
+                                    </LinearLayout>
+
+
+                                </androidx.constraintlayout.widget.ConstraintLayout>
+
 
                             </LinearLayout>
 
@@ -573,13 +1095,14 @@
 
 
                         <androidx.constraintlayout.widget.ConstraintLayout
-                            android:id="@+id/second_drop_down"
+                            android:id="@+id/sixth_drop_down"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginHorizontal="@dimen/_5sdp"
                             android:layout_marginTop="@dimen/_10sdp"
                             android:background="@drawable/main_title_drop_down_bg"
-                            app:layout_constraintTop_toBottomOf="@+id/observation_parent">
+                            app:layout_constraintTop_toBottomOf="@+id/fourthConatiner_parent">
+
 
 
                             <TextView
@@ -587,7 +1110,141 @@
                                 android:layout_height="wrap_content"
                                 android:layout_margin="@dimen/_8sdp"
                                 android:fontFamily="@font/poppins_medium"
-                                android:text="Physical Verification"
+                                android:text="6 .Barcode Check"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/_11ssp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                            <ImageButton
+                                android:id="@+id/idSixthArrow"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="@dimen/_12sdp"
+                                android:background="@drawable/ic_baseline_keyboard_arrow_down_24"
+                                android:clickable="false"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                        <LinearLayout
+                            android:id="@+id/sixthConatiner_parent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="@dimen/_5sdp"
+                            android:orientation="vertical"
+                            android:visibility="gone"
+                            app:layout_constraintTop_toBottomOf="@+id/sixth_drop_down">
+
+
+                            <LinearLayout
+                                android:id="@+id/sixthConatiner"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:layout_marginTop="@dimen/_5sdp"
+                                    android:orientation="horizontal">
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginEnd="@dimen/_2sdp"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <com.google.android.material.textview.MaterialTextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:contentDescription="@string/nav_header_desc"
+                                            android:fontFamily="@font/poppins_medium"
+                                            android:text="Barcode Status"
+                                            android:textColor="@color/black"
+                                            android:textSize="@dimen/_11sdp"
+                                            android:textStyle="bold" />
+
+
+                                        <com.google.android.material.textview.MaterialTextView
+                                            android:id="@+id/barcode_txt"
+                                            style="@style/edittext_style"
+                                            android:layout_height="wrap_content"
+                                            android:gravity="top|start"
+                                            android:hint="@string/select_here"
+                                            android:padding="@dimen/_8sdp"
+                                            android:textColor="@color/text_photo_color"
+                                            android:textSize="@dimen/_11sdp" />
+
+                                    </LinearLayout>
+
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginEnd="@dimen/_2sdp"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <com.google.android.material.textview.MaterialTextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:contentDescription="@string/nav_header_desc"
+                                            android:fontFamily="@font/poppins_medium"
+                                            android:text="Remarks"
+                                            android:textColor="@color/black"
+                                            android:textSize="@dimen/_11sdp"
+                                            android:textStyle="bold" />
+
+
+                                        <androidx.appcompat.widget.AppCompatEditText
+                                            android:id="@+id/barcode_edit_txt"
+                                            style="@style/edittext_style_without_drawable"
+                                            android:layout_height="wrap_content"
+                                            android:gravity="top|start"
+                                            android:hint="@string/type_here"
+                                            android:inputType="textCapCharacters|textNoSuggestions"
+                                            android:padding="@dimen/_8sdp"
+                                            android:textColor="@color/text_photo_color"
+                                            android:textSize="@dimen/_11sdp" />
+
+                                    </LinearLayout>
+
+
+                                </LinearLayout>
+
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/second_drop_down"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="@dimen/_5sdp"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:background="@drawable/main_title_drop_down_bg"
+                            app:layout_constraintTop_toBottomOf="@+id/sixthConatiner_parent">
+
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="@dimen/_8sdp"
+                                android:fontFamily="@font/poppins_medium"
+                                android:text="7 .Physical verification"
                                 android:textColor="@color/black"
                                 android:textSize="@dimen/_11ssp"
                                 android:textStyle="bold"
@@ -800,70 +1457,6 @@
                             </LinearLayout>
 
 
-                            <androidx.constraintlayout.widget.ConstraintLayout
-                                android:id="@+id/asset_cons_images"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="8dp"
-                                android:background="@drawable/assets_bg_new"
-                                app:layout_constraintLeft_toLeftOf="parent"
-                                app:layout_constraintTop_toBottomOf="@+id/secondConatiner">
-
-                                <TextView
-                                    android:id="@+id/asset_txt"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginLeft="10dp"
-                                    android:fontFamily="@font/poppins_medium"
-                                    android:paddingTop="5dp"
-                                    android:paddingBottom="5dp"
-                                    android:text="Material Images"
-                                    android:textColor="@color/black"
-                                    android:textSize="@dimen/_11ssp"
-                                    android:textStyle="bold"
-                                    app:layout_constraintLeft_toLeftOf="parent"
-                                    app:layout_constraintTop_toTopOf="parent" />
-
-                                <View
-                                    android:id="@+id/asset_iv_view"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="1dp"
-                                    android:layout_marginTop="5dp"
-                                    android:background="#40000000"
-                                    app:layout_constraintTop_toBottomOf="@+id/asset_txt" />
-
-
-                                <LinearLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="10dp"
-                                    android:layout_marginBottom="10dp"
-                                    android:gravity="center"
-                                    app:layout_constraintBottom_toBottomOf="parent"
-                                    app:layout_constraintLeft_toLeftOf="parent"
-                                    app:layout_constraintTop_toBottomOf="@+id/asset_iv_view">
-
-                                    <ImageView
-                                        android:id="@+id/addMaterialImage"
-                                        android:layout_width="20dp"
-                                        android:layout_height="20dp"
-                                        android:layout_margin="10dp"
-                                        android:src="@drawable/add_icon" />
-
-                                    <androidx.recyclerview.widget.RecyclerView
-                                        android:id="@+id/rcyMaterialImage"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:layout_weight="1"
-                                        android:scrollbars="horizontal"
-                                        tools:itemCount="1"
-                                        tools:listitem="@layout/image_item" />
-
-
-                                </LinearLayout>
-
-
-                            </androidx.constraintlayout.widget.ConstraintLayout>
 
 
                             <LinearLayout
@@ -944,7 +1537,6 @@
 
 
                                 <LinearLayout
-
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
@@ -1270,6 +1862,7 @@
                         </LinearLayout>
 
 
+
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
 
@@ -1306,7 +1899,9 @@
             app:layout_constraintTop_toTopOf="parent" />
 
 
-
     </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

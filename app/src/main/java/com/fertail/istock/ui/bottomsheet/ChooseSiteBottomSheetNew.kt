@@ -33,13 +33,23 @@ class ChooseSiteBottomSheetNew(private val statuses: List<String>,var type:Strin
         binding.idSearch.visibility = View.VISIBLE
 
        if(type=="physical"){
-            binding.idTitle.text = "Choose Physical Observation"
+            binding.idTitle.text = "Choose Material Condition"
         }else if(type=="remark"){
            binding.idTitle.text = "Choose Remark Status"
        }else if(type=="vendorType"){
            binding.idTitle.text = "Choose Type"
        }else if(type=="vendorFlag"){
            binding.idTitle.text = "Choose Reference Flag"
+       }else if(type=="DesRemark"){
+           binding.idTitle.text = "Choose Description Remark"
+       }else if(type=="Barcode"){
+           binding.idTitle.text = "Choose Barcode Status"
+       }else if(type=="packing"){
+           binding.idTitle.text = "Choose Packaging Condition"
+       }else if(type=="currentStorage"){
+           binding.idTitle.text = "Choose Current Storage Location"
+       }else if(type=="recStorage"){
+           binding.idTitle.text = "Choose Rec.Storage Location"
        }
         initRecyclerView()
 
@@ -48,7 +58,7 @@ class ChooseSiteBottomSheetNew(private val statuses: List<String>,var type:Strin
     private fun initRecyclerView() {
         binding.helpRecyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.progressbar.visibility = View.GONE
-        adapter= StatusAdapter(statuses.toMutableList(),param)
+        adapter= StatusAdapter(statuses.toMutableList(),param,type)
         binding.helpRecyclerView.adapter =adapter
 
         binding.idSearch.addTextChangedListener(object : TextWatcher {

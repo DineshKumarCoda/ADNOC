@@ -30,6 +30,9 @@
             android:id="@+id/idPhysicalObservation"
             style="@style/edittext_style_without_drawable"
             android:hint="@string/select_here"
+            android:focusableInTouchMode="true"
+            android:focusable="true"
+            android:inputType="textCapCharacters|textNoSuggestions|textMultiLine"
             android:textColor="@color/text_photo_color"
             android:textSize="@dimen/_11ssp" />
 

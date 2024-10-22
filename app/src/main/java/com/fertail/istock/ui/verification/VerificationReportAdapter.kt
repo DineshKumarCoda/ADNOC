@@ -1,5 +1,6 @@
 package com.fertail.istock.ui.verification
 
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -11,7 +12,7 @@ import com.fertail.istock.ui.ReportClickListener
 
 
 class VerificationReportAdapter(
-    private val mList: ArrayList<PVData>,
+    private val mList:ArrayList<PVData>,
     private val listener: ReportClickListener, ) :
     RecyclerView.Adapter<VerificationReportAdapter.ViewHolder>(), Constant {
 
@@ -27,23 +28,29 @@ class VerificationReportAdapter(
                 if (this.dataCollection!!.isNotEmpty()){
                     binding.oldTagNoValue.text = this.dataCollection[0].observation
                 }
-                binding.legacyCodeValue.text = this.storageLocationNew
+                if (pvStatus!=null){
+                    binding.oldTagNoDiscription.text ="Status : "+ this.pvStatus
+                    Log.e("PVstatus",this.pvStatus!!)
+                }
                 binding.idDescriptionContent.text = this.materialDesc
-//                binding.legacyCodeValue.text=this.legacyItemCode
 
                 binding.baseCardview.setOnClickListener {
                     val itemselected = mList[position]
-//                    itemselected.equipment = ""
                     listener.itemClicked(itemselected)
                 }
 
                 binding.conatner4.setOnClickListener {
                     val itemselected = mList[position]
-//                    itemselected.equipment = "Not Available"
                     listener.itemClicked(itemselected)
                 }
             }
         }
+    }
+
+    fun addItems(newItems: ArrayList<PVData>) {
+        val startIndex = mList.size
+        mList.addAll(newItems) // Append new items to the existing ArrayList
+        notifyItemRangeInserted(startIndex, newItems.size) // Notify the adapter of the changes
     }
 
     override fun getItemCount(): Int {

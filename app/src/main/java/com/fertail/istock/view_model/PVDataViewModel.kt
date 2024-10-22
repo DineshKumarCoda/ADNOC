@@ -13,6 +13,8 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
 
 @HiltViewModel
@@ -25,10 +27,13 @@ class PVDataViewModel @Inject constructor(private val database : ProjectDeo) : V
         onError("Exception handled: ${throwable.localizedMessage}")
     }
     val showSuccess = MutableLiveData<ArrayList<PVData>>()
-    val reSuccess = MutableLiveData<ArrayList<PVData>>()
+//    val reSuccess = MutableLiveData<ArrayList<PVData>>()
     val getCurrentLocSuccess = MutableLiveData<ArrayList<PVData>>()
     val showError = MutableLiveData<String?>()
     val showLoading = MutableLiveData<Boolean>()
+
+    private val _reSuccess = MutableStateFlow<List<PVData>>(emptyList()) // StateFlow for reSuccess
+    val reSuccess: StateFlow<List<PVData>> = _reSuccess
 
     fun getCurrentLoc() {
         if (NetworkUtils.isConnected(iStockApplication.appController!!))  {
@@ -39,6 +44,7 @@ class PVDataViewModel @Inject constructor(private val database : ProjectDeo) : V
                     if (response.isSuccessful) {
                         val gson = Gson()
                         iStockApplication.appPreference.KEY_PVData_master = gson.toJson(response.body())
+                        iStockApplication.appPreference.KEY_New_Count= iStockApplication.appPreference.KEY_New_Count+1
                         getCurrentLocSuccess.value = response.body()
                         showLoading.value = false
                     } else {
@@ -48,7 +54,7 @@ class PVDataViewModel @Inject constructor(private val database : ProjectDeo) : V
             }
         }else {
             showLoading.value = true
-            if ( iStockApplication.appPreference.KEY_PVData_master.equals("")){
+            if (iStockApplication.appPreference.KEY_PVData_master.equals("")){
                 onError("Error : $check_connection_for_download")
             }else {
                 val gson = Gson()
@@ -56,6 +62,7 @@ class PVDataViewModel @Inject constructor(private val database : ProjectDeo) : V
                 try {
                     val pvDataList: ArrayList<PVData> = gson.fromJson(iStockApplication.appPreference.KEY_PVData_master, myType)
                     getCurrentLocSuccess.value = pvDataList
+                    iStockApplication.appPreference.KEY_New_Count= iStockApplication.appPreference.KEY_New_Count+1
                 }catch (e:Exception){
                     onError("Error in parsing offline data: ${e.message}")
                 }
@@ -70,13 +77,13 @@ class PVDataViewModel @Inject constructor(private val database : ProjectDeo) : V
             if (it.isEmpty()) {
                 reAssignPvData()
             }else {
-                reSuccess.value = it
+                _reSuccess.value = it
             }
         }
     }
 
 
-    fun reAssignPvData(){
+    private fun reAssignPvData(){
         showLoading.value = true
             job = CoroutineScope(Dispatchers.IO + exceptionHandler).launch {
                 val response = mIStockService.getReAssignData(iStockApplication.appPreference.KEY_USER_NAME)
@@ -84,7 +91,7 @@ class PVDataViewModel @Inject constructor(private val database : ProjectDeo) : V
                     if (response.isSuccessful) {
                         response.body()?.let {
                             iStockApplication.updateBOMList(it).let{
-                                reSuccess.value = it
+                                _reSuccess.value = it
                             }
                         }
                         showLoading.value = false

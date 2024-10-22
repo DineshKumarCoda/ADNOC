@@ -12,6 +12,7 @@ import com.fertail.istock.databinding.ActivityLoginBinding
 import com.fertail.istock.commonApplication.iStockApplication
 import com.fertail.istock.model.LoginRequest
 import com.fertail.istock.util.CommonUtils
+import com.fertail.istock.util.NetworkUtils
 import com.fertail.istock.view_model.LoginViewModel
 import com.google.gson.Gson
 import org.greenrobot.eventbus.EventBus
@@ -19,7 +20,6 @@ import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
 
 class LoginActivity : BaseActivity() {
-
     private lateinit var binding: ActivityLoginBinding
     lateinit var viewModel: LoginViewModel
 
@@ -30,7 +30,6 @@ class LoginActivity : BaseActivity() {
             caller.startActivity(intent)
         }
     }
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -68,19 +67,29 @@ class LoginActivity : BaseActivity() {
 
     private fun initViewClick() {
         binding.btnLogin.setOnClickListener {
-
-
-
-
             val username = binding.idUserName.text.toString().trim()
             val password = binding.idPassword.text.toString().trim()
             val request = LoginRequest(username, password, "password")
-            if (validateUserInput()) {
-                viewModel.login(request)
-            } else {
-                Toast.makeText(this, "Enter correct user name or password", Toast.LENGTH_SHORT).show()
-            }
 
+            if (NetworkUtils.isConnected(iStockApplication.appController!!)){
+                if (validateUserInput()) {
+                    viewModel.login(request)
+                } else {
+                    Toast.makeText(this, "Enter correct user name or password", Toast.LENGTH_SHORT).show()
+                }
+            }else{
+                if (iStockApplication.appPreference.KEY_USER_NAME=="" || iStockApplication.appPreference.KEY_USER_PASSWORD==""){
+                    Toast.makeText(this, "First Time Login: Network Connection Must!", Toast.LENGTH_SHORT).show()
+
+                } else if (username != iStockApplication.appPreference.KEY_USER_NAME){
+                    Toast.makeText(this, "Please Enter Valid UserName", Toast.LENGTH_SHORT).show()
+                }else if(password !=iStockApplication.appPreference.KEY_USER_PASSWORD){
+                    Toast.makeText(this, "Please Enter Valid Password", Toast.LENGTH_SHORT).show()
+                }else{
+                    DashboardActivity.start(this)
+                    iStockApplication.appPreference.KEY_IS_LOGGED_IN = true
+                }
+            }
         }
     }
 
@@ -114,7 +123,6 @@ class LoginActivity : BaseActivity() {
 
         viewModel.userDetailsResponse.observe(this) {
             it.let {
-
                 val gson = Gson()
                 val json = gson.toJson(it)
                 iStockApplication.appPreference.KEY_USER_DETAILS = json
@@ -139,5 +147,4 @@ class LoginActivity : BaseActivity() {
             }
         })
     }
-
 }

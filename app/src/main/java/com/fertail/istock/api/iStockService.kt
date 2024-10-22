@@ -26,7 +26,6 @@ class iStockService {
 
 
     fun getUsersService(): iStockApi{
-
         val interceptor = HttpLoggingInterceptor()
         interceptor.setLevel(HttpLoggingInterceptor.Level.BODY)
 

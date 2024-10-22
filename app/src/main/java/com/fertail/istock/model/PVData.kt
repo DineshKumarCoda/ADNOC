@@ -67,6 +67,42 @@ data class PVData(
     @field:SerializedName("Itempick")
     var statusReAssign: String? = null,
 
+    @field:SerializedName("des_status")
+    var descriptionStatus: String? = null,
+
+    @field:SerializedName("des_remark")
+    var descriptionRemark: String? = null,
+
+    @field:SerializedName("dimensions")
+    var dimensionsKey: String? = null,
+
+    @field:SerializedName("specification")
+    var specificationKey: String? = null,
+
+    @field:SerializedName("vendor")
+    var vendorKey: String? = null,
+
+    @field:SerializedName("quantity_rm")
+    var quantityRemark: String? = null,
+
+    @field:SerializedName("barcode_status")
+    var barcodeStatus: String? = null,
+
+    @field:SerializedName("barcode_rm")
+    var barcodeRemark: String? = null,
+
+    @field:SerializedName("PVstatus")
+    var pvStatus: String? = null,
+
+    @field:SerializedName("packing_condition")
+    var packingCondition: String? = null,
+
+    @field:SerializedName("current_storage_loc")
+    var currentStorageLocation: String? = null,
+
+    @field:SerializedName("rec_storage_loc")
+    var RecStorageLocation: String? = null,
+
     @TypeConverters(Converters::class)
     @field:SerializedName("Vendorsuppliers")
     val vendorsuppliers: MutableList<Vendorsuppliers>? = ArrayList(),

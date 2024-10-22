@@ -31,7 +31,6 @@ class CompletedReportActivity : AppCompatActivity() {
     private lateinit var excelReportEqipAdapter: ExcelReportEquipmentAdapter
     var appController: iStockApplication? = null
     private lateinit var session:SessionManager
-
     private val uriListMaterial: MutableList<UriWithDate> = ArrayList()
     private val uriListEquipment: MutableList<UriWithDate> = ArrayList()
     private var isMaterialSelected = true
@@ -45,7 +44,6 @@ class CompletedReportActivity : AppCompatActivity() {
         clickListener()
 
     }
-
 
     private fun clickListener() {
         binding.imgBack.setOnClickListener {
@@ -77,7 +75,6 @@ class CompletedReportActivity : AppCompatActivity() {
             binding.idEqupmentListImage.setBackgroundResource(R.drawable.ic_unselected_circle)
             isMaterialSelected = true
             callAdapter()
-
         }
     }
 
@@ -92,7 +89,7 @@ class CompletedReportActivity : AppCompatActivity() {
            }
            binding.reportRv.adapter = excelReportEqipAdapter
            val equipment = session.getUriArrayListEquipmentNew("excel_equipment")
-           if (!equipment.isNullOrEmpty()) { // Add new data
+           if (!equipment.isNullOrEmpty()) {
                for (uri in equipment) {
                    if (!uriListEquipment.contains(uri)) {
                        uriListEquipment.clear()
@@ -150,7 +147,6 @@ class CompletedReportActivity : AppCompatActivity() {
                 MediaScannerConnection.scanFile(context,
                     arrayOf(file.absolutePath),
                     null) { path, uri ->
-                    // Optional callback when scanning is complete
                     Log.d("Download", "Scanned $path:")
                     Log.d("Download", "-> uri=$uri")
                 }

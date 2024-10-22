@@ -171,7 +171,7 @@ class FileUploadViewModel : ViewModel(), Constant {
 
     fun getMimeType(file: File?, context: Context): String? {
         val uri: Uri = Uri.fromFile(file)
-        val cR: ContentResolver = context.getContentResolver()
+        val cR: ContentResolver = context.contentResolver
         val mime = MimeTypeMap.getSingleton()
         return mime.getExtensionFromMimeType(cR.getType(uri))
     }

@@ -31,8 +31,7 @@ class ExcelReportMaterialAdapter(var context:Context, var list:MutableList<UriWi
         holder.apply {
 
             val data=list[position]
-//            val currentDateTimeList = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
-            heading.text= "Material data ${data.date}"
+             heading.text= "Material data ${data.date}"
 
             download.setOnClickListener {
                 onClick(position)
@@ -50,8 +49,5 @@ class ExcelReportMaterialAdapter(var context:Context, var list:MutableList<UriWi
         list = newItems
         notifyDataSetChanged()
     }
-
-
-
 
 }

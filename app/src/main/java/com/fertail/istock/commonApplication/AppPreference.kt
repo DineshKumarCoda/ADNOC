@@ -23,6 +23,7 @@ class AppPreference @Inject constructor(context: Context) {
         private val _KEY_USER_DETAILS = "_KEY_USER_DETAILS"
         private val _KEY_PVData_master = "_KEY_PVData_master"
         private val _KEY_PVData_count = "_KEY_PVData_count"
+        private val _KEY_New_count = "_KEY_New_count"
         private val _KEY_BOM_List = "_KEY_BOM_List"
         private val _KEY_SITE_MAster = "_KEY_SITE_MAster"
         private val _LocationHierarchy = "LocationHierarchy"
@@ -166,6 +167,15 @@ class AppPreference @Inject constructor(context: Context) {
         }
         get() {
             return preference.getInt(_KEY_PVData_count, 0)
+        }
+
+
+    var KEY_New_Count: Int
+        set(value) {
+            preference.edit().putInt(_KEY_New_count, value).apply()
+        }
+        get() {
+            return preference.getInt(_KEY_New_count, 0)
         }
 
 

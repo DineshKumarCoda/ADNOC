@@ -65,7 +65,7 @@ public interface ProjectDeo {
     suspend fun getNoun(limit: Int, offset: Int, noun: String): List<NounTable>
 
 
-    @Query("SELECT * FROM PVData WHERE itemcode LIKE '%' || :query || '%' OR sapcode LIKE '%' || :query || '%' OR materialDesc LIKE '%' || :query || '%' OR stroageBin LIKE '%' || :query || '%' OR storageLocationNew LIKE '%' || :query || '%' OR legacyItemCode LIKE '%' || :query || '%' LIMIT :limit OFFSET :offset")
+    @Query("SELECT * FROM PVData WHERE itemcode LIKE '%' || :query || '%' OR sapcode LIKE '%' || :query || '%' OR materialDesc LIKE '%' || :query || '%' OR stroageBin LIKE '%' || :query || '%' OR storageLocationNew LIKE '%' || :query || '%' OR pvStatus LIKE '%' || :query || '%' LIMIT :limit OFFSET :offset")
     suspend fun getNewPvData(limit: Int, offset: Int, query: String): List<PVData>
 
 

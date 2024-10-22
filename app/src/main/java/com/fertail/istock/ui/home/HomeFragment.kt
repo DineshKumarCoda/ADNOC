@@ -76,7 +76,6 @@ class HomeFragment : Fragment() {
         bomViewModel = ViewModelProvider(this)[BOMListViewModel::class.java]
         pagingViewModel = ViewModelProvider(this)[PVDataPagingViewModel::class.java]
         binding.toolbarHome.idDownLoad!!.visibility=View.VISIBLE
-
         pvDataViewModel.getReItems()
 
         updateData()
@@ -91,7 +90,7 @@ class HomeFragment : Fragment() {
     private var progressDialog : ProgressDialog? = null
     private fun observePagingViewModel() {
         pagingViewModel.showError.observe(this, Observer { isError ->
-            Toast.makeText(requireActivity(), isError, Toast.LENGTH_SHORT).show()
+//            Toast.makeText(requireActivity(), isError, Toast.LENGTH_SHORT).show()
         })
 
         pagingViewModel.showLoading.observe(this, Observer { progress ->
@@ -111,6 +110,7 @@ class HomeFragment : Fragment() {
 
             if (progress >= 100){
                 progressDialog?.dismiss()
+                updateData()
                 return@Observer
             }
 
@@ -128,8 +128,6 @@ class HomeFragment : Fragment() {
                 binding.toolbarHome.idDownLoad!!.visibility=View.VISIBLE
             }
         }
-
-
 
         val gson = Gson()
         val myType = object : TypeToken<UserDetailsResponse>() {}.type
@@ -149,7 +147,7 @@ class HomeFragment : Fragment() {
 
         binding.assignedItem.text =pendingItem.toString()
         binding.completedItem.text =iStockApplication.bOMListModel.data.size.toString()
-        binding.newItem.text = iStockApplication.pvDataModel.data.size.toString()
+        binding.newItem.text = iStockApplication.appPreference.KEY_New_Count.toString()
         binding.pendingItem.text = pendingItem.toString()
 
     }
@@ -270,9 +268,6 @@ class HomeFragment : Fragment() {
 
     }
 
-
-
-
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun onNetworkChangeEvent(event: String) {
         if (event=="true") {
@@ -300,6 +295,7 @@ class HomeFragment : Fragment() {
             binding.toolbarHome.selectIv!!.setImageResource(R.drawable.non_select_icon)
         }
         hasStartedActivity=false
+        updateData()
     }
 
 
@@ -310,9 +306,8 @@ class HomeFragment : Fragment() {
     }
 
     private fun observeViewModel() {
-
         getNounViewModel.showError.observe(this, Observer { isError ->
-            Toast.makeText(requireActivity(), isError, Toast.LENGTH_SHORT).show()
+//            Toast.makeText(requireActivity(), isError, Toast.LENGTH_SHORT).show()
         })
 
         getNounViewModel.showLoading.observe(this, Observer { isLoading ->
@@ -383,7 +378,7 @@ class HomeFragment : Fragment() {
 
 
         pvDataViewModel.showError.observe(viewLifecycleOwner, Observer { isError ->
-            Toast.makeText(requireContext(), isError, Toast.LENGTH_SHORT).show()
+//            Toast.makeText(requireContext(), isError, Toast.LENGTH_SHORT).show()
         })
 
         lifecycleScope.launch {
@@ -420,8 +415,6 @@ class HomeFragment : Fragment() {
     private fun updateBottomNavigationView(actionId: Int) {
         when (actionId) {
             R.id.nav_home -> {
-                // If you're on the home fragment, select the corresponding item in BottomNavigationView
-                // Assuming your BottomNavigationView has an ID like bottomNavView
                 (activity as? DashboardActivity)?.binding?.appBarMain!!.includedMain.navigation.selectedItemId=R.id.nav_home
             }
             R.id.action_nav_verification -> {

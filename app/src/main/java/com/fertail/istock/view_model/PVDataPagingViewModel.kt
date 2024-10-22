@@ -54,16 +54,12 @@ class PVDataPagingViewModel @Inject constructor(private val database: ProjectDeo
                 PagingConfig(
                     pageSize = 100,
                     enablePlaceholders = false,
-                    initialLoadSize = 100
-                )
-            ) {
+                    initialLoadSize = 100)) {
                 MyPvDataSource(database, query)  // Pass the query to PagingSource
             }.flow.cachedIn(viewModelScope)
         }
 
-
     fun getPVDataFromServer() {
-
         CoroutineScope(Dispatchers.IO).launch {
             withContext(Dispatchers.Main) {
                 showLoading.value = 100 * page / maxPageSize

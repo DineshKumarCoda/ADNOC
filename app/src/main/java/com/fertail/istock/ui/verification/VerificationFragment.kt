@@ -29,8 +29,10 @@ import com.fertail.istock.model.*
 import com.fertail.istock.pagingPvData.VerificationReportAdapterNew
 import com.fertail.istock.ui.BaseFragment
 import com.fertail.istock.ui.ReportClickListener
+import com.fertail.istock.ui.ScannerActivity
 import com.fertail.istock.ui.bottomsheet.ChooseMassterBottomsheet
 import com.fertail.istock.ui.bottomsheet.FunctionalLocationChooseBottomsheet
+import com.fertail.istock.ui.dataclass.actionSelected
 import com.fertail.istock.ui.verification.adapter.MainLoadStateAdapter
 import com.fertail.istock.ui.verification.adapter.PagingAdapter
 import com.fertail.istock.util.CommonUtils
@@ -113,7 +115,6 @@ class VerificationFragment  : BaseFragment(), ReportClickListener {
     override fun onDestroyView() {
         super.onDestroyView()
         EventBus.getDefault().unregister(this)
-
     }
 
 
@@ -189,6 +190,25 @@ class VerificationFragment  : BaseFragment(), ReportClickListener {
             binding.idSearch.clearFocus()
 //            initRecyclerView(data)
         }
+
+
+        binding.newTagScannerMaterial.setOnClickListener {
+            TedPermission.create()
+                .setPermissionListener(object : PermissionListener {
+                    override fun onPermissionGranted() {
+                        ScannerActivity.start(context!!, object : actionSelected {
+                            override fun optionChosen(action: String, from: String) {
+                                binding.idSearch.setText(action)
+                            }
+                        })
+                    }
+
+                    override fun onPermissionDenied(deniedPermissions: List<String>) {}
+                })
+                .setDeniedMessage("If you reject permission,you can not use this service\n\nPlease turn on permissions at [Setting] > [Permission]")
+                .setPermissions(Manifest.permission.CAMERA)
+                .check()
+        }
     }
 
     private fun initRecyclerView() {
@@ -197,13 +217,9 @@ class VerificationFragment  : BaseFragment(), ReportClickListener {
         binding.helpRecyclerView.adapter = adapter.withLoadStateFooter(MainLoadStateAdapter())
 
         binding.idSearch.addTextChangedListener(object :TextWatcher {
-            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {}
 
-            }
-
-            override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-
-            }
+            override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {}
 
             override fun afterTextChanged(p0: Editable?) {
                 viewModelDb.setQueryText(p0.toString())
@@ -263,7 +279,7 @@ class VerificationFragment  : BaseFragment(), ReportClickListener {
                         if (!isMaterialSelected) {
                             VerificationDetailsMobileActivity.start(requireContext(), data)
                         } else {
-                            VerificationDetailsNewActivity.start(requireContext(), data)
+                            VerificationDetailsNewActivity.start(requireContext(), data,"Add")
                         }
                     }
 

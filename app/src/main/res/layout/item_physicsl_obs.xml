@@ -19,7 +19,7 @@
                 android:layout_height="wrap_content"
                 android:contentDescription="@string/nav_header_desc"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Physical Observation"
+                android:text="Material Condition"
                 android:singleLine="true"
                 android:textStyle="bold"
                 android:textColor="@color/black"

@@ -37,7 +37,6 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
 
     private var _binding: FragmentReportListBinding? = null
     private val binding get() = _binding!!
-
     lateinit var adapter: CompletedReportAdapter
     lateinit var viewModel: SaveEquipmentViewModel
     lateinit var fileUploadViewModel: FileUploadViewModel
@@ -170,12 +169,9 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
                     }else{
                         val newItem: java.util.ArrayList<PVData> = java.util.ArrayList()
                         val newItem1 =data.filter { s ->
-                            (s.assetNo?.contains(p0, true) == true
+                            (s.itemcode?.contains(p0, true) == true
                                     || s.sapcode?.contains(p0, true) == true
-                                    || s.fixedAssetNo?.contains(p0, true) == true
                                     || s.materialDesc?.contains(p0, true) == true
-                                    || s.oldTagNo?.contains(p0, true) == true
-                                    || s.equipmentDesc?.contains(p0,true)==true
                                     || s.storagebin?.contains(p0,true)==true)
                         }
                         newItem.addAll(newItem1)
@@ -206,7 +202,7 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
         )
 
         binding.idMaterialList.text = getString(R.string.material_list) + " ( "+material.size+" )"
-        binding.idEquipmentList.text = getString(R.string.equipment_list) + " ( "+equipment.size+" )"
+//        binding.idEquipmentList.text = getString(R.string.equipment_list) + " ( "+equipment.size+" )"
 
         newItem1.addAll(
             if (!isMaterialSelected){ data.filter { s ->
@@ -443,31 +439,25 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
 
         binding.btnUpload.setOnClickListener {
             adapter.let {
-                newItem = data.filter {
-                        s -> (s.isSelected)
-                } as ArrayList<PVData>
+                newItem = data.filter { s -> (s.isSelected) } as ArrayList<PVData>
                 if (newItem.size > 0) {
                     if (!progressDialog!!.isShowing && NetworkUtils.isConnected(requireContext())) {
                         progressDialog!!.show()
                     }
-
                     progressDialog!!.progress = 0
                     progressDialog!!.setMessage("Uploading Images...")
-
                     binding.progressbar.visibility = View.VISIBLE
                     uploadImagetoServer()
                 } else {
                     Toast.makeText(requireContext(), "Please select at least one item to upload.", Toast.LENGTH_LONG).show()
                 }
             }
-
         }
     }
 
     private fun uploadImagetoServer() {
         pos = 0
         uploadImage.clear()
-
         for (j in 0 until newItem.size) {
             if (newItem[j].pvVoiceRecord?.isNotEmpty() == true && newItem[j].pvVoiceRecord?.contains("http") == true) {
                 val imageData = ImageClass()
@@ -678,7 +668,7 @@ class ReportListFragment : BaseFragment(), ReportClickListener {
                     if (!isMaterialSelected){
                         VerificationDetailsMobileActivity.start(requireContext(), data)
                     }else{
-                        VerificationDetailsNewActivity.start(requireContext(), data)
+                        VerificationDetailsNewActivity.start(requireContext(), data,"Edit")
                     }
                 }
 

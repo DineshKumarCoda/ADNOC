@@ -87,61 +87,21 @@ class GetNounViewModel @Inject constructor(private val database : ProjectDeo) : 
     fun getAttributes(noun: String, modifier:String) {
         showLoading.value = true
         job = CoroutineScope(Dispatchers.IO + exceptionHandler).launch {
+            val item : ArrayList<AttributesItem> = ArrayList()
             database.getAttribute(noun, modifier).let {
-                val item : ArrayList<AttributesItem> = ArrayList()
-                item.addAll(it)
-                showSuccessAttributes.postValue(item)
-                showLoading.postValue(false)
-            }
-        }
-    }
-
-    fun getAllClasificationHierarchy() {
-        showLoading.value = true
-        job = CoroutineScope(Dispatchers.IO + exceptionHandler).launch {
-            val response = mIStockService.getAssetTypeMaster()
-            withContext(Dispatchers.Main) {
-                if (response.isSuccessful) {
-                    response.body()?.let {
-                        database.insertClassificationHierarchyMaster(it)
+                it.forEach {
+                    val test = item.filter { s -> (s.characteristic.equals(it.characteristic)) }
+                    if (test.isEmpty()) {
+                        item.add(it)
                     }
-
-                    val gson = Gson()
-                    val json = gson.toJson(response.body())
-                    iStockApplication.appPreference.AssetTypeMaster = json
-//                    showSuccess.postValue(response.body())
-                    showLoading.postValue(false)
-                } else {
-                    onError("Error : ${response.message()} ")
                 }
-
+//                item.addAll(it)
             }
+            showSuccessAttributes.postValue(item)
+            showLoading.postValue(false)
         }
     }
 
-
-    fun getAllLocationHierarchy() {
-        showLoading.value = true
-        job = CoroutineScope(Dispatchers.IO + exceptionHandler).launch {
-            val response = mIStockService.getLocationHierarchyMaster()
-            withContext(Dispatchers.Main) {
-                if (response.isSuccessful) {
-                    response.body()?.let {
-                        database.insertLocationHierarchyMaster(it)
-                    }
-
-                    val gson = Gson()
-                    val json = gson.toJson(response.body())
-                    iStockApplication.appPreference.LocationHierarchy = json
-//                    showSuccess.postValue(response.body())
-                    showLoading.postValue(false)
-                } else {
-                    onError("Error : ${response.message()} ")
-                }
-
-            }
-        }
-    }
 
 
 
