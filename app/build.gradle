@@ -15,11 +15,11 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.fertail.istock"
+        applicationId "com.jigpc.istock"
         minSdk 21
         targetSdk 34
         versionCode 1
-        versionName "2.2"
+        versionName "2.4"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -30,13 +30,16 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+
     kotlinOptions {
         jvmTarget = '1.8'
     }
+
     buildFeatures {
         viewBinding true
         dataBinding true
@@ -46,8 +49,7 @@ android {
     productFlavors {
         istock_material {
             dimension 'material'
-            applicationId 'com.fertail.istock.material'
-            applicationIdSuffix 'material'
+            applicationId 'com.jigpc.istock'
         }
     }
 }

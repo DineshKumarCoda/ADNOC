@@ -6,11 +6,11 @@
     <data>
         <variable
             name="viewModel"
-            type="com.fertail.istock.activity.QRScanningDetailActivity" />
+            type="com.jigpc.istock.activity.QRScanningDetailActivity" />
 
         <import type="android.view.View" />
 
-        <import type="com.fertail.istock.commonApplication.Constant" />
+        <import type="com.jigpc.istock.commonApplication.Constant" />
 
     </data>
 

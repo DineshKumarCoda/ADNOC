@@ -5,7 +5,7 @@
 
         <variable
             name="viewModel"
-            type="com.fertail.istock.ui.verification.PhotosFragment" />
+            type="com.jigpc.istock.ui.verification.PhotosFragment" />
 
         <import type="android.view.View" />
 

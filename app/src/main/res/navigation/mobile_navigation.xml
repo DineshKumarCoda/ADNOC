@@ -8,7 +8,7 @@
 
     <fragment
         android:id="@+id/nav_home"
-        android:name="com.fertail.istock.ui.home.HomeFragment"
+        android:name="com.jigpc.istock.ui.home.HomeFragment"
         android:label="@string/menu_home"
         tools:layout="@layout/fragment_home">
 
@@ -104,26 +104,26 @@
 
     <fragment
         android:id="@+id/nav_profile"
-        android:name="com.fertail.istock.ui.profile.ProfileFragment"
+        android:name="com.jigpc.istock.ui.profile.ProfileFragment"
         android:label="@string/menu_Profile"
         tools:layout="@layout/fragment_profile" />
 
     <fragment
         android:id="@+id/nav_profile_home"
-        android:name="com.fertail.istock.ui.profile.ProfileFragment"
+        android:name="com.jigpc.istock.ui.profile.ProfileFragment"
         android:label="profile_home"
         tools:layout="@layout/fragment_profile" />
 
 
     <fragment
         android:id="@+id/nav_profile_latest"
-        android:name="com.fertail.istock.ui.profile.ProfileFragment"
+        android:name="com.jigpc.istock.ui.profile.ProfileFragment"
         android:label="@string/menu_Profile"
         tools:layout="@layout/fragment_profile" />
 
     <fragment
         android:id="@+id/nav_verification"
-        android:name="com.fertail.istock.ui.verification.VerificationFragment"
+        android:name="com.jigpc.istock.ui.verification.VerificationFragment"
         android:label="@string/menu_verification"
         tools:layout="@layout/fragment_verification">
         <action
@@ -135,7 +135,7 @@
 
     <fragment
         android:id="@+id/nav_report"
-        android:name="com.fertail.istock.ui.report.ReportFragment"
+        android:name="com.jigpc.istock.ui.report.ReportFragment"
         android:label="@string/menu_report"
         tools:layout="@layout/fragment_report">
 
@@ -175,21 +175,21 @@
 
     <fragment
         android:id="@+id/nav_new_latest"
-        android:name="com.fertail.istock.ui.verification.NewCreationFragment"
+        android:name="com.jigpc.istock.ui.verification.NewCreationFragment"
         android:label="nav_nwe"
         tools:layout="@layout/fragment_newcreation" />
 
 
     <fragment
         android:id="@+id/nav_renew_latest"
-        android:name="com.fertail.istock.ui.verification.ReCreationFragment"
+        android:name="com.jigpc.istock.ui.verification.ReCreationFragment"
         android:label="nav_reNew"
         tools:layout="@layout/fragment_recreation" />
 
 
     <fragment
         android:id="@+id/nav_stock_help"
-        android:name="com.fertail.istock.ui.stock_help.StockHelpFragment"
+        android:name="com.jigpc.istock.ui.stock_help.StockHelpFragment"
         android:label="@string/menu_stock_help"
         tools:layout="@layout/fragment_stock_help" />
 
@@ -197,48 +197,48 @@
 
     <fragment
         android:id="@+id/nav_report_list"
-        android:name="com.fertail.istock.ui.report.ReportListFragment"
+        android:name="com.jigpc.istock.ui.report.ReportListFragment"
         android:label="@string/menu_help"
         tools:layout="@layout/fragment_help" />
 
 
     <fragment
         android:id="@+id/nav_report_list_home"
-        android:name="com.fertail.istock.ui.report.ReportListFragment"
+        android:name="com.jigpc.istock.ui.report.ReportListFragment"
         android:label="@string/menu_help"
         tools:layout="@layout/fragment_help" />
 
 
     <fragment
         android:id="@+id/nav_report_list_lattest"
-        android:name="com.fertail.istock.ui.report.ReportListFragment"
+        android:name="com.jigpc.istock.ui.report.ReportListFragment"
         android:label="@string/menu_help"
         tools:layout="@layout/fragment_help" />
 
     <fragment
         android:id="@+id/nav_verification_latest"
-        android:name="com.fertail.istock.ui.verification.VerificationFragment"
+        android:name="com.jigpc.istock.ui.verification.VerificationFragment"
         android:label="nav_lattest"
         tools:layout="@layout/fragment_verification" />
 
 
     <fragment
         android:id="@+id/nav_download"
-        android:name="com.fertail.istock.ui.download.DownloadFragment"
+        android:name="com.jigpc.istock.ui.download.DownloadFragment"
         android:label="@string/menu_verification"
         tools:layout="@layout/fragment_download" />
 
 
     <fragment
         android:id="@+id/newFragment"
-        android:name="com.fertail.istock.ui.NewFragment"
+        android:name="com.jigpc.istock.ui.NewFragment"
         android:label="NewFragment"
         tools:layout="@layout/fragment_new" />
 
 
     <fragment
         android:id="@+id/nav_stock_master"
-        android:name="com.fertail.istock.ui.MasterListFragment"
+        android:name="com.jigpc.istock.ui.MasterListFragment"
         android:label="MasterList"
         tools:layout="@layout/activity_stock_master"/>
 

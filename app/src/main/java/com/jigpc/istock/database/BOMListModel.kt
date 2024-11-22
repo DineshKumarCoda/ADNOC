@@ -1,0 +1,30 @@
+package com.jigpc.istock.database
+
+import android.content.Context
+import com.jigpc.istock.commonApplication.iStockApplication
+import com.jigpc.istock.model.PVData
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
+import javax.inject.Inject
+
+
+class BOMListModel @Inject constructor(context: Context) {
+
+    private val mJSon : String
+    var data = ArrayList<PVData>()
+
+    companion object {
+        private val PREFERENCE_NAME = "iStock_PREFERENCE"
+    }
+
+    init {
+        mJSon = iStockApplication.appPreference.KEY_BOM_List
+        if (!mJSon.equals("")) {
+            val gson = Gson()
+            val myType = object : TypeToken<ArrayList<PVData>>() {}.type
+            data = gson.fromJson<ArrayList<PVData>>(mJSon, myType)
+
+        }
+
+    }
+}

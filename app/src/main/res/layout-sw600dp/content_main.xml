@@ -28,7 +28,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <com.fertail.istock.bottombar.ListenableBottomNavigationView
+        <com.jigpc.istock.bottombar.ListenableBottomNavigationView
             android:id="@+id/navigation"
             android:layout_width="match_parent"
             android:layout_height="100dp"

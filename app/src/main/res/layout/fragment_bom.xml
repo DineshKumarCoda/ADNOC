@@ -411,7 +411,7 @@
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
-                <com.fertail.istock.ui.CustomViewPager
+                <com.jigpc.istock.ui.CustomViewPager
                     android:id="@+id/viewPager"
                     android:layout_width="0dp"
                     android:layout_height="0dp"

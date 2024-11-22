@@ -11,7 +11,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginEnd="@dimen/_2sdp"
-        android:layout_weight="1.2"
+        android:layout_weight="1"
         android:orientation="vertical">
 
         <com.google.android.material.textview.MaterialTextView
@@ -44,7 +44,36 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_2sdp"
-        android:layout_weight=".6"
+        android:layout_weight=".4"
+        android:orientation="vertical">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/nav_header_desc"
+            android:fontFamily="@font/poppins_medium"
+            android:text="Qty"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_11sdp" />
+
+
+        <EditText
+            android:id="@+id/idNoOfItemExpired"
+            style="@style/edittext_style_without_drawable"
+            android:hint="@string/type"
+            android:inputType="number"
+            android:textColor="@color/text_photo_color"
+            android:textSize="@dimen/_11ssp" />
+
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_3sdp"
+        android:layout_weight=".4"
         android:orientation="vertical">
 
         <com.google.android.material.textview.MaterialTextView
@@ -59,9 +88,9 @@
 
 
         <EditText
-            android:id="@+id/idNoOfItemExpired"
+            android:id="@+id/idNoOfItemExpired1"
             style="@style/edittext_style_without_drawable"
-            android:hint="@string/type_here"
+            android:hint="@string/type"
             android:inputType="number"
             android:textColor="@color/text_photo_color"
             android:textSize="@dimen/_11ssp" />

@@ -21,7 +21,7 @@
         tools:layout="@layout/fragment_stock_help"
         app:navGraph="@navigation/mobile_navigation" />
 
-    <com.fertail.istock.bottombar.ListenableBottomNavigationView
+    <com.jigpc.istock.bottombar.ListenableBottomNavigationView
         android:id="@+id/navigation"
         android:layout_width="match_parent"
         android:layout_height="70dp"

@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/nav_physical_observation"
-        android:name="com.fertail.istock.ui.verification.PhysicalObservationFragment"
+        android:name="com.jigpc.istock.ui.verification.PhysicalObservationFragment"
         android:label="@string/menu_material_master"
         tools:layout="@layout/fragment_physical_observation">
         <action
@@ -22,7 +22,7 @@
 
     <fragment
         android:id="@+id/nav_equipment_info"
-        android:name="com.fertail.istock.ui.verification.EquipemntInfoFragment"
+        android:name="com.jigpc.istock.ui.verification.EquipemntInfoFragment"
         android:label="@string/menu_material_master"
         tools:layout="@layout/fragment_epuipment_info">
         <action
@@ -38,7 +38,7 @@
 
     <fragment
         android:id="@+id/nav_photos"
-        android:name="com.fertail.istock.ui.verification.PhotosFragment"
+        android:name="com.jigpc.istock.ui.verification.PhotosFragment"
         android:label="@string/menu_material_master"
         tools:layout="@layout/fragment_photos">
         <action
@@ -55,7 +55,7 @@
 
     <fragment
         android:id="@+id/nav_location"
-        android:name="com.fertail.istock.ui.verification.LocationFragment"
+        android:name="com.jigpc.istock.ui.verification.LocationFragment"
         android:label="@string/menu_material_master"
         tools:layout="@layout/fragment_location">
 
@@ -71,7 +71,7 @@
 
     <fragment
         android:id="@+id/nav_bom"
-        android:name="com.fertail.istock.ui.verification.BOMFragment"
+        android:name="com.jigpc.istock.ui.verification.BOMFragment"
         android:label="@string/menu_material_master"
         tools:layout="@layout/fragment_bom" />
 

@@ -6,11 +6,11 @@
     <data>
         <variable
             name="viewModel"
-            type="com.fertail.istock.activity.VerificationDetailsMobileActivity" />
+            type="com.jigpc.istock.activity.VerificationDetailsMobileActivity" />
 
         <import type="android.view.View" />
 
-        <import type="com.fertail.istock.commonApplication.Constant" />
+        <import type="com.jigpc.istock.commonApplication.Constant" />
 
     </data>
 
@@ -3777,7 +3777,7 @@
 
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
-                        <com.fertail.istock.ui.CustomViewPager
+                        <com.jigpc.istock.ui.CustomViewPager
                             android:id="@+id/viewPager"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
